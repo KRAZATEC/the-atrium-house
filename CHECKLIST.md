@@ -26,13 +26,13 @@
 - [x] N3-03 bookshelf and safe unlock, roof hatch, passenger lift
 - [x] Verify round trips through every pedestrian portal and vertical link
 - [x] Regression suites, offline file, evidence and handoff
-- [ ] Phase 3 approval
+- [x] Phase 3 approval
 
 ## Phase 4
-- [ ] C4-01 Original Blender library, provenance, anchors, collision, near and far detail and portable fallback
-- [ ] C4-02 Lower rooms, projection, seating, garage interlock and workshop
-- [ ] C4-03 Ground content, appliances, spa, library route and entry
-- [ ] C4-04 Upper suites, creative rooms, roof decks, dome and telescope
-- [ ] C4-05 Spatial sound, volume, mute, deduplication
-- [ ] Verify per-room approaches, retained workflows and package
+- [x] C4-01 Original Blender library, provenance, anchors, collision, near and far detail and portable fallback
+- [x] C4-02 Lower rooms, projection, seating, garage interlock and workshop
+- [x] C4-03 Ground content, appliances, spa, library route and entry
+- [x] C4-04 Upper suites, creative rooms, roof decks, dome and telescope
+- [x] C4-05 Spatial sound, volume, mute, deduplication
+- [x] Verify per-room approaches, retained workflows and package
 - [ ] Phase 4 approval

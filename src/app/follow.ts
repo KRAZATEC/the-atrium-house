@@ -168,7 +168,8 @@ export function follow(parent: T.Group) {
     yaw: number,
     pitch: number,
     solids: T.Box3[],
-    enabled: boolean, clay=false,
+    enabled: boolean,
+    clay = false,
   ) => {
     const distance = Math.min(0.35, Math.hypot(feet.x - old.x, feet.z - old.z));
     old.copy(feet);
@@ -182,7 +183,8 @@ export function follow(parent: T.Group) {
     if (length < 0.76) return;
     camera.position.copy(pivot).addScaledVector(back, length);
     camera.lookAt(pivot);
-    shirt.color.set(clay?0xab5239:0x2e675e);body.visible = true;
+    shirt.color.set(clay ? 0xab5239 : 0x2e675e);
+    body.visible = true;
     body.rotation.y = yaw;
     body.position.copy(feet);
     phase += distance * 4.65;

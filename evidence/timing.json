@@ -1,9 +1,9 @@
 {
   "pointerLocked": true,
-  "medianMs": 41.60000000000218,
-  "worstMs": 108.59999999999854,
+  "medianMs": 58.29999999999927,
+  "worstMs": 91.59999999999854,
   "samples": 14,
-  "renderer": "228 calls · 310k triangles",
+  "renderer": "330 calls · 411k triangles",
   "browser": "159.0.4402.55",
   "viewport": "1120x700",
   "view": "Entrance, medium, headless Edge / software WebGL"

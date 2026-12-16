@@ -4,7 +4,10 @@ const palm = (await readFile("public/assets/areca.glb")).toString("base64");
 const result = await build({
   publicDir: false,
   define: {
-    "import.meta.env.VITE_ATELIER": JSON.stringify("data:model/gltf-binary;base64," + (await readFile("public/assets/atelier.glb")).toString("base64")),
+    "import.meta.env.VITE_ATELIER": JSON.stringify(
+      "data:model/gltf-binary;base64," +
+        (await readFile("public/assets/atelier.glb")).toString("base64"),
+    ),
     "import.meta.env.VITE_PALM": JSON.stringify(
       "data:model/gltf-binary;base64," + palm,
     ),
@@ -29,4 +32,3 @@ const html = file(".html")
   );
 const notices = await readFile("public/THIRD-PARTY.txt", "utf8");
 await writeFile("Atrium House.html", html + "\n<!--\n" + notices + "\n-->");
-

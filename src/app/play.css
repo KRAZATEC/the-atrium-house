@@ -138,4 +138,30 @@ kbd {
     transform: none;
   }
 }
-#sound{position:absolute;left:3%;top:118px;color:#fffbea;font-size:13px;white-space:pre;background:#102c27d9;padding:8px 13px;border-radius:8px}
+#sound {
+  position: absolute;
+  left: 3%;
+  top: 118px;
+  color: #fffbea;
+  font-size: 13px;
+  white-space: pre;
+  background: #102c27d9;
+  padding: 8px 13px;
+  border-radius: 8px;
+}
+body.optics {
+  background: #070e20;
+}
+body.optics #hud {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 91%,
+    #171e28 92%,
+    #020609 95%
+  );
+}
+body.optics #locator,
+body.optics .tips,
+body.optics #dot {
+  display: none;
+}

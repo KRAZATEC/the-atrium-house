@@ -57,7 +57,16 @@ export function site() {
       const px = X + dx * i,
         pz = Z + dz * i;
       planting(b, px, -0.12, pz, 0.66 + rand() * 0.86);
-      if (i % 6 === 1) plants.push([px, -0.13, pz, 0.86 + rand() * 0.56]);
+      if (i % 6 === 1)
+        plants.push([
+          px === -1.15 ? -3.85 : px,
+          -0.13,
+          pz === -3 ? -3.8 : pz,
+          Math.min(
+            0.86 + rand() * 0.56,
+            pz > 23 ? Math.max(0.38, (pz - 22.96) / 2.55) : 1.24,
+          ),
+        ]);
       if (i % 3 === 0)
         b.add(
           "deep",

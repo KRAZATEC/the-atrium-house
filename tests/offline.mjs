@@ -18,6 +18,7 @@ try {
   page.setDefaultTimeout(60000);
   await page.goto(pathToFileURL("Atrium House.html").href);
   await page.waitForSelector('canvas[data-plants="areca"]');
+  await page.waitForSelector('body[data-kit="20"]');
   await page.locator("#walk").click();
   await page.waitForSelector('canvas[data-target="foyer.entry"]');
   await page.keyboard.down("w");

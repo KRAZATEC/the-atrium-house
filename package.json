@@ -12,19 +12,22 @@
     "slice": "node tests/slice.mjs",
     "house": "node tests/house.mjs",
     "offline": "node tests/offline.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "rooms": "node tests/rooms.mjs",
+    "audio": "node tests/audio.mjs",
+    "inventory": "tsx scripts/inventory.ts"
   },
   "dependencies": {
     "three": "0.180.0",
     "zod": "3.25.76"
   },
   "devDependencies": {
-    "@types/three": "0.180.0",
     "@types/node": "22.18.6",
-    "typescript": "5.9.3",
-    "vite": "7.2.2",
-    "tsx": "4.20.6",
+    "@types/three": "0.180.0",
     "playwright": "1.56.1",
-    "prettier": "3.6.2"
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "7.2.2"
   }
 }

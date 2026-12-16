@@ -1,0 +1,5425 @@
+{
+  "procedural": [
+    {
+      "id": "hammock",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        2.06,
+        0.82,
+        0.77
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          0.82,
+          0.385
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.135
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.385
+        ],
+        "HINGE": [
+          -1.03,
+          0,
+          0.385
+        ]
+      }
+    },
+    {
+      "id": "partition",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.1,
+        2.94,
+        1.3
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.65
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.4
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.65
+        ],
+        "HINGE": [
+          -0.05,
+          0,
+          0.65
+        ]
+      }
+    },
+    {
+      "id": "divider",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.82,
+        2.94,
+        0.09
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.045
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.795
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.045
+        ],
+        "HINGE": [
+          -0.41,
+          0,
+          0.045
+        ]
+      }
+    },
+    {
+      "id": "screen",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        7.2,
+        2.8,
+        0.22
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.11
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.86
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.11
+        ],
+        "HINGE": [
+          -3.6,
+          0,
+          0.11
+        ]
+      }
+    },
+    {
+      "id": "monitor",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        2,
+        1.7,
+        0.8
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.4
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.15
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.4
+        ],
+        "HINGE": [
+          -1,
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "printer",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        1.56,
+        1.64,
+        0.9
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.45
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.2
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.45
+        ],
+        "HINGE": [
+          -0.78,
+          0,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "robot",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.62,
+        0.77,
+        0.62
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          0.77,
+          0.31
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.06
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.31
+        ],
+        "HINGE": [
+          -0.31,
+          0,
+          0.31
+        ]
+      }
+    },
+    {
+      "id": "jukebox",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.94,
+        1.52,
+        0.6
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.3
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.05
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.3
+        ],
+        "HINGE": [
+          -0.47,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "barrel",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.9,
+        1,
+        0.9
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1,
+          0.45
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.2
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.45
+        ],
+        "HINGE": [
+          -0.45,
+          0,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.4,
+        1.18,
+        0.4
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.18,
+          0.2
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.95
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.2
+        ],
+        "HINGE": [
+          -0.2,
+          0,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "firebox",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        2.7,
+        1.3,
+        0.44
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.3,
+          0.22
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.97
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.22
+        ],
+        "HINGE": [
+          -1.35,
+          0,
+          0.22
+        ]
+      }
+    },
+    {
+      "id": "tub",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        2.3,
+        0.72,
+        1.33
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          0.72,
+          0.665
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.415
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.665
+        ],
+        "HINGE": [
+          -1.15,
+          0,
+          0.665
+        ]
+      }
+    },
+    {
+      "id": "espresso",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.55,
+        0.58,
+        0.52
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          0.58,
+          0.26
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.01
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.26
+        ],
+        "HINGE": [
+          -0.275,
+          0,
+          0.26
+        ]
+      }
+    },
+    {
+      "id": "ladder",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.56,
+        2.3,
+        0.19
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.095
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.845
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.095
+        ],
+        "HINGE": [
+          -0.28,
+          0,
+          0.095
+        ]
+      }
+    },
+    {
+      "id": "planter",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.83,
+        1.1,
+        0.84
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.1,
+          0.42
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.17
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.42
+        ],
+        "HINGE": [
+          -0.415,
+          0,
+          0.42
+        ]
+      }
+    },
+    {
+      "id": "shade",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        3,
+        2.7,
+        0.18
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.09
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.84
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.09
+        ],
+        "HINGE": [
+          -1.5,
+          0,
+          0.09
+        ]
+      }
+    },
+    {
+      "id": "vanity",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        1.85,
+        2,
+        0.64
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.32
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.07
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.32
+        ],
+        "HINGE": [
+          -0.925,
+          0,
+          0.32
+        ]
+      }
+    },
+    {
+      "id": "stall",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        1.6,
+        2.38,
+        1.54
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.77
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.52
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.77
+        ],
+        "HINGE": [
+          -0.8,
+          0,
+          0.77
+        ]
+      }
+    },
+    {
+      "id": "wc",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        0.7,
+        0.83,
+        0.78
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          0.83,
+          0.39
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.1400000000000001
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.39
+        ],
+        "HINGE": [
+          -0.35,
+          0,
+          0.39
+        ]
+      }
+    },
+    {
+      "id": "canvas",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        1.62,
+        2,
+        0.54
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.27
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          1.02
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.27
+        ],
+        "HINGE": [
+          -0.81,
+          0,
+          0.27
+        ]
+      }
+    },
+    {
+      "id": "chart",
+      "category": "fixture",
+      "filename": "src/world/decor.ts",
+      "source": "src/world/decor.ts",
+      "author": "Atrium House project",
+      "license": "Original project asset",
+      "attribution": "None required",
+      "sha256": "0da21683b72352ae49b401cb3cb5cfef31dc022781f603ce0c32c9f95d227b99",
+      "boundsXYZm": [
+        1.96,
+        2,
+        0.32
+      ],
+      "collision": [
+        "footprint AABB"
+      ],
+      "lods": [
+        "shared procedural batch"
+      ],
+      "materials": "src/assets/materials.ts",
+      "visibilityBudget": 32,
+      "fallback": "local geometry",
+      "anchors": {
+        "USE": [
+          0,
+          1.32,
+          0.16
+        ],
+        "SEAT": [
+          0,
+          1.19,
+          0
+        ],
+        "APPROACH": [
+          0,
+          0,
+          0.91
+        ],
+        "CAMERA": [
+          0,
+          1.62,
+          1.4
+        ],
+        "COVER": [
+          0,
+          0,
+          -0.16
+        ],
+        "HINGE": [
+          -0.98,
+          0,
+          0.16
+        ]
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "cinema.screen.0",
+      "room": "cinema",
+      "asset": "screen",
+      "source": "procedural",
+      "verb": "film",
+      "level": 0,
+      "localXYZm": [
+        6,
+        0.014,
+        1.05
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          2.4,
+          -3.3,
+          0.9400000000000001
+        ],
+        [
+          9.6,
+          -0.5,
+          1.1600000000000001
+        ]
+      ],
+      "focusWorld": [
+        6,
+        -1.9799999999999998,
+        1.1600000000000001
+      ]
+    },
+    {
+      "id": "cinema.recliner.1",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        3.18,
+        0.014,
+        4.58
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          2.71,
+          -3.3,
+          4.14825
+        ],
+        [
+          3.6500000000000004,
+          -2.1849999999999996,
+          5.01175
+        ]
+      ],
+      "focusWorld": [
+        3.18,
+        -2.3,
+        4.58
+      ]
+    },
+    {
+      "id": "cinema.recliner.2",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        4.5,
+        0.014,
+        4.58
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          4.03,
+          -3.3,
+          4.14825
+        ],
+        [
+          4.97,
+          -2.1849999999999996,
+          5.01175
+        ]
+      ],
+      "focusWorld": [
+        4.5,
+        -2.3,
+        4.58
+      ]
+    },
+    {
+      "id": "cinema.recliner.3",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        7.5,
+        0.014,
+        4.58
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          7.03,
+          -3.3,
+          4.14825
+        ],
+        [
+          7.97,
+          -2.1849999999999996,
+          5.01175
+        ]
+      ],
+      "focusWorld": [
+        7.5,
+        -2.3,
+        4.58
+      ]
+    },
+    {
+      "id": "cinema.recliner.4",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        8.82,
+        0.014,
+        4.58
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          8.35,
+          -3.3,
+          4.14825
+        ],
+        [
+          9.290000000000001,
+          -2.1849999999999996,
+          5.01175
+        ]
+      ],
+      "focusWorld": [
+        8.82,
+        -2.3,
+        4.58
+      ]
+    },
+    {
+      "id": "cinema.recliner.5",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        3.18,
+        0.14400000000000002,
+        6.92
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          2.71,
+          -3.17,
+          6.48825
+        ],
+        [
+          3.6500000000000004,
+          -2.0549999999999997,
+          7.35175
+        ]
+      ],
+      "focusWorld": [
+        3.18,
+        -2.17,
+        6.92
+      ]
+    },
+    {
+      "id": "cinema.recliner.6",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        4.5,
+        0.14400000000000002,
+        6.92
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          4.03,
+          -3.17,
+          6.48825
+        ],
+        [
+          4.97,
+          -2.0549999999999997,
+          7.35175
+        ]
+      ],
+      "focusWorld": [
+        4.5,
+        -2.17,
+        6.92
+      ]
+    },
+    {
+      "id": "cinema.recliner.7",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        7.5,
+        0.14400000000000002,
+        6.92
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          7.03,
+          -3.17,
+          6.48825
+        ],
+        [
+          7.97,
+          -2.0549999999999997,
+          7.35175
+        ]
+      ],
+      "focusWorld": [
+        7.5,
+        -2.17,
+        6.92
+      ]
+    },
+    {
+      "id": "cinema.recliner.8",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        8.82,
+        0.14400000000000002,
+        6.92
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          8.35,
+          -3.17,
+          6.48825
+        ],
+        [
+          9.290000000000001,
+          -2.0549999999999997,
+          7.35175
+        ]
+      ],
+      "focusWorld": [
+        8.82,
+        -2.17,
+        6.92
+      ]
+    },
+    {
+      "id": "cinema.recliner.9",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        3.18,
+        0.274,
+        9.26
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          2.71,
+          -3.04,
+          8.82825
+        ],
+        [
+          3.6500000000000004,
+          -1.925,
+          9.691749999999999
+        ]
+      ],
+      "focusWorld": [
+        3.18,
+        -2.04,
+        9.26
+      ]
+    },
+    {
+      "id": "cinema.recliner.10",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        4.5,
+        0.274,
+        9.26
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          4.03,
+          -3.04,
+          8.82825
+        ],
+        [
+          4.97,
+          -1.925,
+          9.691749999999999
+        ]
+      ],
+      "focusWorld": [
+        4.5,
+        -2.04,
+        9.26
+      ]
+    },
+    {
+      "id": "cinema.recliner.11",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        7.5,
+        0.274,
+        9.26
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          7.03,
+          -3.04,
+          8.82825
+        ],
+        [
+          7.97,
+          -1.925,
+          9.691749999999999
+        ]
+      ],
+      "focusWorld": [
+        7.5,
+        -2.04,
+        9.26
+      ]
+    },
+    {
+      "id": "cinema.recliner.12",
+      "room": "cinema",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        8.82,
+        0.274,
+        9.26
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          8.35,
+          -3.04,
+          8.82825
+        ],
+        [
+          9.290000000000001,
+          -1.925,
+          9.691749999999999
+        ]
+      ],
+      "focusWorld": [
+        8.82,
+        -2.04,
+        9.26
+      ]
+    },
+    {
+      "id": "safe.monitor.0",
+      "room": "safe",
+      "asset": "monitor",
+      "source": "procedural",
+      "verb": "logs",
+      "level": 0,
+      "localXYZm": [
+        18.5,
+        0.014,
+        1.1
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          17.5,
+          -3.3,
+          0.7000000000000001
+        ],
+        [
+          19.5,
+          -1.5999999999999999,
+          1.5
+        ]
+      ],
+      "focusWorld": [
+        18.5,
+        -1.9799999999999998,
+        1.5
+      ]
+    },
+    {
+      "id": "safe.bench.1",
+      "room": "safe",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        14,
+        0.014,
+        1.3
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          13.075,
+          -3.3,
+          0.92
+        ],
+        [
+          14.925,
+          -2.76,
+          1.6800000000000002
+        ]
+      ],
+      "focusWorld": [
+        14,
+        -2.3,
+        1.3
+      ]
+    },
+    {
+      "id": "safe.storage.2",
+      "room": "safe",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        23.6,
+        0.014,
+        1
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          22.78,
+          -3.3,
+          0.755
+        ],
+        [
+          24.42,
+          -0.94,
+          1.245
+        ]
+      ],
+      "focusWorld": [
+        23.6,
+        -2.0999999999999996,
+        1.245
+      ]
+    },
+    {
+      "id": "safe.nightstand.3",
+      "room": "safe",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "drawer",
+      "level": 0,
+      "localXYZm": [
+        21.2,
+        0.014,
+        1.4
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          20.89,
+          -3.3,
+          1.1199999999999999
+        ],
+        [
+          21.509999999999998,
+          -2.78,
+          1.68
+        ]
+      ],
+      "focusWorld": [
+        21.2,
+        -2.78,
+        1.68
+      ]
+    },
+    {
+      "id": "maker.desk.0",
+      "room": "maker",
+      "asset": "desk",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        3,
+        0.014,
+        12.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          2,
+          -3.3,
+          12.1
+        ],
+        [
+          4,
+          -2.5199999999999996,
+          12.9
+        ]
+      ],
+      "focusWorld": [
+        3,
+        -2.5199999999999996,
+        12.9
+      ]
+    },
+    {
+      "id": "maker.printer.1",
+      "room": "maker",
+      "asset": "printer",
+      "source": "procedural",
+      "verb": "print",
+      "level": 0,
+      "localXYZm": [
+        6,
+        0.014,
+        12.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          5.22,
+          -3.3,
+          12.05
+        ],
+        [
+          6.78,
+          -1.66,
+          12.95
+        ]
+      ],
+      "focusWorld": [
+        6,
+        -1.9799999999999998,
+        12.95
+      ]
+    },
+    {
+      "id": "maker.monitor.2",
+      "room": "maker",
+      "asset": "monitor",
+      "source": "procedural",
+      "verb": "work",
+      "level": 0,
+      "localXYZm": [
+        9.1,
+        0.014,
+        12.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          8.1,
+          -3.3,
+          12.1
+        ],
+        [
+          10.1,
+          -1.5999999999999999,
+          12.9
+        ]
+      ],
+      "focusWorld": [
+        9.1,
+        -1.9799999999999998,
+        12.9
+      ]
+    },
+    {
+      "id": "maker.robot.3",
+      "room": "maker",
+      "asset": "robot",
+      "source": "procedural",
+      "verb": "guide",
+      "level": 0,
+      "localXYZm": [
+        9.8,
+        0.014,
+        20.3
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          9.49,
+          -3.3,
+          19.990000000000002
+        ],
+        [
+          10.110000000000001,
+          -2.53,
+          20.61
+        ]
+      ],
+      "focusWorld": [
+        9.8,
+        -2.53,
+        20.61
+      ]
+    },
+    {
+      "id": "maker.storage.4",
+      "room": "maker",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        6,
+        0.014,
+        21.96
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          5.18,
+          -3.3,
+          21.715
+        ],
+        [
+          6.82,
+          -0.94,
+          22.205000000000002
+        ]
+      ],
+      "focusWorld": [
+        6,
+        -2.0999999999999996,
+        21.715
+      ]
+    },
+    {
+      "id": "vinyl.bar.0",
+      "room": "vinyl",
+      "asset": "bar",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        31,
+        0.014,
+        2.92
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29,
+          -3.3,
+          2.495
+        ],
+        [
+          33,
+          -2.26,
+          3.3449999999999998
+        ]
+      ],
+      "focusWorld": [
+        31,
+        -2.26,
+        3.3449999999999998
+      ]
+    },
+    {
+      "id": "vinyl.records.1",
+      "room": "vinyl",
+      "asset": "records",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        31,
+        0.014,
+        0.97
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          30.18,
+          -3.3,
+          0.725
+        ],
+        [
+          31.82,
+          -0.94,
+          1.2149999999999999
+        ]
+      ],
+      "focusWorld": [
+        31,
+        -2.0999999999999996,
+        1.2149999999999999
+      ]
+    },
+    {
+      "id": "vinyl.records.2",
+      "room": "vinyl",
+      "asset": "records",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        32.7,
+        0.014,
+        0.97
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.880000000000003,
+          -3.3,
+          0.725
+        ],
+        [
+          33.52,
+          -0.94,
+          1.2149999999999999
+        ]
+      ],
+      "focusWorld": [
+        32.7,
+        -2.0999999999999996,
+        1.2149999999999999
+      ]
+    },
+    {
+      "id": "vinyl.jukebox.3",
+      "room": "vinyl",
+      "asset": "jukebox",
+      "source": "procedural",
+      "verb": "music",
+      "level": 0,
+      "localXYZm": [
+        27.5,
+        0.014,
+        1.06
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          27.03,
+          -3.3,
+          0.76
+        ],
+        [
+          27.97,
+          -1.7799999999999998,
+          1.36
+        ]
+      ],
+      "focusWorld": [
+        27.5,
+        -1.9799999999999998,
+        1.36
+      ]
+    },
+    {
+      "id": "vinyl.settee.4",
+      "room": "vinyl",
+      "asset": "settee",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        34.95,
+        0.014,
+        5.45
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          34.51825,
+          -3.3,
+          4.45
+        ],
+        [
+          35.381750000000004,
+          -2.1849999999999996,
+          6.45
+        ]
+      ],
+      "focusWorld": [
+        34.95,
+        -2.3,
+        5.45
+      ]
+    },
+    {
+      "id": "vinyl.bottles.5",
+      "room": "vinyl",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        29.3,
+        0.014,
+        0.97
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          28.48,
+          -3.3,
+          0.725
+        ],
+        [
+          30.12,
+          -0.94,
+          1.2149999999999999
+        ]
+      ],
+      "focusWorld": [
+        29.3,
+        -2.0999999999999996,
+        1.2149999999999999
+      ]
+    },
+    {
+      "id": "vinyl.stool.6",
+      "room": "vinyl",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        29.28,
+        0.014,
+        3.86
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          29.023950000000003,
+          -3.3,
+          3.6069999999999998
+        ],
+        [
+          29.53605,
+          -2.48,
+          4.1129999999999995
+        ]
+      ],
+      "focusWorld": [
+        29.28,
+        -2.3,
+        3.86
+      ]
+    },
+    {
+      "id": "vinyl.stool.7",
+      "room": "vinyl",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        30.14,
+        0.014,
+        3.86
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          29.883950000000002,
+          -3.3,
+          3.6069999999999998
+        ],
+        [
+          30.39605,
+          -2.48,
+          4.1129999999999995
+        ]
+      ],
+      "focusWorld": [
+        30.14,
+        -2.3,
+        3.86
+      ]
+    },
+    {
+      "id": "vinyl.stool.8",
+      "room": "vinyl",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        31,
+        0.014,
+        3.86
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          30.74395,
+          -3.3,
+          3.6069999999999998
+        ],
+        [
+          31.25605,
+          -2.48,
+          4.1129999999999995
+        ]
+      ],
+      "focusWorld": [
+        31,
+        -2.3,
+        3.86
+      ]
+    },
+    {
+      "id": "vinyl.stool.9",
+      "room": "vinyl",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        31.86,
+        0.014,
+        3.86
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          31.60395,
+          -3.3,
+          3.6069999999999998
+        ],
+        [
+          32.11605,
+          -2.48,
+          4.1129999999999995
+        ]
+      ],
+      "focusWorld": [
+        31.86,
+        -2.3,
+        3.86
+      ]
+    },
+    {
+      "id": "vinyl.stool.10",
+      "room": "vinyl",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        32.72,
+        0.014,
+        3.86
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          32.46395,
+          -3.3,
+          3.6069999999999998
+        ],
+        [
+          32.97605,
+          -2.48,
+          4.1129999999999995
+        ]
+      ],
+      "focusWorld": [
+        32.72,
+        -2.3,
+        3.86
+      ]
+    },
+    {
+      "id": "wine.table.0",
+      "room": "wine",
+      "asset": "table",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        31.2,
+        0.014,
+        11.45
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.599999999999998,
+          -3.3,
+          10.875
+        ],
+        [
+          32.8,
+          -2.5199999999999996,
+          12.024999999999999
+        ]
+      ],
+      "focusWorld": [
+        31.2,
+        -2.5199999999999996,
+        12.024999999999999
+      ]
+    },
+    {
+      "id": "wine.chair.1",
+      "room": "wine",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 0,
+      "localXYZm": [
+        31.2,
+        0.014,
+        12.56
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          30.945,
+          -3.3,
+          12.13075
+        ],
+        [
+          31.455,
+          -2.2046,
+          12.98925
+        ]
+      ],
+      "focusWorld": [
+        31.2,
+        -2.3,
+        12.56
+      ]
+    },
+    {
+      "id": "wine.barrel.2",
+      "room": "wine",
+      "asset": "barrel",
+      "source": "procedural",
+      "level": 0,
+      "localXYZm": [
+        35,
+        0.014,
+        9
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          34.55,
+          -3.3,
+          8.55
+        ],
+        [
+          35.45,
+          -2.3,
+          9.45
+        ]
+      ],
+      "focusWorld": [
+        35,
+        -2.3,
+        9.45
+      ]
+    },
+    {
+      "id": "wine.barrel.3",
+      "room": "wine",
+      "asset": "barrel",
+      "source": "procedural",
+      "level": 0,
+      "localXYZm": [
+        35,
+        0.014,
+        10.15
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          34.55,
+          -3.3,
+          9.700000000000001
+        ],
+        [
+          35.45,
+          -2.3,
+          10.6
+        ]
+      ],
+      "focusWorld": [
+        35,
+        -2.3,
+        10.6
+      ]
+    },
+    {
+      "id": "wine.bottles.4",
+      "room": "wine",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "verb": "wine",
+      "level": 0,
+      "localXYZm": [
+        26.94,
+        0.014,
+        8.23
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          26.12,
+          -3.3,
+          7.985
+        ],
+        [
+          27.76,
+          -0.94,
+          8.475
+        ]
+      ],
+      "focusWorld": [
+        26.94,
+        -2.0999999999999996,
+        8.475
+      ]
+    },
+    {
+      "id": "wine.bottles.5",
+      "room": "wine",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "verb": "wine",
+      "level": 0,
+      "localXYZm": [
+        28.62,
+        0.014,
+        8.23
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          27.8,
+          -3.3,
+          7.985
+        ],
+        [
+          29.44,
+          -0.94,
+          8.475
+        ]
+      ],
+      "focusWorld": [
+        28.62,
+        -2.0999999999999996,
+        8.475
+      ]
+    },
+    {
+      "id": "wine.bottles.6",
+      "room": "wine",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "verb": "wine",
+      "level": 0,
+      "localXYZm": [
+        30.3,
+        0.014,
+        8.23
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.48,
+          -3.3,
+          7.985
+        ],
+        [
+          31.12,
+          -0.94,
+          8.475
+        ]
+      ],
+      "focusWorld": [
+        30.3,
+        -2.0999999999999996,
+        8.475
+      ]
+    },
+    {
+      "id": "wine.bottles.7",
+      "room": "wine",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "verb": "wine",
+      "level": 0,
+      "localXYZm": [
+        31.98,
+        0.014,
+        8.23
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.16,
+          -3.3,
+          7.985
+        ],
+        [
+          32.8,
+          -0.94,
+          8.475
+        ]
+      ],
+      "focusWorld": [
+        31.98,
+        -2.0999999999999996,
+        8.475
+      ]
+    },
+    {
+      "id": "wine.bottles.8",
+      "room": "wine",
+      "asset": "bottles",
+      "source": "atelier.glb",
+      "verb": "wine",
+      "level": 0,
+      "localXYZm": [
+        33.660000000000004,
+        0.014,
+        8.23
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          32.84,
+          -3.3,
+          7.985
+        ],
+        [
+          34.480000000000004,
+          -0.94,
+          8.475
+        ]
+      ],
+      "focusWorld": [
+        33.660000000000004,
+        -2.0999999999999996,
+        8.475
+      ]
+    },
+    {
+      "id": "garage.post.0",
+      "room": "garage",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "vehicle",
+      "level": 0,
+      "localXYZm": [
+        30.3,
+        0.014,
+        16.6
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          30.1,
+          -3.3,
+          16.400000000000002
+        ],
+        [
+          30.5,
+          -2.12,
+          16.8
+        ]
+      ],
+      "focusWorld": [
+        30.3,
+        -2.12,
+        16.8
+      ]
+    },
+    {
+      "id": "garage.post.1",
+      "room": "garage",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "carDoor",
+      "level": 0,
+      "localXYZm": [
+        30.3,
+        0.014,
+        20.94
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          30.1,
+          -3.3,
+          20.740000000000002
+        ],
+        [
+          30.5,
+          -2.12,
+          21.14
+        ]
+      ],
+      "focusWorld": [
+        30.3,
+        -2.12,
+        21.14
+      ]
+    },
+    {
+      "id": "garage.storage.2",
+      "room": "garage",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        27.3,
+        0.014,
+        22
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          26.48,
+          -3.3,
+          21.755
+        ],
+        [
+          28.12,
+          -0.94,
+          22.245
+        ]
+      ],
+      "focusWorld": [
+        27.3,
+        -2.0999999999999996,
+        21.755
+      ]
+    },
+    {
+      "id": "service.monitor.0",
+      "room": "service",
+      "asset": "monitor",
+      "source": "procedural",
+      "verb": "panel",
+      "level": 0,
+      "localXYZm": [
+        20.7,
+        0.014,
+        21.92
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          19.7,
+          -3.3,
+          21.520000000000003
+        ],
+        [
+          21.7,
+          -1.5999999999999999,
+          22.32
+        ]
+      ],
+      "focusWorld": [
+        20.7,
+        -1.9799999999999998,
+        21.520000000000003
+      ]
+    },
+    {
+      "id": "service.storage.1",
+      "room": "service",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        13.38,
+        0.014,
+        21.96
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          12.56,
+          -3.3,
+          21.715
+        ],
+        [
+          14.200000000000001,
+          -0.94,
+          22.205000000000002
+        ]
+      ],
+      "focusWorld": [
+        13.38,
+        -2.0999999999999996,
+        21.715
+      ]
+    },
+    {
+      "id": "service.storage.2",
+      "room": "service",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 0,
+      "localXYZm": [
+        15.1,
+        0.014,
+        21.96
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          14.28,
+          -3.3,
+          21.715
+        ],
+        [
+          15.92,
+          -0.94,
+          22.205000000000002
+        ]
+      ],
+      "focusWorld": [
+        15.1,
+        -2.0999999999999996,
+        21.715
+      ]
+    },
+    {
+      "id": "living.firebox.0",
+      "room": "living",
+      "asset": "firebox",
+      "source": "procedural",
+      "verb": "fire",
+      "level": 1,
+      "localXYZm": [
+        1.05,
+        0.014,
+        5.9
+      ],
+      "yaw": 1.5707963267948966,
+      "boundsWorld": [
+        [
+          0.8300000000000001,
+          0,
+          4.550000000000001
+        ],
+        [
+          1.27,
+          1.3,
+          7.25
+        ]
+      ],
+      "focusWorld": [
+        1.27,
+        1.3,
+        5.9
+      ]
+    },
+    {
+      "id": "living.armchair.1",
+      "room": "living",
+      "asset": "armchair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        2.28,
+        0.014,
+        8.95
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          1.8399999999999999,
+          0,
+          8.51825
+        ],
+        [
+          2.7199999999999998,
+          1.115,
+          9.381749999999998
+        ]
+      ],
+      "focusWorld": [
+        2.28,
+        1,
+        8.95
+      ]
+    },
+    {
+      "id": "living.armchair.2",
+      "room": "living",
+      "asset": "armchair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        3.6,
+        0.014,
+        8.95
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          3.16,
+          0,
+          8.51825
+        ],
+        [
+          4.04,
+          1.115,
+          9.381749999999998
+        ]
+      ],
+      "focusWorld": [
+        3.6,
+        1,
+        8.95
+      ]
+    },
+    {
+      "id": "library.armchair.0",
+      "room": "library",
+      "asset": "armchair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        7,
+        0.014,
+        15.56
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          6.56,
+          0,
+          15.128250000000001
+        ],
+        [
+          7.44,
+          1.115,
+          15.99175
+        ]
+      ],
+      "focusWorld": [
+        7,
+        1,
+        15.56
+      ]
+    },
+    {
+      "id": "library.tea.1",
+      "room": "library",
+      "asset": "tea",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        8.24,
+        0.014,
+        15.8
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          7.805000000000001,
+          0,
+          15.425
+        ],
+        [
+          8.675,
+          0.48,
+          16.175
+        ]
+      ],
+      "focusWorld": [
+        8.24,
+        0.48,
+        16.175
+      ]
+    },
+    {
+      "id": "library.ladder.2",
+      "room": "library",
+      "asset": "ladder",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        3.95,
+        0.014,
+        12.96
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          3.67,
+          0,
+          12.865
+        ],
+        [
+          4.23,
+          2.3,
+          13.055000000000001
+        ]
+      ],
+      "focusWorld": [
+        3.95,
+        1.32,
+        13.055000000000001
+      ]
+    },
+    {
+      "id": "library.books.3",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "verb": "read",
+      "level": 1,
+      "localXYZm": [
+        2.64,
+        0.014,
+        12.07
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          1.8200000000000003,
+          0,
+          11.825000000000001
+        ],
+        [
+          3.46,
+          2.36,
+          12.315
+        ]
+      ],
+      "focusWorld": [
+        2.64,
+        1.2,
+        12.315
+      ]
+    },
+    {
+      "id": "library.books.4",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "verb": "read",
+      "level": 1,
+      "localXYZm": [
+        4.32,
+        0.014,
+        12.07
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          3.5000000000000004,
+          0,
+          11.825000000000001
+        ],
+        [
+          5.140000000000001,
+          2.36,
+          12.315
+        ]
+      ],
+      "focusWorld": [
+        4.32,
+        1.2,
+        12.315
+      ]
+    },
+    {
+      "id": "library.books.5",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "verb": "read",
+      "level": 1,
+      "localXYZm": [
+        6,
+        0.014,
+        12.07
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          5.18,
+          0,
+          11.825000000000001
+        ],
+        [
+          6.82,
+          2.36,
+          12.315
+        ]
+      ],
+      "focusWorld": [
+        6,
+        1.2,
+        12.315
+      ]
+    },
+    {
+      "id": "library.books.6",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        6,
+        0.014,
+        21.99
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          5.18,
+          0,
+          21.744999999999997
+        ],
+        [
+          6.82,
+          2.36,
+          22.235
+        ]
+      ],
+      "focusWorld": [
+        6,
+        1.2,
+        21.744999999999997
+      ]
+    },
+    {
+      "id": "library.books.7",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "verb": "read",
+      "level": 1,
+      "localXYZm": [
+        7.68,
+        0.014,
+        12.07
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          6.859999999999999,
+          0,
+          11.825000000000001
+        ],
+        [
+          8.5,
+          2.36,
+          12.315
+        ]
+      ],
+      "focusWorld": [
+        7.68,
+        1.2,
+        12.315
+      ]
+    },
+    {
+      "id": "library.books.8",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        7.68,
+        0.014,
+        21.99
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          6.859999999999999,
+          0,
+          21.744999999999997
+        ],
+        [
+          8.5,
+          2.36,
+          22.235
+        ]
+      ],
+      "focusWorld": [
+        7.68,
+        1.2,
+        21.744999999999997
+      ]
+    },
+    {
+      "id": "library.books.9",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "verb": "read",
+      "level": 1,
+      "localXYZm": [
+        9.36,
+        0.014,
+        12.07
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          8.54,
+          0,
+          11.825000000000001
+        ],
+        [
+          10.18,
+          2.36,
+          12.315
+        ]
+      ],
+      "focusWorld": [
+        9.36,
+        1.2,
+        12.315
+      ]
+    },
+    {
+      "id": "library.books.10",
+      "room": "library",
+      "asset": "books",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        9.36,
+        0.014,
+        21.99
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          8.54,
+          0,
+          21.744999999999997
+        ],
+        [
+          10.18,
+          2.36,
+          22.235
+        ]
+      ],
+      "focusWorld": [
+        9.36,
+        1.2,
+        21.744999999999997
+      ]
+    },
+    {
+      "id": "spa.bench.0",
+      "room": "spa",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        14,
+        0.014,
+        1.35
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          13.075,
+          0,
+          0.9700000000000001
+        ],
+        [
+          14.925,
+          0.54,
+          1.73
+        ]
+      ],
+      "focusWorld": [
+        14,
+        1,
+        1.35
+      ]
+    },
+    {
+      "id": "spa.linen.1",
+      "room": "spa",
+      "asset": "linen",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        23.35,
+        0.014,
+        1
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          22.53,
+          0,
+          0.755
+        ],
+        [
+          24.17,
+          2.36,
+          1.245
+        ]
+      ],
+      "focusWorld": [
+        23.35,
+        1.2,
+        1.245
+      ]
+    },
+    {
+      "id": "spa.tub.2",
+      "room": "spa",
+      "asset": "tub",
+      "source": "procedural",
+      "verb": "water",
+      "level": 1,
+      "localXYZm": [
+        20.7,
+        0.014,
+        1.64
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          19.55,
+          0,
+          0.9749999999999999
+        ],
+        [
+          21.849999999999998,
+          0.72,
+          2.3049999999999997
+        ]
+      ],
+      "focusWorld": [
+        20.7,
+        0.72,
+        2.3049999999999997
+      ]
+    },
+    {
+      "id": "spa.post.3",
+      "room": "spa",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "steam",
+      "level": 1,
+      "localXYZm": [
+        16,
+        0.014,
+        1.21
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          15.8,
+          0,
+          1.01
+        ],
+        [
+          16.2,
+          1.18,
+          1.41
+        ]
+      ],
+      "focusWorld": [
+        16,
+        1.18,
+        1.41
+      ]
+    },
+    {
+      "id": "kitchen.espresso.0",
+      "room": "kitchen",
+      "asset": "espresso",
+      "source": "procedural",
+      "verb": "coffee",
+      "level": 1,
+      "localXYZm": [
+        29.4,
+        1.024,
+        1.31
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.125,
+          1.01,
+          1.05
+        ],
+        [
+          29.674999999999997,
+          1.5899999999999999,
+          1.57
+        ]
+      ],
+      "focusWorld": [
+        29.4,
+        1.5899999999999999,
+        1.57
+      ]
+    },
+    {
+      "id": "kitchen.storage.1",
+      "room": "kitchen",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "verb": "open",
+      "level": 1,
+      "localXYZm": [
+        35.98,
+        0.014,
+        5.1
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          35.735,
+          0,
+          4.279999999999999
+        ],
+        [
+          36.224999999999994,
+          2.36,
+          5.92
+        ]
+      ],
+      "focusWorld": [
+        35.735,
+        1.2,
+        5.1
+      ]
+    },
+    {
+      "id": "kitchen.stool.2",
+      "room": "kitchen",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        29.49,
+        0.014,
+        5.95
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          29.23395,
+          0,
+          5.697
+        ],
+        [
+          29.746049999999997,
+          0.82,
+          6.203
+        ]
+      ],
+      "focusWorld": [
+        29.49,
+        1,
+        5.95
+      ]
+    },
+    {
+      "id": "kitchen.stool.3",
+      "room": "kitchen",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        30.68,
+        0.014,
+        5.95
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          30.42395,
+          0,
+          5.697
+        ],
+        [
+          30.936049999999998,
+          0.82,
+          6.203
+        ]
+      ],
+      "focusWorld": [
+        30.68,
+        1,
+        5.95
+      ]
+    },
+    {
+      "id": "kitchen.stool.4",
+      "room": "kitchen",
+      "asset": "stool",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        31.87,
+        0.014,
+        5.95
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          31.613950000000003,
+          0,
+          5.697
+        ],
+        [
+          32.12605,
+          0.82,
+          6.203
+        ]
+      ],
+      "focusWorld": [
+        31.87,
+        1,
+        5.95
+      ]
+    },
+    {
+      "id": "dining.table.0",
+      "room": "dining",
+      "asset": "table",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 1,
+      "localXYZm": [
+        31,
+        0.014,
+        11.55
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.4,
+          0,
+          10.975000000000001
+        ],
+        [
+          32.6,
+          0.78,
+          12.125
+        ]
+      ],
+      "focusWorld": [
+        31,
+        2.2,
+        11.55
+      ]
+    },
+    {
+      "id": "dining.desk.1",
+      "room": "dining",
+      "asset": "desk",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        35.8,
+        0.014,
+        11.5
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          35.4,
+          0,
+          10.5
+        ],
+        [
+          36.199999999999996,
+          0.78,
+          12.5
+        ]
+      ],
+      "focusWorld": [
+        35.4,
+        0.78,
+        11.5
+      ]
+    },
+    {
+      "id": "dining.chair.2",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        29.91,
+        0.014,
+        10.420000000000002
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.655,
+          0,
+          9.990750000000002
+        ],
+        [
+          30.165,
+          1.0954,
+          10.849250000000001
+        ]
+      ],
+      "focusWorld": [
+        29.91,
+        1,
+        10.420000000000002
+      ]
+    },
+    {
+      "id": "dining.chair.3",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        31,
+        0.014,
+        10.420000000000002
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          30.745,
+          0,
+          9.990750000000002
+        ],
+        [
+          31.255,
+          1.0954,
+          10.849250000000001
+        ]
+      ],
+      "focusWorld": [
+        31,
+        1,
+        10.420000000000002
+      ]
+    },
+    {
+      "id": "dining.chair.4",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        32.09,
+        0.014,
+        10.420000000000002
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.835000000000004,
+          0,
+          9.990750000000002
+        ],
+        [
+          32.345000000000006,
+          1.0954,
+          10.849250000000001
+        ]
+      ],
+      "focusWorld": [
+        32.09,
+        1,
+        10.420000000000002
+      ]
+    },
+    {
+      "id": "dining.chair.5",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        28.86,
+        0.014,
+        11.55
+      ],
+      "yaw": 1.5707963267948966,
+      "boundsWorld": [
+        [
+          28.43075,
+          0,
+          11.295
+        ],
+        [
+          29.28925,
+          1.0954,
+          11.805000000000001
+        ]
+      ],
+      "focusWorld": [
+        28.86,
+        1,
+        11.55
+      ]
+    },
+    {
+      "id": "dining.chair.6",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        29.91,
+        0.014,
+        12.68
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          29.655,
+          0,
+          12.25075
+        ],
+        [
+          30.165,
+          1.0954,
+          13.10925
+        ]
+      ],
+      "focusWorld": [
+        29.91,
+        1,
+        12.68
+      ]
+    },
+    {
+      "id": "dining.chair.7",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        31,
+        0.014,
+        12.68
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          30.745,
+          0,
+          12.25075
+        ],
+        [
+          31.255,
+          1.0954,
+          13.10925
+        ]
+      ],
+      "focusWorld": [
+        31,
+        1,
+        12.68
+      ]
+    },
+    {
+      "id": "dining.chair.8",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        32.09,
+        0.014,
+        12.68
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          31.835000000000004,
+          0,
+          12.25075
+        ],
+        [
+          32.345000000000006,
+          1.0954,
+          13.10925
+        ]
+      ],
+      "focusWorld": [
+        32.09,
+        1,
+        12.68
+      ]
+    },
+    {
+      "id": "dining.chair.9",
+      "room": "dining",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        33.14,
+        0.014,
+        11.55
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          32.71075,
+          0,
+          11.295
+        ],
+        [
+          33.569250000000004,
+          1.0954,
+          11.805000000000001
+        ]
+      ],
+      "focusWorld": [
+        33.14,
+        1,
+        11.55
+      ]
+    },
+    {
+      "id": "greenhouse.hammock.0",
+      "room": "greenhouse",
+      "asset": "hammock",
+      "source": "procedural",
+      "verb": "sit",
+      "level": 1,
+      "localXYZm": [
+        27.98,
+        0.014,
+        21.42
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          26.95,
+          0,
+          21.035
+        ],
+        [
+          29.01,
+          0.82,
+          21.805000000000003
+        ]
+      ],
+      "focusWorld": [
+        27.98,
+        1,
+        21.42
+      ]
+    },
+    {
+      "id": "greenhouse.tea.1",
+      "room": "greenhouse",
+      "asset": "tea",
+      "source": "atelier.glb",
+      "level": 1,
+      "localXYZm": [
+        28,
+        0.014,
+        20.11
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          27.565,
+          0,
+          19.735
+        ],
+        [
+          28.435,
+          0.48,
+          20.485
+        ]
+      ],
+      "focusWorld": [
+        28,
+        0.48,
+        20.485
+      ]
+    },
+    {
+      "id": "greenhouse.planter.2",
+      "room": "greenhouse",
+      "asset": "planter",
+      "source": "procedural",
+      "verb": "plant",
+      "level": 1,
+      "localXYZm": [
+        29.98,
+        0.014,
+        16.74
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.565,
+          0,
+          16.319999999999997
+        ],
+        [
+          30.395,
+          1.1,
+          17.16
+        ]
+      ],
+      "focusWorld": [
+        29.98,
+        1.1,
+        17.16
+      ]
+    },
+    {
+      "id": "greenhouse.planter.3",
+      "room": "greenhouse",
+      "asset": "planter",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        30.01,
+        0.014,
+        17.88
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.595000000000002,
+          0,
+          17.459999999999997
+        ],
+        [
+          30.425,
+          1.1,
+          18.3
+        ]
+      ],
+      "focusWorld": [
+        30.01,
+        1.1,
+        18.3
+      ]
+    },
+    {
+      "id": "greenhouse.planter.4",
+      "room": "greenhouse",
+      "asset": "planter",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        30.01,
+        0.014,
+        19
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.595000000000002,
+          0,
+          18.58
+        ],
+        [
+          30.425,
+          1.1,
+          19.42
+        ]
+      ],
+      "focusWorld": [
+        30.01,
+        1.1,
+        19.42
+      ]
+    },
+    {
+      "id": "greenhouse.planter.5",
+      "room": "greenhouse",
+      "asset": "planter",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        30.01,
+        0.014,
+        20.119999999999997
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.595000000000002,
+          0,
+          19.699999999999996
+        ],
+        [
+          30.425,
+          1.1,
+          20.54
+        ]
+      ],
+      "focusWorld": [
+        30.01,
+        1.1,
+        20.54
+      ]
+    },
+    {
+      "id": "greenhouse.planter.6",
+      "room": "greenhouse",
+      "asset": "planter",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        30.01,
+        0.014,
+        21.24
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.595000000000002,
+          0,
+          20.819999999999997
+        ],
+        [
+          30.425,
+          1.1,
+          21.66
+        ]
+      ],
+      "focusWorld": [
+        30.01,
+        1.1,
+        21.66
+      ]
+    },
+    {
+      "id": "foyer.storage.0",
+      "room": "foyer",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "verb": "style",
+      "level": 1,
+      "localXYZm": [
+        21.73,
+        0.014,
+        21.36
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          21.485,
+          0,
+          20.54
+        ],
+        [
+          21.975,
+          2.36,
+          22.18
+        ]
+      ],
+      "focusWorld": [
+        21.485,
+        1.2,
+        21.36
+      ]
+    },
+    {
+      "id": "foyer.wc.1",
+      "room": "foyer",
+      "asset": "wc",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        20.29,
+        0.014,
+        22.02
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          19.939999999999998,
+          0,
+          21.63
+        ],
+        [
+          20.64,
+          0.83,
+          22.41
+        ]
+      ],
+      "focusWorld": [
+        20.29,
+        0.83,
+        21.63
+      ]
+    },
+    {
+      "id": "foyer.partition.2",
+      "room": "foyer",
+      "asset": "partition",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        19.68,
+        0.014,
+        21.87
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          19.63,
+          0,
+          21.220000000000002
+        ],
+        [
+          19.73,
+          2.94,
+          22.52
+        ]
+      ],
+      "focusWorld": [
+        19.68,
+        1.32,
+        22.52
+      ]
+    },
+    {
+      "id": "foyer.divider.3",
+      "room": "foyer",
+      "asset": "divider",
+      "source": "procedural",
+      "level": 1,
+      "localXYZm": [
+        20.04,
+        0.014,
+        21.21
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          19.63,
+          0,
+          21.165
+        ],
+        [
+          20.45,
+          2.94,
+          21.255000000000003
+        ]
+      ],
+      "focusWorld": [
+        20.04,
+        1.32,
+        21.255000000000003
+      ]
+    },
+    {
+      "id": "bedroom.bed.0",
+      "room": "bedroom",
+      "asset": "bed",
+      "source": "atelier.glb",
+      "verb": "sleep",
+      "level": 2,
+      "localXYZm": [
+        5.9,
+        0.014,
+        2.16
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          4.78,
+          3.3,
+          1.0250000000000001
+        ],
+        [
+          7.0200000000000005,
+          4.58,
+          3.295
+        ]
+      ],
+      "focusWorld": [
+        5.9,
+        4.3,
+        2.16
+      ]
+    },
+    {
+      "id": "bedroom.armchair.1",
+      "room": "bedroom",
+      "asset": "armchair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        8.7,
+        0.014,
+        8.7
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          8.26,
+          3.3,
+          8.26825
+        ],
+        [
+          9.139999999999999,
+          4.415,
+          9.131749999999998
+        ]
+      ],
+      "focusWorld": [
+        8.7,
+        4.3,
+        8.7
+      ]
+    },
+    {
+      "id": "bedroom.shade.2",
+      "room": "bedroom",
+      "asset": "shade",
+      "source": "procedural",
+      "verb": "blind",
+      "level": 2,
+      "localXYZm": [
+        1,
+        0.014,
+        6
+      ],
+      "yaw": 1.5707963267948966,
+      "boundsWorld": [
+        [
+          0.91,
+          3.3,
+          4.5
+        ],
+        [
+          1.09,
+          6,
+          7.5
+        ]
+      ],
+      "focusWorld": [
+        1.09,
+        4.62,
+        6
+      ]
+    },
+    {
+      "id": "bedroom.desk.3",
+      "room": "bedroom",
+      "asset": "desk",
+      "source": "atelier.glb",
+      "level": 2,
+      "localXYZm": [
+        5,
+        0.014,
+        10.68
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          4,
+          3.3,
+          10.28
+        ],
+        [
+          6,
+          4.08,
+          11.08
+        ]
+      ],
+      "focusWorld": [
+        5,
+        4.08,
+        10.28
+      ]
+    },
+    {
+      "id": "bedroom.nightstand.4",
+      "room": "bedroom",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 2,
+      "localXYZm": [
+        4.3100000000000005,
+        0.014,
+        1.56
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          4.000000000000001,
+          3.3,
+          1.28
+        ],
+        [
+          4.62,
+          3.82,
+          1.84
+        ]
+      ],
+      "focusWorld": [
+        4.3100000000000005,
+        3.82,
+        1.84
+      ]
+    },
+    {
+      "id": "bedroom.nightstand.5",
+      "room": "bedroom",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 2,
+      "localXYZm": [
+        7.49,
+        0.014,
+        1.56
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          7.180000000000001,
+          3.3,
+          1.28
+        ],
+        [
+          7.8,
+          3.82,
+          1.84
+        ]
+      ],
+      "focusWorld": [
+        7.49,
+        3.82,
+        1.84
+      ]
+    },
+    {
+      "id": "wardrobe.linen.0",
+      "room": "wardrobe",
+      "asset": "linen",
+      "source": "atelier.glb",
+      "verb": "open",
+      "level": 2,
+      "localXYZm": [
+        2.58,
+        0.014,
+        12.17
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          1.7600000000000002,
+          3.3,
+          11.925
+        ],
+        [
+          3.4,
+          5.66,
+          12.415
+        ]
+      ],
+      "focusWorld": [
+        2.58,
+        4.5,
+        12.415
+      ]
+    },
+    {
+      "id": "wardrobe.vanity.1",
+      "room": "wardrobe",
+      "asset": "vanity",
+      "source": "procedural",
+      "verb": "style",
+      "level": 2,
+      "localXYZm": [
+        8.04,
+        0.014,
+        14.17
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          7.114999999999999,
+          3.3,
+          13.85
+        ],
+        [
+          8.965,
+          5.3,
+          14.49
+        ]
+      ],
+      "focusWorld": [
+        8.04,
+        4.62,
+        14.49
+      ]
+    },
+    {
+      "id": "wardrobe.tub.2",
+      "room": "wardrobe",
+      "asset": "tub",
+      "source": "procedural",
+      "verb": "water",
+      "level": 2,
+      "localXYZm": [
+        9.85,
+        0.014,
+        12.65
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          8.7,
+          3.3,
+          11.985
+        ],
+        [
+          11,
+          4.02,
+          13.315000000000001
+        ]
+      ],
+      "focusWorld": [
+        9.85,
+        4.02,
+        13.315000000000001
+      ]
+    },
+    {
+      "id": "wardrobe.stall.3",
+      "room": "wardrobe",
+      "asset": "stall",
+      "source": "procedural",
+      "verb": "shower",
+      "level": 2,
+      "localXYZm": [
+        2,
+        0.014,
+        20.9
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          1.2,
+          3.3,
+          20.13
+        ],
+        [
+          2.8,
+          5.68,
+          21.669999999999998
+        ]
+      ],
+      "focusWorld": [
+        2,
+        4.62,
+        21.669999999999998
+      ]
+    },
+    {
+      "id": "wardrobe.wc.4",
+      "room": "wardrobe",
+      "asset": "wc",
+      "source": "procedural",
+      "level": 2,
+      "localXYZm": [
+        5,
+        0.014,
+        21.53
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          4.65,
+          3.3,
+          21.14
+        ],
+        [
+          5.35,
+          4.13,
+          21.92
+        ]
+      ],
+      "focusWorld": [
+        5,
+        4.13,
+        21.92
+      ]
+    },
+    {
+      "id": "studio.monitor.0",
+      "room": "studio",
+      "asset": "monitor",
+      "source": "procedural",
+      "verb": "work",
+      "level": 2,
+      "localXYZm": [
+        18.5,
+        0.014,
+        1.26
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          17.5,
+          3.3,
+          0.86
+        ],
+        [
+          19.5,
+          5,
+          1.6600000000000001
+        ]
+      ],
+      "focusWorld": [
+        18.5,
+        4.62,
+        1.6600000000000001
+      ]
+    },
+    {
+      "id": "studio.chair.1",
+      "room": "studio",
+      "asset": "chair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        18.5,
+        0.014,
+        2.38
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          18.245,
+          3.3,
+          1.9507499999999998
+        ],
+        [
+          18.755,
+          4.3953999999999995,
+          2.80925
+        ]
+      ],
+      "focusWorld": [
+        18.5,
+        4.3,
+        2.38
+      ]
+    },
+    {
+      "id": "studio.nightstand.2",
+      "room": "studio",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 2,
+      "localXYZm": [
+        20.2,
+        0.014,
+        1.31
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          19.89,
+          3.3,
+          1.03
+        ],
+        [
+          20.509999999999998,
+          3.82,
+          1.59
+        ]
+      ],
+      "focusWorld": [
+        20.2,
+        3.82,
+        1.59
+      ]
+    },
+    {
+      "id": "studio.records.3",
+      "room": "studio",
+      "asset": "records",
+      "source": "atelier.glb",
+      "level": 2,
+      "localXYZm": [
+        13.5,
+        0.014,
+        1
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          12.68,
+          3.3,
+          0.755
+        ],
+        [
+          14.32,
+          5.66,
+          1.245
+        ]
+      ],
+      "focusWorld": [
+        13.5,
+        4.5,
+        1.245
+      ]
+    },
+    {
+      "id": "guest.bed.0",
+      "room": "guest",
+      "asset": "bed",
+      "source": "atelier.glb",
+      "verb": "sleep",
+      "level": 2,
+      "localXYZm": [
+        31,
+        0.014,
+        2.16
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.88,
+          3.3,
+          1.0250000000000001
+        ],
+        [
+          32.12,
+          4.58,
+          3.295
+        ]
+      ],
+      "focusWorld": [
+        31,
+        4.3,
+        2.16
+      ]
+    },
+    {
+      "id": "guest.bench.1",
+      "room": "guest",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        35.7,
+        0.014,
+        4
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          35.32,
+          3.3,
+          3.075
+        ],
+        [
+          36.080000000000005,
+          3.84,
+          4.925
+        ]
+      ],
+      "focusWorld": [
+        35.7,
+        4.3,
+        4
+      ]
+    },
+    {
+      "id": "guest.desk.2",
+      "room": "guest",
+      "asset": "desk",
+      "source": "atelier.glb",
+      "level": 2,
+      "localXYZm": [
+        27.63,
+        0.014,
+        1.26
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          26.63,
+          3.3,
+          0.86
+        ],
+        [
+          28.63,
+          4.08,
+          1.6600000000000001
+        ]
+      ],
+      "focusWorld": [
+        27.63,
+        4.08,
+        1.6600000000000001
+      ]
+    },
+    {
+      "id": "guest.storage.3",
+      "room": "guest",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "verb": "open",
+      "level": 2,
+      "localXYZm": [
+        34.5,
+        0.014,
+        7.13
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          33.68,
+          3.3,
+          6.885
+        ],
+        [
+          35.32,
+          5.66,
+          7.375
+        ]
+      ],
+      "focusWorld": [
+        34.5,
+        4.5,
+        6.885
+      ]
+    },
+    {
+      "id": "guest.nightstand.4",
+      "room": "guest",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 2,
+      "localXYZm": [
+        29.41,
+        0.014,
+        1.56
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          29.1,
+          3.3,
+          1.28
+        ],
+        [
+          29.72,
+          3.82,
+          1.84
+        ]
+      ],
+      "focusWorld": [
+        29.41,
+        3.82,
+        1.84
+      ]
+    },
+    {
+      "id": "guest.nightstand.5",
+      "room": "guest",
+      "asset": "nightstand",
+      "source": "atelier.glb",
+      "verb": "lamp",
+      "level": 2,
+      "localXYZm": [
+        32.59,
+        0.014,
+        1.56
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          32.28,
+          3.3,
+          1.28
+        ],
+        [
+          32.900000000000006,
+          3.82,
+          1.84
+        ]
+      ],
+      "focusWorld": [
+        32.59,
+        3.82,
+        1.84
+      ]
+    },
+    {
+      "id": "art.piano.0",
+      "room": "art",
+      "asset": "piano",
+      "source": "atelier.glb",
+      "verb": "note",
+      "level": 2,
+      "localXYZm": [
+        28,
+        0.014,
+        8.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          27.175,
+          3.3,
+          8.135
+        ],
+        [
+          28.825,
+          4.54,
+          8.865
+        ]
+      ],
+      "focusWorld": [
+        28,
+        4.5,
+        8.865
+      ]
+    },
+    {
+      "id": "art.canvas.1",
+      "room": "art",
+      "asset": "canvas",
+      "source": "procedural",
+      "verb": "paint",
+      "level": 2,
+      "localXYZm": [
+        32.1,
+        0.014,
+        8.54
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.290000000000003,
+          3.3,
+          8.27
+        ],
+        [
+          32.910000000000004,
+          5.3,
+          8.809999999999999
+        ]
+      ],
+      "focusWorld": [
+        32.1,
+        4.62,
+        8.809999999999999
+      ]
+    },
+    {
+      "id": "art.armchair.2",
+      "room": "art",
+      "asset": "armchair",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        34.5,
+        0.014,
+        13.98
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          34.06,
+          3.3,
+          13.548250000000001
+        ],
+        [
+          34.94,
+          4.415,
+          14.41175
+        ]
+      ],
+      "focusWorld": [
+        34.5,
+        4.3,
+        13.98
+      ]
+    },
+    {
+      "id": "art.bench.3",
+      "room": "art",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        28,
+        0.014,
+        9.6
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          27.075,
+          3.3,
+          9.219999999999999
+        ],
+        [
+          28.925,
+          3.84,
+          9.98
+        ]
+      ],
+      "focusWorld": [
+        28,
+        4.3,
+        9.6
+      ]
+    },
+    {
+      "id": "skybridge.settee.0",
+      "room": "skybridge",
+      "asset": "settee",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 2,
+      "localXYZm": [
+        19.84,
+        0.014,
+        21.68
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          18.84,
+          3.3,
+          21.24825
+        ],
+        [
+          20.84,
+          4.415,
+          22.11175
+        ]
+      ],
+      "focusWorld": [
+        19.84,
+        4.3,
+        21.68
+      ]
+    },
+    {
+      "id": "skybridge.post.1",
+      "room": "skybridge",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "photo",
+      "level": 2,
+      "localXYZm": [
+        15,
+        0.014,
+        21.45
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          14.8,
+          3.3,
+          21.25
+        ],
+        [
+          15.2,
+          4.4799999999999995,
+          21.65
+        ]
+      ],
+      "focusWorld": [
+        15,
+        4.4799999999999995,
+        21.65
+      ]
+    },
+    {
+      "id": "skybridge.books.2",
+      "room": "skybridge",
+      "asset": "books",
+      "source": "atelier.glb",
+      "level": 2,
+      "localXYZm": [
+        12.49,
+        0.014,
+        20.41
+      ],
+      "yaw": 1.5707963267948966,
+      "boundsWorld": [
+        [
+          12.245000000000001,
+          3.3,
+          19.59
+        ],
+        [
+          12.735,
+          5.66,
+          21.23
+        ]
+      ],
+      "focusWorld": [
+        12.735,
+        4.5,
+        20.41
+      ]
+    },
+    {
+      "id": "observatory_lobby.chart.0",
+      "room": "observatory_lobby",
+      "asset": "chart",
+      "source": "procedural",
+      "verb": "sky",
+      "level": 2,
+      "localXYZm": [
+        33.18,
+        0.014,
+        16
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          32.2,
+          3.3,
+          15.84
+        ],
+        [
+          34.16,
+          5.3,
+          16.16
+        ]
+      ],
+      "focusWorld": [
+        33.18,
+        4.62,
+        16.16
+      ]
+    },
+    {
+      "id": "observatory_lobby.storage.1",
+      "room": "observatory_lobby",
+      "asset": "storage",
+      "source": "atelier.glb",
+      "level": 2,
+      "localXYZm": [
+        35,
+        0.014,
+        21.9
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          34.18,
+          3.3,
+          21.654999999999998
+        ],
+        [
+          35.82,
+          5.66,
+          22.145
+        ]
+      ],
+      "focusWorld": [
+        35,
+        4.5,
+        21.654999999999998
+      ]
+    },
+    {
+      "id": "observatory.scope.0",
+      "room": "observatory",
+      "asset": "scope",
+      "source": "atelier.glb",
+      "verb": "zoom",
+      "level": 3,
+      "localXYZm": [
+        33.1,
+        0.014,
+        18.7
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          32.642050000000005,
+          6.6,
+          18.1292
+        ],
+        [
+          33.55795,
+          8.6067,
+          19.270799999999998
+        ]
+      ],
+      "focusWorld": [
+        33.1,
+        7.8,
+        19.271
+      ]
+    },
+    {
+      "id": "observatory.post.1",
+      "room": "observatory",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "dome",
+      "level": 3,
+      "localXYZm": [
+        31.37,
+        0.014,
+        17.48
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.17,
+          6.6,
+          17.28
+        ],
+        [
+          31.57,
+          7.779999999999999,
+          17.68
+        ]
+      ],
+      "focusWorld": [
+        31.37,
+        7.779999999999999,
+        17.68
+      ]
+    },
+    {
+      "id": "observatory.recliner.2",
+      "room": "observatory",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        34.85,
+        0.014,
+        21.3
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          34.38,
+          6.6,
+          20.86825
+        ],
+        [
+          35.32,
+          7.715,
+          21.73175
+        ]
+      ],
+      "focusWorld": [
+        34.85,
+        7.6,
+        21.3
+      ]
+    },
+    {
+      "id": "observatory.chart.3",
+      "room": "observatory",
+      "asset": "chart",
+      "source": "procedural",
+      "verb": "sky",
+      "level": 3,
+      "localXYZm": [
+        35.86,
+        0.014,
+        17.61
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          35.7,
+          6.6,
+          16.63
+        ],
+        [
+          36.019999999999996,
+          8.6,
+          18.59
+        ]
+      ],
+      "focusWorld": [
+        35.7,
+        7.92,
+        17.61
+      ]
+    },
+    {
+      "id": "terrace_w.bench.0",
+      "room": "terrace_w",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        4,
+        0.014,
+        9.3
+      ],
+      "yaw": 1.5707963267948966,
+      "boundsWorld": [
+        [
+          3.62,
+          6.6,
+          8.375
+        ],
+        [
+          4.38,
+          7.14,
+          10.225000000000001
+        ]
+      ],
+      "focusWorld": [
+        4,
+        7.6,
+        9.3
+      ]
+    },
+    {
+      "id": "terrace_w.post.1",
+      "room": "terrace_w",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "garden",
+      "level": 3,
+      "localXYZm": [
+        4,
+        0.014,
+        11
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          3.8,
+          6.6,
+          10.8
+        ],
+        [
+          4.2,
+          7.779999999999999,
+          11.2
+        ]
+      ],
+      "focusWorld": [
+        4,
+        7.779999999999999,
+        11.2
+      ]
+    },
+    {
+      "id": "terrace_n.settee.0",
+      "room": "terrace_n",
+      "asset": "settee",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        18.5,
+        0.014,
+        1.65
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          17.5,
+          6.6,
+          1.2182499999999998
+        ],
+        [
+          19.5,
+          7.715,
+          2.08175
+        ]
+      ],
+      "focusWorld": [
+        18.5,
+        7.6,
+        1.65
+      ]
+    },
+    {
+      "id": "terrace_n.tea.1",
+      "room": "terrace_n",
+      "asset": "tea",
+      "source": "atelier.glb",
+      "level": 3,
+      "localXYZm": [
+        18.5,
+        0.014,
+        2.9
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          18.065,
+          6.6,
+          2.525
+        ],
+        [
+          18.935,
+          7.08,
+          3.275
+        ]
+      ],
+      "focusWorld": [
+        18.5,
+        7.08,
+        3.275
+      ]
+    },
+    {
+      "id": "terrace_e.bench.0",
+      "room": "terrace_e",
+      "asset": "bench",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        32,
+        0.014,
+        7.7
+      ],
+      "yaw": 4.71238898038469,
+      "boundsWorld": [
+        [
+          31.62,
+          6.6,
+          6.775
+        ],
+        [
+          32.38,
+          7.14,
+          8.625
+        ]
+      ],
+      "focusWorld": [
+        32,
+        7.6,
+        7.7
+      ]
+    },
+    {
+      "id": "terrace_e.post.1",
+      "room": "terrace_e",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "garden",
+      "level": 3,
+      "localXYZm": [
+        32,
+        0.014,
+        9.4
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          31.8,
+          6.6,
+          9.200000000000001
+        ],
+        [
+          32.2,
+          7.779999999999999,
+          9.6
+        ]
+      ],
+      "focusWorld": [
+        32,
+        7.779999999999999,
+        9.6
+      ]
+    },
+    {
+      "id": "terrace_s.recliner.0",
+      "room": "terrace_s",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        17.5,
+        0.014,
+        21.29
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          17.03,
+          6.6,
+          20.858249999999998
+        ],
+        [
+          17.97,
+          7.715,
+          21.72175
+        ]
+      ],
+      "focusWorld": [
+        17.5,
+        7.6,
+        21.29
+      ]
+    },
+    {
+      "id": "terrace_s.recliner.1",
+      "room": "terrace_s",
+      "asset": "recliner",
+      "source": "atelier.glb",
+      "verb": "sit",
+      "level": 3,
+      "localXYZm": [
+        19,
+        0.014,
+        21.29
+      ],
+      "yaw": 3.141592653589793,
+      "boundsWorld": [
+        [
+          18.53,
+          6.6,
+          20.858249999999998
+        ],
+        [
+          19.47,
+          7.715,
+          21.72175
+        ]
+      ],
+      "focusWorld": [
+        19,
+        7.6,
+        21.29
+      ]
+    },
+    {
+      "id": "terrace_s.post.2",
+      "room": "terrace_s",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "garden",
+      "level": 3,
+      "localXYZm": [
+        15,
+        0.014,
+        21.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          14.8,
+          6.6,
+          21.3
+        ],
+        [
+          15.2,
+          7.779999999999999,
+          21.7
+        ]
+      ],
+      "focusWorld": [
+        15,
+        7.779999999999999,
+        21.7
+      ]
+    },
+    {
+      "id": "lower_pool.post.0",
+      "room": "lower_pool",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "pool",
+      "level": 0,
+      "localXYZm": [
+        14.22,
+        0.014,
+        11.5
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          14.020000000000001,
+          -3.3,
+          11.3
+        ],
+        [
+          14.42,
+          -2.12,
+          11.7
+        ]
+      ],
+      "focusWorld": [
+        14.22,
+        -2.12,
+        11.7
+      ]
+    },
+    {
+      "id": "site.post.0",
+      "room": "site",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "garden",
+      "level": 1,
+      "localXYZm": [
+        18.64,
+        0.014,
+        24.82
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          18.44,
+          0,
+          24.62
+        ],
+        [
+          18.84,
+          1.18,
+          25.02
+        ]
+      ],
+      "focusWorld": [
+        18.64,
+        1.18,
+        25.02
+      ]
+    },
+    {
+      "id": "site.post.1",
+      "room": "site",
+      "asset": "post",
+      "source": "procedural",
+      "verb": "photo",
+      "level": 1,
+      "localXYZm": [
+        15.45,
+        0.014,
+        25.26
+      ],
+      "yaw": 0,
+      "boundsWorld": [
+        [
+          15.25,
+          0,
+          25.060000000000002
+        ],
+        [
+          15.649999999999999,
+          1.18,
+          25.46
+        ]
+      ],
+      "focusWorld": [
+        15.45,
+        1.18,
+        25.46
+      ]
+    }
+  ]
+}

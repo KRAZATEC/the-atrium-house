@@ -4,7 +4,7 @@ export const schema = z.object({
   version: z.literal(2),
   definition: z.literal(1),
   finish: z.enum(finishes),
-  volume:z.number().min(0).max(1).optional(),
+  volume: z.number().min(0).max(1).optional(),
   flags: z.record(z.boolean()),
   savedAt: z.number(),
 });

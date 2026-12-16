@@ -1,6 +1,31 @@
-# The Atrium House • Phase 3
+# The Atrium House • Phase 4
 
 Open **Atrium House.html** in a desktop WebGL 2 browser and choose **Walk inside**. The file works offline. Progress is stored by browser and origin, so keep the same file path or local server address.
+
+## Phase 4 room guide
+
+Enter with **E**, then use **Tab** and choose clear floor near a furnishing. Aim toward it until the action appears and press **E**. **Q** rolls back a pending action. **J** mutes, **[** lowers volume and **]** raises it. Audio begins on entering walk mode.
+
+| Area | What to try |
+| --- | --- |
+| Cinema | Start the generated sunset projection at the screen. Sit in any of 12 recliners and press T to control playback. Starting a screening sets night. |
+| Library and vault | Inspect the north shelves, reveal the west stair and take it down. Once discovered, E near the vault threshold locks or unlocks the door from either side. Try the monitor and clue drawer. |
+| Maker Lab and service | Start the four-second print, cancel it or reset the finished model. Read the dock guide, operate the workstation and inspect the service panel. |
+| Vinyl and wine | Face the jukebox and select 1 or 2, then E to play or stop. Sit at the bar or inspect a wine rack in the cellar. |
+| Garage | Use the southern pedestal to open or close the car door. At the northern one, send the car up and back. The lift requires a closed door and the pedestrian barrier stays in place. |
+| Atrium and approach | Try the lower pool light, observe the koi, operate the east entry light or frame the house at the west entry marker. Q releases a fixed view. |
+| Foyer and dressing area | At the coat storage or vanity, choose 1 for lagoon or 2 for terracotta. V shows the visitor. Try the linen storage, bath and shower. |
+| Kitchen, living and dining | Brew coffee at the counter, open the pantry, sit at the island or turn on the fireplace. Aim above the dining table to change the pendant. |
+| Spa and greenhouse | Use the steam pedestal, fill the tub, sit on the sauna bench, water the northeast planter or rest in the hammock. |
+| Suites | Recline on a bed, press T to advance to the other half of the day and E to stand. Try the bedside lamps, main bedroom shade and guest storage. |
+| Studio, art and bridge | Power the workstation, try the task light and alternate piano phrases, paint or clear the easel and frame the bridge from the lounge. |
+| Roof | Inspect a star chart. Open the dome at the brass control northwest of the telescope. Use the instrument and Q to return. Explore all four terraces, seating and lighting controls. |
+
+## Asset production
+
+Blender 5.3.1 generated the original 20-model atelier.glb. From the project root run `blender --background --factory-startup --python-exit-code 1 --python scripts/atelier.py` to regenerate it. The exporter updates public/assets/manifest.json. Run `npm run inventory` after changing the catalogue or fixtures to refresh public/assets/rooms.json. This records 21 procedural fixture types and 138 room placements. The car belongs to a separate moving platform. The earlier areca and procedural architectural assets remain in place. All new visuals, screens and synthesized sounds were made locally for this project.
+
+The GLB is shared across floors. Groups of identical pieces switch to simple geometry at 25 metres from their group centre. The same geometry provides immediate fallback if loading fails. The procedural fixtures and collision data load independently. The standalone file embeds both GLBs.
 
 ## Navigation review
 
@@ -35,10 +60,12 @@ npm run portable
 npm run smoke
 npm run slice
 npm run house
+npm run rooms
+npm run audio
 npm run offline
 ```
 
-The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187 and 4188 respectively. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
+The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187, 4188 and 4190. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
 
 ## Implementation
 
@@ -50,7 +77,7 @@ The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome.
 
 ## Scope
 
-The route tests cover the 26 ordinary room and deck zones, the three passenger lift stops, bridge, landings and stairs. The separate vehicle shaft remains non-walkable. Verification uses representative points and sampled clearances, not every possible click or camera angle. Map routes require reachable, supported floor space. Clicks directly on furniture or into a void can be rejected. The follow camera may retract to first person in confined spaces, while seated or aboard the lift. The upright procedural visitor and unfurnished rooms remain schematic. Free exterior roaming beyond the approach, full furnishing, vehicle simulation and mobile controls are outside this phase.
+The route tests cover the 26 ordinary room and deck zones, the three passenger lift stops, bridge, landings and stairs. The separate vehicle shaft remains non-walkable. Verification uses representative points and sampled clearances, not every possible click or camera angle. Map routes require reachable, supported floor space. Clicks directly on furniture or into a void can be rejected. The follow camera may retract to first person in confined spaces, while seated or aboard the lift. The visitor and furnishings are stylized. Seats and beds use eye-height transitions. Appearance is a choice of two shirt colors. Sleep switches between the two lighting presets. Painting reveals a fixed composition. The dome has an illustrative sky and a fixed zoom. The garage is a stationary-car lift demonstration. Displays, machine cycles, steam and soundscapes are synthetic. Lighting prioritizes the closest enabled fixture. Artwork and scenery are not photorealistic. Free driving, growth, robot following, unrestricted exterior roaming, touch controls and the Phase 5 editor are outside this build.
 
 
 ### Original Phase 2 assets
