@@ -9,3 +9,6 @@ Build and 13 tests passed. Mesh ray tests cover portal centres and lateral sampl
 
 ## Build planted site, roof garden and instanced asset loader
 Type check, production build and 13 tests passed. Browser loading and fallback still require verification.
+
+## Verify interactive viewer in Edge
+13 tests and browser workflow passed including malformed GLB fallback. Screenshots revealed white palm materials, obvious wood repetition and compressed mobile labels. Standard view 140 calls and 318k triangles in headless Edge. Vite warns about main bundle size.

@@ -4,8 +4,8 @@
 - [x] Derive wall spans, slab openings, window and door gaps, collision proxies
 - [x] Check 38 risers, landings, guards, bridge, pond support and oculus
 - [x] Model roof pavilion, dome and reserved access
-- [ ] Build site paths, drive, planted areas, Blender asset and fallback
-- [ ] Add PBR, shadow quality, daylight and night
-- [ ] Wire orbit, cutaway, isolation, explosion, roof, inspection and local settings
-- [ ] Verify clean install, tests, production build, browser resize and screenshots
+- [x] Build site paths, drive, planted areas, Blender asset and fallback
+- [x] Add PBR, shadow quality, daylight and night
+- [x] Wire orbit, cutaway, isolation, explosion, roof, inspection and local settings
+- [x] Verify clean install, tests, production build, browser resize and screenshots
 - [ ] Obtain user review before movement or content work
