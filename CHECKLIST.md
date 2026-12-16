@@ -17,5 +17,5 @@
 - [x] V2-03 cancellable door, seating, light, screen and fridge actions
 - [x] V2-04 verify day/night and quality settings with the slice
 - [x] V2-05 upholstery command, undo and validated local persistence
-- [ ] Verify browser, timings, documentation, package and checkpoint
+- [x] Verify browser, timings, documentation, package and checkpoint
 - [ ] Phase 2 approval
