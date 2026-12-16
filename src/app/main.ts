@@ -360,7 +360,7 @@ on("reset", reset);
 const player = play(
   camera,
   canvas,
-  models.map(m=>m.root),
+  models.map((m) => m.root),
   walls(models),
   () => {
     reset();

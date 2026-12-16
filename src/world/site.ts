@@ -1,4 +1,4 @@
-import {galleryPlanters} from './structure'
+import { galleryPlanters } from "./structure";
 import * as T from "three";
 import { Batch, extrude } from "./mesh";
 import { basin } from "./building";
@@ -128,10 +128,10 @@ export function garden(roof: boolean) {
         z + 0.5 * Math.cos(i * 2.4),
         0.68,
       );
-    for (const [X,Z] of galleryPlanters) {
-        b.pole("trim", X, Z, 0, 0.38, 0.59);
-        planting(b, X, 0.6, Z, 1.45);
-      }
+    for (const [X, Z] of galleryPlanters) {
+      b.pole("trim", X, Z, 0, 0.38, 0.59);
+      planting(b, X, 0.6, Z, 1.45);
+    }
   }
   return { group: b.finish("Garden"), plants };
 }

@@ -41,3 +41,8 @@ Verified 26 pedestrian zones plus the three lift stops. First ride test found th
 
 ## Phase 3 • cameras and waypoint walking
 The first regression caught a helix pacing change. Restored 1.65 m/s for assisted stair use, separate from level routes. Fixed the browser harness to dispatch a complete click and advance a frame before reading its result. Production Edge passed world picking, map navigation, cancellation, bookshelf and safe access, lift and roof routes in third person, including a return to the foyer. The earlier vertical slice passed again. Five additional tests passed for structural headroom, camera retraction, invalid destinations and spawn positions.
+
+## Phase 3 • handoff
+Final TypeScript build, portable build, 34 automated tests and the smoke, slice, house and offline Edge suites passed. The whole-house run checked the third-person view, a rejected void click, secret route, passenger ride, roof and foyer return, then reloaded to check persistence. Reviewed the foyer and expanded map captures. The route suite moved the collision controller to representative destinations and back across 26 pedestrian zones with furniture, and tested all six directed rides. The vehicle shaft stays closed to pedestrians. Layout v2 matches the original SHA-256.
+
+The map shows obstacles and closed portals. The camera can retract to eye level in tight spaces. The visitor is procedural and several rooms are still schematic. Desktop software WebGL and a narrow viewport were exercised. Physical mobile devices, sustained GPU performance and arbitrary click coordinates remain unverified. Vite warns about the 728 kB main chunk before gzip. Await Phase 3 approval.

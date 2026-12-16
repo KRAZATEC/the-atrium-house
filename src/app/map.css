@@ -1,20 +1,131 @@
-#locator{position:absolute;right:3%;top:80px;background:#112e26ef;border:1px solid #ffffff41;border-radius:16px;box-shadow:0 9px 32px #091c203d;width:214px;padding:12px;color:#fffbee;text-shadow:none}
-#locator header{position:static;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin:0 3px 10px}
-#locator header span{color:#f3c983}
-#locator svg{width:100%;height:auto;display:block;stroke:none;font:600 1px "Segoe UI",sans-serif;overflow:visible}
-#locator:not(.expanded) text{display:none}
-#trail{fill:none;stroke:#d78328;stroke-width:.21;stroke-linejoin:round}
-#pin{fill:#bd601c;stroke:#fff;stroke-width:.12}
-#mapHint{text-align:center;font-size:11px;letter-spacing:.05em;color:#f3debc}
-#mapText,#levelsMenu{display:none}
-#locator.expanded{width:min(780px,92vw,91vh);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:auto;padding:20px;z-index:10;box-shadow:0 0 0 120vmax #071a17a8;background:#15372f}
-#locator.expanded header{font:24px Georgia,serif;text-transform:none;letter-spacing:0}
-#locator.expanded #mapText{display:block;line-height:1.4;text-align:center;margin-bottom:10px;color:#f9e5ba}
-#locator.expanded #levelsMenu{display:flex;justify-content:center;margin:6px auto 12px;gap:6px}
-#levelsMenu button{background:#ffffff10;color:white;min-height:31px;min-width:19%;font-size:12px}
-#levelsMenu button[aria-pressed=true]{background:#f3e8ce;color:#16382d}
-#locator.expanded svg{cursor:crosshair}
-#hud:has(.expanded) #walkFoot,#hud:has(.expanded) #dot{display:none}
-#perspective{font-size:12px;margin-top:8px}
-@media(max-height:680px){#locator.expanded{width:min(87vw,79vh);padding:10px}#locator.expanded header{font-size:17px}}
-@media(max-width:760px){#locator:not(.expanded){width:140px;font-size:9px;padding:6px}#locator:not(.expanded) header{font-size:9px}}
+#locator {
+  position: absolute;
+  right: 3%;
+  top: 80px;
+  background: #112e26ef;
+  border: 1px solid #ffffff41;
+  border-radius: 16px;
+  box-shadow: 0 9px 32px #091c203d;
+  width: 214px;
+  padding: 12px;
+  color: #fffbee;
+  text-shadow: none;
+}
+#locator header {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0 3px 10px;
+}
+#locator header span {
+  color: #f3c983;
+}
+#locator svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  stroke: none;
+  font:
+    600 1px "Segoe UI",
+    sans-serif;
+  overflow: visible;
+}
+#locator:not(.expanded) text {
+  display: none;
+}
+#trail {
+  fill: none;
+  stroke: #d78328;
+  stroke-width: 0.21;
+  stroke-linejoin: round;
+}
+#pin {
+  fill: #bd601c;
+  stroke: #fff;
+  stroke-width: 0.12;
+}
+#mapHint {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #f3debc;
+}
+#mapText,
+#levelsMenu {
+  display: none;
+}
+#locator.expanded {
+  width: min(780px, 92vw, 91vh);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  padding: 20px;
+  z-index: 10;
+  box-shadow: 0 0 0 120vmax #071a17a8;
+  background: #15372f;
+}
+#locator.expanded header {
+  font:
+    24px Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#locator.expanded #mapText {
+  display: block;
+  line-height: 1.4;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #f9e5ba;
+}
+#locator.expanded #levelsMenu {
+  display: flex;
+  justify-content: center;
+  margin: 6px auto 12px;
+  gap: 6px;
+}
+#levelsMenu button {
+  background: #ffffff10;
+  color: white;
+  min-height: 31px;
+  min-width: 19%;
+  font-size: 12px;
+}
+#levelsMenu button[aria-pressed="true"] {
+  background: #f3e8ce;
+  color: #16382d;
+}
+#locator.expanded svg {
+  cursor: crosshair;
+}
+#hud:has(.expanded) #walkFoot,
+#hud:has(.expanded) #dot {
+  display: none;
+}
+#perspective {
+  font-size: 12px;
+  margin-top: 8px;
+}
+@media (max-height: 680px) {
+  #locator.expanded {
+    width: min(87vw, 79vh);
+    padding: 10px;
+  }
+  #locator.expanded header {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  #locator:not(.expanded) {
+    width: 140px;
+    font-size: 9px;
+    padding: 6px;
+  }
+  #locator:not(.expanded) header {
+    font-size: 9px;
+  }
+}

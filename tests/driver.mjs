@@ -1,4 +1,4 @@
-export async function drive(page){
+export async function drive(page) {
   // Drive the production frame callbacks at fixed deltas. Coalesce queued paints
   // during long motion sequences, then present each checkpoint in WebGL.
   await page.evaluate(async () => {
@@ -108,5 +108,5 @@ export async function drive(page){
     }
   }
 
-return play
+  return play;
 }

@@ -1,4 +1,4 @@
-import {drive} from "./driver.mjs"
+import { drive } from "./driver.mjs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import assert from "node:assert/strict";
@@ -61,7 +61,7 @@ try {
       2,
     ),
   );
-  const play=await drive(page)
+  const play = await drive(page);
   await play(() => {
     press("KeyE", 0.15);
     press("KeyQ");

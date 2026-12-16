@@ -1,33 +1,32 @@
-# The Atrium House • Phase 2
+# The Atrium House • Phase 3
 
-Open **Atrium House.html** in a desktop WebGL 2 browser. Select **Walk inside**. You start on the south path facing the sliding entrance. The HTML includes the model, generated textures, film, code and license notices. The Vite app has the same features. Keep using the same origin or file path for local saves.
+Open **Atrium House.html** in a desktop WebGL 2 browser and choose **Walk inside**. The file works offline. Progress is stored by browser and origin, so keep the same file path or local server address.
 
-## Try the slice
+## Navigation review
 
-1. Press **E** to slide the entrance open. Walk forward through the foyer to the pond. Look around with the mouse. If the browser denies pointer lock, drag or use the arrow keys.
-2. Follow the left gallery north, past the library to the hinged glass doors. Face the doors and press **E**. Leave enough space for the swing. Inside, switch the floor lamp on, walk around the front of the sectional, look at its cushions and press **M**. **Z** undoes the fabric edit.
-3. Press **E** to sit. **T** starts or stops the original animated sunset on the screen. **E** stands you back up. You can also face the screen and press **E** when standing nearby.
-4. Cross the north gallery to the kitchen. Walk between the island and cabinets. Face the dark refrigerator at the far end, leaving room for the door, and press **E** to open or close it.
-5. From the kitchen, turn left along the east gallery and approach the timber landing opposite the dining room. Press **C** when prompted to follow the helix. The capsule advances continuously, turning with the flight. Walk out onto the upper gallery. Return to that landing and press **C** to descend. Manual walking also follows the ramp height.
-6. Press **N** for night, **P** to save, **Esc** to return to the overview. Reload to check persistence.
+1. Face the main doors and press **E**. Walk forward or click the floor. **V** toggles between pointer-locked first person and a third-person follow camera. In third person drag to look and click with the free cursor. In first person aim the dot at the floor and click.
+2. **Tab** expands the north-up map. Select any level and click clear floor space. The green arrow indicates your position and heading. A gold trail tracks a route. Rust marks closed portals. Darker floor markings show furniture and obstacles. The map explains unavailable destinations. Use **Q** or a movement key to stop a walk. Open closed doors from nearby with **E**.
+3. The main stair landing is on the east edge of the atrium opposite the dining room. From ground press **C** to climb or **B** to descend. From upper or lower press **C** to return to ground. Walk the glass bridge on the upper level. Manual movement follows the same ramp surfaces.
+4. Find the bookshelf in the southwest corner of the Secret Library. Stand about a metre north of its right half, press **E**, then **C** to descend to Maker Lab. This discovery unlocks the safe room through the north gallery portal below. Retrace the stairs with **C** from the maker side. The shelf can be closed from the library.
+5. Find the passenger lift at the southeast corner of each gallery, north of its map label. **E** calls it if absent. Walk fully inside. **1**, **2** and **3** take you to lower, ground and upper respectively. You may cancel with **Q** during door closure. Once moving, the lift completes its trip before releasing control.
+6. Enter the upper Observatory Lobby from the east gallery. Stand just north of the west stair run, open the hatch with **E**, and press **C**. Exit the rooftop observatory north onto the terrace. Use the opposite stair run to return. While open, the hatch also permits mapped routes to and from the roof.
+7. **Esc** closes the map, cancels an action or exits walk mode. If the browser releases pointer lock during cancellation, drag to look or use the arrow keys. The overview retains orbit, zoom, pan, floor isolation, exploded view, roof toggle and Inspect.
+
+## Retained interactions
 
 | Input | Action |
 | --- | --- |
-| W A S D / left Shift | Walk / move faster |
-| Mouse / arrows | Look around |
-| E | Use the focused object or stand |
-| M / Z | Cycle sofa fabric while focused or seated / undo a fabric edit |
-| T | Toggle film while seated |
-| C | Follow one flight from the east landing |
-| Q | Cancel an in-progress action or assisted traversal. Continue on foot if stopped on stairs |
-| N / P | Toggle day or night / save locally |
-| Esc | Release pointer and exit walk mode. If cancelling an action, press again to exit |
+| WASD / left Shift | Move / move faster |
+| Mouse / arrows | Look |
+| E | Operate door, lamp, screen, refrigerator, bookshelf or hatch, sit or stand |
+| M / Z | Cycle focused sofa upholstery / undo a fabric edit |
+| T | Toggle the generated film while seated |
+| N / P | Day or night / save project |
+| Q | Cancel an action or route. Finish a partially traversed stair manually |
 
-The overview retains orbit, pan, zoom, floor isolation, roof visibility, cutaway, exploded display, quality settings and Inspect. Inspect shows schematic connectivity. The display transforms never change collision data.
+## Build and tests
 
-## Build and verify
-
-Use Node 22.20 or a compatible Vite 7 runtime. From this directory install with `npm ci`, then start the development server with `npm run dev`. Use `npm run preview` to serve dist after building.
+Use Node 22.20 or a compatible Vite 7 runtime. Run `npm ci`, then `npm run dev`. Use the standalone HTML directly or serve the production dist folder with `npm run preview`. The complete verification sequence is below.
 
 ```sh
 npm test
@@ -35,24 +34,24 @@ npm run build
 npm run portable
 npm run smoke
 npm run slice
+npm run house
 npm run offline
 ```
 
-Smoke uses the production preview on 127.0.0.1 port 4185 and opens the local HTML. Slice uses port 4187. Both use installed Edge by default, with CHANNEL=chrome available for Chrome. The slice harness measures live browser frames before switching to fixed animation deltas for repeatability. It synthesizes movement, look and interaction input, coalesces intermediate renders and captures WebGL checkpoints. Player coordinates are read for assertions. All motion uses the same collision and action logic as interactive play. The measurements in evidence/timing.json represent a short headless sample, not sustained hardware performance.
+The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187 and 4188 respectively. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
 
-## Systems
+## Implementation
 
-- **src/world/layout.json** is the original schematic in metres. The plan, structure, building and mesh modules validate it and generate the levels. **src/world/slice.ts** contains the authored interior placements and action anchors for Layout v2.
-- **src/navigation/capsule.ts** sweeps a 0.29 m radius, 1.78 m upright capsule using at most 35 mm horizontal steps, with axis sliding, an analytical annular ramp and floor support masks. Entry and exit height continuity prevent switching floors through the void. Wall, glazing and prop boxes include dynamic leaves.
-- **src/interactions/** owns action reservations, proximity and occlusion, door pivots, rollback and commit. **src/app/play.ts** routes first-person input and blends seat and stair cameras. The screen is local canvas animation from **src/assets/screen.ts**.
-- **src/state/project.ts** validates and migrates saved state. Completed actions and upholstery changes autosave at atrium.slice.v2. The fabric undo stack is per session. View preferences use atrium.viewer.v1. Returning to walkthrough starts at the approach. Position, transient camera, partial actions and seated pose are not serialized. If storage is disabled or the record is unreadable, the app keeps changes in memory and leaves the existing record alone.
-- **public/assets/manifest.json** records asset origin and reuse. All new furnishings, finish variations and moving artwork were authored in code. The original Phase 1 palm can be regenerated in Blender 5.3 with `blender --background --factory-startup --python scripts/palm.py`. Update the manifest hash after regeneration. Runtime notices are in public/THIRD-PARTY.txt.
+- **src/world/layout.json** retains the source schematic in metres. **src/world/building.ts**, **flights.ts** and **transit.ts** generate through-slab openings, the U-shaped switchbacks, sliding bookshelf, retractable roof cover, lift cabin, landing leaves and safe door.
+- **src/navigation/capsule.ts** resolves a 0.29 m radius, 1.78 m tall upright capsule against static and moving boxes. Horizontal motion is subdivided into at most 35 mm steps. Analytical floor masks cover the landing, helix, bridge and secondary stairs. **links.ts** defines the shared landings, safe gallery start and vertical routes.
+- **src/navigation/route.ts** searches a 20 cm grid derived from walls, portal openings, furniture and current barriers. Sampled line-of-sight smoothing removes unnecessary turns. Cached grids invalidate after state changes. Cross-floor walking uses fixed stair links, including the hidden route for nearby western destinations once accessible. Lift use is deliberate and separate from automatic walking.
+- **src/navigation/transit.ts** controls calls, boarding, interlocks, travel, access and cancellation. **src/app/play.ts**, **follow.ts** and **map.ts** manage input, obstruction-aware camera retraction, procedural gait and layered SVG floor plans. The visitor is original geometry and uses the player's capsule. All navigation components are local procedural assets with no third-party model or animation dependencies.
+- **src/state/project.ts** validates and migrates saved state. The bookshelf, safe unlock, hatch, upholstery and previous interaction flags autosave at atrium.slice.v2. Camera preferences for day/night and quality use atrium.viewer.v1. Camera mode, position, route, lift location and undo history are session state. Walk mode begins at the approach. Unreadable saves remain untouched.
 
-## Scope and limits
+## Scope
 
-Only the south approach, central gallery, sample rooms, ground-to-upper flight and upper arrival are in this playable slice. Remaining rooms are schematic. Lower flight, lift systems, hidden passage and observatory access are reserved. There is no whole-house routing, third-person rig, mobile walking UI, project editor or environmental simulation. The film is silent. Interaction and placement use authored proxies. The stair checks sample support and headroom along the intended line and do not certify every off-axis pose. Finish and glass rendering remain approximate. Vite warns about the bundled Three.js chunk size.
+The route tests cover the 26 ordinary room and deck zones, the three passenger lift stops, bridge, landings and stairs. The separate vehicle shaft remains non-walkable. Verification uses representative points and sampled clearances, not every possible click or camera angle. Map routes require reachable, supported floor space. Clicks directly on furniture or into a void can be rejected. The follow camera may retract to first person in confined spaces, while seated or aboard the lift. The upright procedural visitor and unfurnished rooms remain schematic. Free exterior roaming beyond the approach, full furnishing, vehicle simulation and mobile controls are outside this phase.
 
-See [verification evidence](evidence/), [development log](LOG.md) and [checklist](CHECKLIST.md). Stop here for review before Phase 3.
 
 ### Original Phase 2 assets
 
@@ -65,3 +64,4 @@ See [verification evidence](evidence/), [development log](LOG.md) and [checklist
 | kitchen.fridge | src/world/slice.ts | 1.40 × 2.42 m cabinet face | Fixed cavity and hinged panel boxes, bronze and brass |
 
 All five assemblies use original project geometry, one instance each, one detail level and local procedural materials. They have no external model dependencies or required attribution. The offline test runs the standalone file with networking disabled and sends browser keyboard events against the entrance.
+
