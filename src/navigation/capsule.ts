@@ -1,7 +1,7 @@
 import {links,datum,level} from "./links"
 import { Box3, Vector3 as V } from "three";
 import { cx, cz, s, h, R, plan, W, D, type Rect } from "../world/plan";
-import { floors, height } from "../world/structure";
+import { floors, height,galleryPlanters } from "../world/structure";
 export const radius = 0.29,
   bodyHeight = 1.78,
   eye = 1.62;
@@ -136,7 +136,6 @@ export function walls(
       for(const x of [cx-5,cx+5])for(const z of [1,4.2])solids.push(box(x,z,.16,.16,2.6,y))
       }
     }
-  for (const x of [12.7, 24.2])
-    for (const z of [5.8, 17.2]) solids.push(box(x, z, 0.8, 0.8));
+  for (const [x,z] of galleryPlanters) solids.push(box(x, z, 0.8, 0.8));
   return solids;
 }

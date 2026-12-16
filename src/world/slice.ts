@@ -8,10 +8,10 @@ import { doors } from "../interactions/doors";
 import type { Project } from "../state/project";
 import { planting } from "./site";
 const V = T.Vector3;
-export function furnish(root: T.Group, solids: T.Box3[]) {
+export function furnish(root: T.Group, solids: T.Box3[],tv=screen()) {
   const b = new Batch(),
-    actions = doors(root, solids),
-    tv = screen();
+    actions = doors(root, solids);
+
   const block = (x: number, z: number, w: number, d: number, y = 1) => {
     const v = box(x, z, w, d, y);
     solids.push(v);
@@ -262,3 +262,4 @@ export function furnish(root: T.Group, solids: T.Box3[]) {
       ),
   };
 }
+

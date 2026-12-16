@@ -182,4 +182,6 @@ export function derive(l: Level) {
   };
 }
 export type Floor = ReturnType<typeof derive>;
+// Preserve a full approach aisle on the passenger lift side.
+export const galleryPlanters=[[12.7,5.8],[12.7,17.2],[24.2,5.55]]
 export const floors = plan.levels.map(derive);

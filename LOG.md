@@ -35,3 +35,6 @@ Final archive audit found Windows Git checkout line-ending conversion in layout.
 
 ## Phase 3 • structural routes
 Started from b5f5ea0. Baseline 23 tests and build passed. Added aligned stair and lift shaft cutouts, dual helix support, roof collision and two switchback flights. The obsolete ground-floor lower-flight rejection test now checks the lower terminus. All 26 tests and build passed before access gates were attached.
+
+## Phase 3 • navigation and transport
+Verified 26 pedestrian zones plus the three lift stops. First ride test found the ground approach obstructed by an east planter. Moved planting away from the portal and shared its positions between rendering and collision. All 29 tests and the strict build passed. New tests include lift calls, cancellation, all six direct rides, locked and unlocked endpoints, and walking round trips.
