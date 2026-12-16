@@ -6,3 +6,6 @@ Offline clean install from npm cache passed. Nine tests and production build pas
 
 ## Generate and ray-test four structural levels
 Build and 13 tests passed. Mesh ray tests cover portal centres and lateral samples, glazed gaps, slab radii, glass bridge and tread tops. Ramps use untransformed level elevations. Reserves remain inactive.
+
+## Build planted site, roof garden and instanced asset loader
+Type check, production build and 13 tests passed. Browser loading and fallback still require verification.
