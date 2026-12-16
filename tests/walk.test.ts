@@ -71,9 +71,9 @@ test("continuous ground ascent and upper descent, with clear head and no level j
 });
 test("reverse approach cannot jump to wrong flight and guards contain bridge", () => {
   const w = new Walker(blocks);
-  w.feet.set(h.centerM[0] + 1.12, 0, 11.5);
+  w.feet.set(h.centerM[0] + 1.12, -height, 11.5);
   w.move(0, -3);
-  assert.equal(w.feet.y, 0);
+  assert.equal(w.feet.y, -height);
   assert.ok(w.feet.z > 10.8);
   w.feet.set(17.1, height, 5.9);
   go(w, 17.1, 11.5);

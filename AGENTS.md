@@ -4,4 +4,4 @@
 - Keep strict TypeScript. Separate definitions, derived world coordinates, presentation transforms and versioned local state. No room-specific listeners or pretend controls.
 - Use original or licensed local assets only. Record provenance, scale, bounds, material slots and fallback in the manifest. Optimize repeated meshes and profile before claiming performance.
 - After every major change run npm test and npm run build. Run npm run smoke against the preview for UI changes. Inspect evidence, document failures and remaining risks in LOG.md, update CHECKLIST.md and commit each verified milestone. Never claim traversal from graph tests alone.
-Phase 1 was approved. Stop at Phase 2 until explicitly approved.
+Phase 1 was approved. Phase 2 was approved. Stop at Phase 3 until explicitly approved.

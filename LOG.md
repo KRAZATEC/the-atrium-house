@@ -32,3 +32,6 @@ Continued from ab299b5 in a local clone. Early test attempts raced the dependenc
 - Portable HTML build, production smoke and offline keyboard workflow passed in headless Edge 159.0.4402.55 without console errors. The closed entrance stopped forward travel at Z 23.313. After opening it, the same input reached Grand Foyer. Escape restored overview. Smoke verified camera controls, floor masks, lighting, quality, mobile viewport layout and asset fallback.
 - Used the approved lockfile and locally available Phase 1 dependencies. Layout v2 remains unchanged. No whole-house navigation, simulated appliances beyond door state, weather, mobile walking or Phase 3 features. Awaiting approval.
 Final archive audit found Windows Git checkout line-ending conversion in layout.json. Confirmed the text matched after line-ending normalization. Restored original bytes and disabled Git conversion for this file.
+
+## Phase 3 • structural routes
+Started from b5f5ea0. Baseline 23 tests and build passed. Added aligned stair and lift shaft cutouts, dual helix support, roof collision and two switchback flights. The obsolete ground-floor lower-flight rejection test now checks the lower terminus. All 26 tests and build passed before access gates were attached.

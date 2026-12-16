@@ -1,3 +1,5 @@
+import {links,cutouts,level,split} from "../navigation/links"
+import {flight} from "./flights"
 import { powered } from "../interactions/doors";
 import * as T from "three";
 import { Batch, extrude, sector } from "./mesh";
@@ -17,7 +19,10 @@ export function plate(f: Floor) {
     hole.absarc(cx, -cz, R, 0, tau, false);
     shape.holes.push(hole);
   }
-  return extrude(shape, 0, slab);
+  for(const [x,z,w,d] of cutouts(level(f.l.elevationM))){
+ const path=new T.Path();path.moveTo(x,-z);path.lineTo(x,-z-d);path.lineTo(x+w,-z-d);path.lineTo(x+w,-z);path.closePath();shape.holes.push(path)
+ }
+ return extrude(shape,0,slab)
 }
 export function partitions(b: Batch, e: Wall, colliders: T.Box3[]) {
   const { alongX: ax, fixed: f, thickness: t, outside: out } = e;
@@ -233,7 +238,7 @@ function roof(b: Batch, f: Floor) {
         .rotateY((i * tau) / 12)
         .translate(x, H, z),
     );
-  b.pad("teak", s.roofStairReserveM, 0.045, 0.045);
+  
   guard(b, [0.18, 0.18, W - 0.36, D - 0.36]);
   b.add(
     "glass",
@@ -280,7 +285,7 @@ export function build(f: Floor) {
   for (const e of f.walls) partitions(e.outside ? outside : inside, e, blocks);
   for (const a of f.rooms) {
     const [x, z, w, d] = a.rectM;
-    b.pad(
+    for(const part of split([x+.065,z+.065,w-.13,d-.13],cutouts(level(f.l.elevationM))))b.pad(
       a.openDeck
         ? "paving"
         : ["social", "creative", "private"].includes(a.category)
@@ -288,11 +293,12 @@ export function build(f: Floor) {
           : a.category === "service"
             ? "trim"
             : "stone",
-      [x + 0.065, z + 0.065, w - 0.13, d - 0.13],
+      part,
       0.009,
       0.009,
     );
   }
+  for(const link of links)if([link.low,link.high].includes(f.l.elevationM))flight(b,link,f.l.elevationM===link.high)
   if (f.l.id === "roof") roof(b, f);
   else helix(b, f);
   if (f.hole) {

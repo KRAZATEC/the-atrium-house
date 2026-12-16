@@ -18,4 +18,12 @@
 - [x] V2-04 verify day/night and quality settings with the slice
 - [x] V2-05 upholstery command, undo and validated local persistence
 - [x] Verify browser, timings, documentation, package and checkpoint
-- [ ] Phase 2 approval
+- [x] Phase 2 approval
+
+## Phase 3
+- [ ] N3-01 walkable levels, supported landings, roof and bridge collision
+- [ ] N3-02 third-person rig, camera obstruction, click paths and minimap
+- [ ] N3-03 bookshelf and safe unlock, roof hatch, passenger lift
+- [ ] Verify round trips through every pedestrian portal and vertical link
+- [ ] Regression suites, offline file, evidence and handoff
+- [ ] Phase 3 approval
