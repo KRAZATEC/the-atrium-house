@@ -12,3 +12,10 @@ Type check, production build and 13 tests passed. Browser loading and fallback s
 
 ## Verify interactive viewer in Edge
 13 tests and browser workflow passed including malformed GLB fallback. Screenshots revealed white palm materials, obvious wood repetition and compressed mobile labels. Standard view 140 calls and 318k triangles in headless Edge. Vite warns about main bundle size.
+
+## Phase 1 review build
+- Fixed white GLB leaves with explicit material-slot colours, wrapped the procedural grain at tile boundaries and improved mobile labels. Reduced the number of glass rail posts and tessellation of short stair sectors. Adjusted wall junctions and added tests for landing continuity, vehicle access and vertical endpoints.
+- The local JSON and supplied Layout v2 have identical SHA-256 hashes. Clean npm install from cached packages, TypeScript, Vite build, portable build and all 16 automated tests passed. Vite reports a 685 kB main bundle, about 179 kB gzip.
+- Headless Edge 159.0.4402.55 passed the production smoke workflow with no console errors. Tested orbit, camera bookmarks, all floor masks, display offset restoration, lighting persistence, quality switching, zoom buttons, Escape, a 390 × 844 viewport, malformed GLB fallback and direct file loading with ground isolation. The final offline package includes license notices appended after the identical HTML.
+- Renderer counters at 1360 × 850 were 140 calls / ~290k triangles exterior, 119 / ~285k atrium, 30 / ~28k isolated ground dollhouse and 121 / ~137k exploded. These are render counters only. No performance target was verified.
+- Review screenshots in evidence/. Physical touch input, browser coverage outside Edge, sustained hardware performance, exact headroom and collision traversal remain untested. Graph access assumes unlocked doors and reserved vertical links. Stop here pending approval.
