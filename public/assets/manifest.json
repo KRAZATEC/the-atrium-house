@@ -8,9 +8,15 @@
     "license": "Original project asset",
     "attribution": "None required",
     "sha256": "8744773CABF0509823ED5BD71C03E3A02710288A68D47FF09E51285A2A996D7A",
-    "boundsXYZm": [4.847, 5.599, 4.566],
+    "boundsXYZm": [
+      4.847,
+      5.599,
+      4.566
+    ],
     "collision": [],
-    "lods": ["base"],
+    "lods": [
+      "base"
+    ],
     "materials": {
       "palm_0": "bark",
       "palm_1": "ring",
@@ -20,5 +26,1185 @@
     },
     "visibilityBudget": 64,
     "fallback": "procedural shrub"
+  },
+  {
+    "id": "recliner",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.94,
+      1.115,
+      0.8635
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/recliner",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.182
+      ],
+      "USE": [
+        0,
+        1.115,
+        0.432
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.432
+      ],
+      "HINGE": [
+        -0.47,
+        0,
+        0.432
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "armchair",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.88,
+      1.115,
+      0.8635
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/armchair",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.182
+      ],
+      "USE": [
+        0,
+        1.115,
+        0.432
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.432
+      ],
+      "HINGE": [
+        -0.44,
+        0,
+        0.432
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "settee",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      2.0,
+      1.115,
+      0.8635
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/settee",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.182
+      ],
+      "USE": [
+        0,
+        1.115,
+        0.432
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.432
+      ],
+      "HINGE": [
+        -1.0,
+        0,
+        0.432
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "chair",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.51,
+      1.0954,
+      0.8585
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/chair",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.179
+      ],
+      "USE": [
+        0,
+        1.095,
+        0.429
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.429
+      ],
+      "HINGE": [
+        -0.255,
+        0,
+        0.429
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "bench",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.85,
+      0.54,
+      0.76
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/bench",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.13
+      ],
+      "USE": [
+        0,
+        0.54,
+        0.38
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.38
+      ],
+      "HINGE": [
+        -0.925,
+        0,
+        0.38
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "table",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      3.2,
+      0.78,
+      1.15
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/table",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.325
+      ],
+      "USE": [
+        0,
+        0.78,
+        0.575
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.575
+      ],
+      "HINGE": [
+        -1.6,
+        0,
+        0.575
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "desk",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      2.0,
+      0.78,
+      0.8
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/desk",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.15
+      ],
+      "USE": [
+        0,
+        0.78,
+        0.4
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.4
+      ],
+      "HINGE": [
+        -1.0,
+        0,
+        0.4
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "nightstand",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.62,
+      0.52,
+      0.56
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/nightstand",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.03
+      ],
+      "USE": [
+        0,
+        0.52,
+        0.28
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.28
+      ],
+      "HINGE": [
+        -0.31,
+        0,
+        0.28
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "bar",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      4.0,
+      1.04,
+      0.85
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/bar",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.175
+      ],
+      "USE": [
+        0,
+        1.04,
+        0.425
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.425
+      ],
+      "HINGE": [
+        -2.0,
+        0,
+        0.425
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "tea",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.87,
+      0.48,
+      0.75
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/tea",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.125
+      ],
+      "USE": [
+        0,
+        0.48,
+        0.375
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.375
+      ],
+      "HINGE": [
+        -0.435,
+        0,
+        0.375
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "books",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.64,
+      2.36,
+      0.49
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/books",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        0.995
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.245
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.245
+      ],
+      "HINGE": [
+        -0.82,
+        0,
+        0.245
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "bottles",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.64,
+      2.36,
+      0.49
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/bottles",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        0.995
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.245
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.245
+      ],
+      "HINGE": [
+        -0.82,
+        0,
+        0.245
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "storage",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.64,
+      2.36,
+      0.49
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/storage",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        0.995
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.245
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.245
+      ],
+      "HINGE": [
+        -0.82,
+        0,
+        0.245
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "linen",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.64,
+      2.36,
+      0.49
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/linen",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        0.995
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.245
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.245
+      ],
+      "HINGE": [
+        -0.82,
+        0,
+        0.245
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "records",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.64,
+      2.36,
+      0.49
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/records",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        0.995
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.245
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.245
+      ],
+      "HINGE": [
+        -0.82,
+        0,
+        0.245
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "bed",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      2.24,
+      1.28,
+      2.27
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/bed",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.885
+      ],
+      "USE": [
+        0,
+        1.2,
+        1.135
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -1.135
+      ],
+      "HINGE": [
+        -1.12,
+        0,
+        1.135
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "scope",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.9159,
+      2.0067,
+      1.1416
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/scope",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.321
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.571
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.571
+      ],
+      "HINGE": [
+        -0.458,
+        0,
+        0.571
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "ev",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      4.38,
+      1.5213,
+      2.092
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/ev",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.796
+      ],
+      "USE": [
+        0,
+        1.2,
+        1.046
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -1.046
+      ],
+      "HINGE": [
+        -2.19,
+        0,
+        1.046
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "piano",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      1.65,
+      1.24,
+      0.73
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/piano",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.115
+      ],
+      "USE": [
+        0,
+        1.2,
+        0.365
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.365
+      ],
+      "HINGE": [
+        -0.825,
+        0,
+        0.365
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
+  },
+  {
+    "id": "stool",
+    "category": "interior",
+    "filename": "atelier.glb",
+    "source": "scripts/atelier.py",
+    "author": "Atrium House project",
+    "license": "Original project asset",
+    "attribution": "None required",
+    "boundsXYZm": [
+      0.5121,
+      0.82,
+      0.506
+    ],
+    "collision": [
+      "footprint AABB"
+    ],
+    "lods": [
+      "bevel",
+      "proxy 25m"
+    ],
+    "materials": {
+      "Atelier": "Tint vertex colours"
+    },
+    "visibilityBudget": 64,
+    "fallback": "silhouette/stool",
+    "anchors": {
+      "APPROACH": [
+        0,
+        0,
+        1.003
+      ],
+      "USE": [
+        0,
+        0.82,
+        0.253
+      ],
+      "SEAT": [
+        0,
+        1.16,
+        0
+      ],
+      "CAMERA": [
+        0,
+        1.62,
+        1.4
+      ],
+      "COVER": [
+        0,
+        0,
+        -0.253
+      ],
+      "HINGE": [
+        -0.256,
+        0,
+        0.253
+      ]
+    },
+    "sha256": "0e0737c4132102eb713d0fa0cea4a963f9ceb475512fc6dd9db4d080dcbaeb44"
   }
 ]

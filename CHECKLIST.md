@@ -27,3 +27,12 @@
 - [x] Verify round trips through every pedestrian portal and vertical link
 - [x] Regression suites, offline file, evidence and handoff
 - [ ] Phase 3 approval
+
+## Phase 4
+- [ ] C4-01 Original Blender library, provenance, anchors, collision, near and far detail and portable fallback
+- [ ] C4-02 Lower rooms, projection, seating, garage interlock and workshop
+- [ ] C4-03 Ground content, appliances, spa, library route and entry
+- [ ] C4-04 Upper suites, creative rooms, roof decks, dome and telescope
+- [ ] C4-05 Spatial sound, volume, mute, deduplication
+- [ ] Verify per-room approaches, retained workflows and package
+- [ ] Phase 4 approval
