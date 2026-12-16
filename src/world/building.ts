@@ -1,3 +1,4 @@
+import { powered } from "../interactions/doors";
 import * as T from "three";
 import { Batch, extrude, sector } from "./mesh";
 import { type Floor, type Wall, H, slab } from "./structure";
@@ -78,7 +79,7 @@ export function partitions(b: Batch, e: Wall, colliders: T.Box3[]) {
           0.32,
           side * 0.255,
         );
-    } else if (!vehicle) {
+    } else if (!vehicle && !powered.has(gap.id)) {
       // Park sliding leaves alongside the clear opening.
       for (const sign of [-1, 1]) {
         const j = sign < 0 ? a : c,
@@ -108,8 +109,7 @@ export function partitions(b: Batch, e: Wall, colliders: T.Box3[]) {
             t / 2 + 0.085,
           );
       }
-    } else
-      for (let i = 0; i < 6; i++)
+    } else if (vehicle) for (let i = 0; i < 6; i++)
         part("bronze", a, c, top + i * 0.04, top + i * 0.04 + 0.03, t + 0.06);
   }
   solid(last, e.end);
@@ -349,3 +349,4 @@ export function build(f: Floor) {
     ramp: stairRamp(f),
   };
 }
+
