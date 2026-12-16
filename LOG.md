@@ -22,3 +22,8 @@ Type check, production build and 13 tests passed. Browser loading and fallback s
 
 ## Phase 2 • movement and action foundations
 Continued from ab299b5 in a local clone. Early test attempts raced the dependency copy. After installation the capsule correctly blocked an invalid route through a planter. Moved test waypoints into the aisle. All 22 tests and strict build passed, including continuous ground-to-upper ascent/descent and cancel/undo. Interior modules await integration and browser verification.
+
+## Phase 2 • integrated walkthrough
+- Added a first-person controller with mouse capture, drag fallback, arrow-key look, an east landing prompt and cancellable animation sessions. Parking panels were replaced at the two interactive doors. The four sample areas use original procedural furnishings, warm local lights, a moving screen and editable upholstery.
+- Moved the refrigerator one cabinet bay east after an initial route revealed a tight standing area. Adjusted the living-room approach around the sofa. Fixed guided motion dropping unused distance at each sub-waypoint, which had delayed arrival at low frame rates.
+- 23 tests passed including vertical ray samples against generated meshes, capsule and collision checks, cancellation, state migration and invalid-save protection. TypeScript and Vite built with a 705 kB minified main chunk advisory. The Edge slice run reached Y 3.30, descended to Y 0, completed both door types and all sample interactions and verified the local save after reload. A 14-frame sample at 1120 × 700 had a 33.8 ms median and 74.6 ms maximum. No claim of 60 FPS or physical-device validation.

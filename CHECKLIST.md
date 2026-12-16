@@ -12,10 +12,10 @@
 
 ## Phase 2
 - [x] Phase 1 approved by user. Continue only through V2-05.
-- [ ] V2-01 capsule, protected void, continuous bidirectional helix, pointer lock
-- [ ] V2-02 furnish and light foyer, atrium, living and kitchen
-- [ ] V2-03 cancellable door, seating, light, screen and fridge actions
-- [ ] V2-04 verify day/night and quality settings with the slice
-- [ ] V2-05 upholstery command, undo and validated local persistence
+- [x] V2-01 capsule, protected void, continuous bidirectional helix, pointer lock
+- [x] V2-02 furnish and light foyer, atrium, living and kitchen
+- [x] V2-03 cancellable door, seating, light, screen and fridge actions
+- [x] V2-04 verify day/night and quality settings with the slice
+- [x] V2-05 upholstery command, undo and validated local persistence
 - [ ] Verify browser, timings, documentation, package and checkpoint
 - [ ] Phase 2 approval

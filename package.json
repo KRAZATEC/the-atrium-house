@@ -9,6 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "tsx --test tests/*.test.ts",
     "smoke": "node tests/browser.mjs",
+    "slice": "node tests/slice.mjs",
+    "offline": "node tests/offline.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

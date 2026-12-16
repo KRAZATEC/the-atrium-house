@@ -109,7 +109,8 @@ export function partitions(b: Batch, e: Wall, colliders: T.Box3[]) {
             t / 2 + 0.085,
           );
       }
-    } else if (vehicle) for (let i = 0; i < 6; i++)
+    } else if (vehicle)
+      for (let i = 0; i < 6; i++)
         part("bronze", a, c, top + i * 0.04, top + i * 0.04 + 0.03, t + 0.06);
   }
   solid(last, e.end);
@@ -349,4 +350,3 @@ export function build(f: Floor) {
     ramp: stairRamp(f),
   };
 }
-

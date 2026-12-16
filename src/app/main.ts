@@ -9,6 +9,8 @@ import { site, garden, populate } from "../world/site";
 import { mat, textures } from "../assets/materials";
 import { diagnostics } from "../diagnostics/overlay";
 import { mount, $ } from "./ui";
+import { play } from "./play";
+import { walls } from "../navigation/capsule";
 mount();
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(36, 1, 0.035, 450);
@@ -116,6 +118,10 @@ function draw() {
 }
 function render() {
   pending = false;
+  if (!player.active && player.media.playing && models[1].root.visible) {
+    player.media.frame(performance.now());
+    draw();
+  }
   renderer.render(scene, camera);
   $("compass").style.transform =
     "rotate(" + -orbit.getAzimuthalAngle() + "rad)";
@@ -351,8 +357,29 @@ function reset() {
   frame();
 }
 on("reset", reset);
+const player = play(
+  camera,
+  canvas,
+  models[1].root,
+  walls(models),
+  () => {
+    reset();
+    orbit.enabled = false;
+    apply();
+  },
+  () => {
+    orbit.enabled = true;
+    reset();
+    apply();
+  },
+  draw,
+  () => {
+    night = !night;
+    apply();
+  },
+);
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+  if (!player.active && e.key === "Escape") {
     reset();
     apply();
     canvas.focus();
@@ -360,7 +387,7 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("resize", () => {
   resize();
-  frame(shot);
+  if (!player.active) frame(shot);
 });
 resize();
 frame();

@@ -59,7 +59,7 @@ export function mount() {
  <hr>${button("showRoof", "roof", "Roof")}<div id="toggle"></div></aside>
  <section id="quality" class="panel" hidden><small>RENDER QUALITY</small><div><button id="low">Low</button><button id="medium">Medium</button><button id="high">High</button></div></section>
  <div id="compass"><strong>N</strong><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 3 26 26 20 22 14 26Z"/><path opacity=".35" fill="currentColor" d="M20 37 14 26 20 22 26 26Z"/></svg></div>
- <div id="audit" class="panel" hidden><small>GEOMETRY & ROUTES</small><p id="counts"></p><p><em></em> Intended routes & stair ramps<br><em></em> Portal centres<br><em></em> Voids, basins & reserves</p>Unlocked graph only. Lifts, hidden stair and roof stair inactive. Walking unverified.<details><summary>Portals & vertical links</summary><div id="links"></div></details><p id="stats"></p></div>
+ <div id="audit" class="panel" hidden><small>GEOMETRY & ROUTES</small><p id="counts"></p><p><em></em> Intended routes & stair ramps<br><em></em> Portal centres<br><em></em> Voids, basins & reserves</p>Unlocked graph only. Lifts, hidden stair and roof stair inactive. Walk mode covers the ground-to-upper flight.<details><summary>Portals & vertical links</summary><div id="links"></div></details><p id="stats"></p></div>
  <footer class="panel">${button("minus", "minus", "Zoom out", false)}${button("plus", "plus", "Zoom in", false)}${button("fit", "fit", "Fit model", false)}<i></i>${button("top", "top", "Plan")}${button("atrium", "eye", "Atrium")}<i></i>${button("debug", "debug", "Inspect")}${button("reset", "reset", "Reset view", false)}</footer>
  <div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</div>`;
 }

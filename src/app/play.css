@@ -1,0 +1,140 @@
+#walk {
+  pointer-events: auto;
+  position: absolute;
+  left: 2.4%;
+  top: 100px;
+  display: flex;
+  gap: 10px;
+  padding: 0 21px;
+  background: #204b3e;
+  color: #fffef5;
+  box-shadow: 0 4px 16px #0c362432;
+  min-height: 45px;
+  border-radius: 24px;
+}
+#walk:hover {
+  background: #336654;
+}
+#walk svg {
+  width: 20px;
+  height: 20px;
+}
+.walking main {
+  visibility: hidden;
+}
+.walking canvas {
+  cursor: crosshair;
+}
+#hud {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  color: #fffdf1;
+  background: linear-gradient(
+    #0919115c,
+    transparent 19%,
+    transparent 74%,
+    #03130d61
+  );
+  text-shadow: 0 1px 5px #001c18;
+}
+.walkHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 30px 3%;
+}
+.walkHead strong {
+  display: block;
+  font:
+    32px Georgia,
+    serif;
+  margin-top: 5px;
+}
+.walkHead small {
+  opacity: 1;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+}
+#dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border: 1px solid #27221b66;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #2227;
+}
+#walkFoot {
+  position: absolute;
+  bottom: 4%;
+  width: 100%;
+  text-align: center;
+}
+#verb,
+.tips,
+#feedback:not(:empty) {
+  width: max-content;
+  max-width: 95%;
+  margin: 10px auto;
+  padding: 13px 20px;
+  border-radius: 13px;
+  background: #112e26eb;
+  box-shadow: 0 4px 14px #142d2426;
+  text-shadow: none;
+}
+#verb {
+  white-space: pre-wrap;
+  background: #fffbee;
+  color: #183d33;
+  font-size: 15px;
+  font-weight: 600;
+}
+#verb:empty {
+  display: none;
+}
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+}
+kbd {
+  display: inline-block;
+  border: 1px solid #fff7;
+  border-radius: 5px;
+  background: #fff1;
+  font:
+    600 11px "Segoe UI",
+    sans-serif;
+  padding: 3px 6px;
+  margin-right: 4px;
+}
+@media (max-width: 880px) {
+  #walk {
+    top: 132px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    min-height: 35px;
+  }
+  .tips {
+    gap: 6px;
+  }
+  .walkHead strong {
+    font-size: 20px;
+  }
+}
+@media (max-height: 560px) {
+  #walk {
+    top: 73px;
+    left: 3%;
+    transform: none;
+  }
+}

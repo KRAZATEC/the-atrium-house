@@ -16,7 +16,7 @@ export const mat = {
   trim: surface(0xb59b79),
   floor: surface(0xe6d5b9),
   ceiling: surface(0xfff4da),
-  teak: surface(0x99502a),
+  teak: surface(0x754326),
   oak: surface(0xc69768),
   bronze: surface(0x392f27, 0.36, 0.65),
   gold: surface(0xd9a65d, 0.32, 0.62),
@@ -56,7 +56,7 @@ export function textures() {
     ctx.fillRect(0, 0, 512, 512);
     const wood = key === "teak" || key === "oak";
     for (let i = 0; i < 26000; i++) {
-      ctx.fillStyle = "rgba(63,35,12," + rand() * (wood ? 0.15 : 0.09) + ")";
+      ctx.fillStyle = "rgba(63,35,12," + rand() * (wood ? 0.075 : 0.09) + ")";
       const x = rand() * 512,
         y = rand() * 512,
         w = wood ? 1.5 : rand() * 6,
