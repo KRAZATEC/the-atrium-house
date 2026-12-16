@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "status": "Phase 0 schematic; unvalidated graybox input, not a construction drawing",
+  "units": "metre",
+  "coordinates": {
+    "origin": "northwest exterior corner; X east; Z south; Y up",
+    "houseFootprintM": [
+      37,
+      23
+    ],
+    "floorToFloorM": 3.3,
+    "externalWallM": 0.2,
+    "interiorWallM": 0.12,
+    "roomRectConvention": "x,z,width,depth; zones, not wall centerlines; portal width centered on listed boundary"
+  },
+  "site": {
+    "boundsM": [
+      -5,
+      -5,
+      47,
+      34
+    ],
+    "frontDoorM": [
+      17,
+      22.6
+    ],
+    "driveway": "east side access at Z=19.5 to vehicle shaft; connect to south road",
+    "garden": "south and west; exterior paths must connect entry to driveway",
+    "boundsConvention": "x,z,width,depth",
+    "zonesM": {
+      "pedestrianPath": [
+        14.9,
+        23,
+        4.2,
+        6
+      ],
+      "driveway": [
+        37,
+        16.8,
+        5,
+        12.2
+      ],
+      "westGardenWalk": [
+        -3.9,
+        4,
+        2.6,
+        14
+      ],
+      "reflectionPool": [
+        2,
+        23.8,
+        10.4,
+        3
+      ],
+      "courtyard": [
+        21.2,
+        24,
+        13.5,
+        3.5
+      ],
+      "road": [
+        -5,
+        29,
+        47,
+        1.1
+      ]
+    }
+  },
+  "shared": {
+    "galleryRectM": [
+      11.8,
+      4.8,
+      13.4,
+      13.4
+    ],
+    "atriumCenterM": [
+      18.5,
+      11.5
+    ],
+    "atriumVoidRadiusM": 4.5,
+    "galleryMinCardinalClearanceM": 2.2,
+    "helicalStair": {
+      "centerM": [
+        20.5,
+        11.5
+      ],
+      "outerRadiusM": 1.75,
+      "innerRadiusM": 0.45,
+      "risersPerFlight": 19,
+      "riseM": 0.17368421052631577,
+      "landingsRectM": [
+        22.15,
+        10.65,
+        1.2,
+        1.7
+      ],
+      "links": [
+        "lower:ground",
+        "ground:upper"
+      ],
+      "rule": "verify tread clearance, ramp collider, headroom and swept capsule; no stairs on roof"
+    },
+    "upperBridgeRectM": [
+      16.3,
+      6.8,
+      1.6,
+      9.4
+    ],
+    "groundPondRectM": [
+      15.0,
+      9.4,
+      3.4,
+      4.2
+    ],
+    "lowerPoolRectM": [
+      14.8,
+      9.0,
+      3.6,
+      5.0
+    ],
+    "vehicleShaftRectM": [
+      31,
+      15.3,
+      5.6,
+      7.3
+    ],
+    "passengerLiftRectM": [
+      22.5,
+      18.2,
+      2.7,
+      4.4
+    ],
+    "hiddenStairReserveM": [
+      1.2,
+      18.0,
+      3,
+      3.8
+    ],
+    "roofStairReserveM": [
+      26,
+      17.0,
+      3.2,
+      4.8
+    ],
+    "roofDome": {
+      "centerM": [
+        33.1,
+        18.7
+      ],
+      "radiusM": 2.35
+    },
+    "vehiclePortal": {
+      "id": "vehicle.entry",
+      "centerM": [
+        37,
+        19.5
+      ],
+      "widthM": 3.6,
+      "connects": "exterior:driveway to ground:car_shaft",
+      "kind": "vehicle",
+      "access": "lift interlock"
+    }
+  },
+  "levels": [
+    {
+      "id": "lower",
+      "elevationM": -3.3,
+      "name": "Lower / entertainment + technology",
+      "rooms": [
+        {
+          "id": "cinema",
+          "name": "Cinema Cave",
+          "rectM": [
+            0.4,
+            0.4,
+            11.4,
+            11.1
+          ],
+          "category": "entertainment",
+          "portals": [
+            {
+              "id": "cinema.gallery",
+              "centerM": [
+                11.8,
+                6.5
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "maker",
+          "name": "Maker Lab",
+          "rectM": [
+            0.4,
+            11.5,
+            11.4,
+            11.1
+          ],
+          "category": "creative",
+          "portals": [
+            {
+              "id": "maker.gallery",
+              "centerM": [
+                11.8,
+                16.5
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "name": "Secret Passage / Safe Room",
+          "rectM": [
+            11.8,
+            0.4,
+            13.4,
+            4.4
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "safe.gallery",
+              "centerM": [
+                18.5,
+                4.8
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery",
+              "access": "requires safeRoom.unlock; graph test with unlocked state"
+            }
+          ]
+        },
+        {
+          "id": "vinyl",
+          "name": "Vinyl Lounge & Bar",
+          "rectM": [
+            25.2,
+            0.4,
+            11.4,
+            7.3
+          ],
+          "category": "entertainment",
+          "portals": [
+            {
+              "id": "vinyl.gallery",
+              "centerM": [
+                25.2,
+                6.3
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "name": "Wine Cellar",
+          "rectM": [
+            25.2,
+            7.7,
+            11.4,
+            7.6
+          ],
+          "category": "entertainment",
+          "portals": [
+            {
+              "id": "wine.gallery",
+              "centerM": [
+                25.2,
+                11.5
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "garage",
+          "name": "Car Lift Garage",
+          "rectM": [
+            25.2,
+            15.3,
+            11.4,
+            7.3
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "garage.gallery",
+              "centerM": [
+                25.2,
+                16.7
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "service",
+          "name": "Service Lobby / Utility",
+          "rectM": [
+            11.8,
+            18.2,
+            10.7,
+            4.4
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "service.gallery",
+              "centerM": [
+                17.0,
+                18.2
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "lift_l",
+          "name": "Passenger Lift",
+          "rectM": [
+            22.5,
+            18.2,
+            2.7,
+            4.4
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "lift_l.gallery",
+              "centerM": [
+                23.85,
+                18.2
+              ],
+              "widthM": 1.1,
+              "connectsTo": "gallery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "elevationM": 0,
+      "name": "Ground / social living + nature",
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Room",
+          "rectM": [
+            0.4,
+            0.4,
+            11.4,
+            11.1
+          ],
+          "category": "social",
+          "portals": [
+            {
+              "id": "living.gallery",
+              "centerM": [
+                11.8,
+                6.5
+              ],
+              "widthM": 1.8,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Secret Library",
+          "rectM": [
+            0.4,
+            11.5,
+            11.4,
+            11.1
+          ],
+          "category": "creative",
+          "portals": [
+            {
+              "id": "library.gallery",
+              "centerM": [
+                11.8,
+                16.5
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "spa",
+          "name": "Wellness Spa",
+          "rectM": [
+            11.8,
+            0.4,
+            13.4,
+            4.4
+          ],
+          "category": "wellness",
+          "portals": [
+            {
+              "id": "spa.gallery",
+              "centerM": [
+                18.5,
+                4.8
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "rectM": [
+            25.2,
+            0.4,
+            11.4,
+            7.3
+          ],
+          "category": "social",
+          "portals": [
+            {
+              "id": "kitchen.gallery",
+              "centerM": [
+                25.2,
+                6.3
+              ],
+              "widthM": 1.6,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining Room",
+          "rectM": [
+            25.2,
+            7.7,
+            11.4,
+            7.6
+          ],
+          "category": "social",
+          "portals": [
+            {
+              "id": "dining.gallery",
+              "centerM": [
+                25.2,
+                11.5
+              ],
+              "widthM": 1.8,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "greenhouse",
+          "name": "Greenhouse Sunroom",
+          "rectM": [
+            25.2,
+            15.3,
+            5.8,
+            7.3
+          ],
+          "category": "wellness",
+          "portals": [
+            {
+              "id": "greenhouse.gallery",
+              "centerM": [
+                25.2,
+                16.7
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "car_shaft",
+          "name": "Vehicle Lift Shaft",
+          "rectM": [
+            31,
+            15.3,
+            5.6,
+            7.3
+          ],
+          "category": "service",
+          "portals": [],
+          "nonWalkable": true
+        },
+        {
+          "id": "foyer",
+          "name": "Grand Foyer",
+          "rectM": [
+            11.8,
+            18.2,
+            10.7,
+            4.4
+          ],
+          "category": "circulation",
+          "portals": [
+            {
+              "id": "foyer.gallery",
+              "centerM": [
+                17,
+                18.2
+              ],
+              "widthM": 2.2,
+              "connectsTo": "gallery"
+            },
+            {
+              "id": "foyer.entry",
+              "centerM": [
+                17,
+                22.6
+              ],
+              "widthM": 2.4,
+              "connectsTo": "exterior"
+            }
+          ]
+        },
+        {
+          "id": "lift_g",
+          "name": "Passenger Lift",
+          "rectM": [
+            22.5,
+            18.2,
+            2.7,
+            4.4
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "lift_g.gallery",
+              "centerM": [
+                23.85,
+                18.2
+              ],
+              "widthM": 1.1,
+              "connectsTo": "gallery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "elevationM": 3.3,
+      "name": "Upper / private + creative",
+      "rooms": [
+        {
+          "id": "bedroom",
+          "name": "Sky Bedroom",
+          "rectM": [
+            0.4,
+            0.4,
+            11.4,
+            11.1
+          ],
+          "category": "private",
+          "portals": [
+            {
+              "id": "bedroom.gallery",
+              "centerM": [
+                11.8,
+                6.5
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "wardrobe",
+          "name": "Wardrobe & Bath",
+          "rectM": [
+            0.4,
+            11.5,
+            11.4,
+            11.1
+          ],
+          "category": "private",
+          "portals": [
+            {
+              "id": "wardrobe.gallery",
+              "centerM": [
+                11.8,
+                16.5
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "studio",
+          "name": "Creator Studio",
+          "rectM": [
+            11.8,
+            0.4,
+            13.4,
+            4.4
+          ],
+          "category": "creative",
+          "portals": [
+            {
+              "id": "studio.gallery",
+              "centerM": [
+                18.5,
+                4.8
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "guest",
+          "name": "Guest Room",
+          "rectM": [
+            25.2,
+            0.4,
+            11.4,
+            7.3
+          ],
+          "category": "private",
+          "portals": [
+            {
+              "id": "guest.gallery",
+              "centerM": [
+                25.2,
+                6.3
+              ],
+              "widthM": 1.2,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "art",
+          "name": "Music & Art Loft",
+          "rectM": [
+            25.2,
+            7.7,
+            11.4,
+            7.6
+          ],
+          "category": "creative",
+          "portals": [
+            {
+              "id": "art.gallery",
+              "centerM": [
+                25.2,
+                11.5
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "observatory_lobby",
+          "name": "Observatory Lobby",
+          "rectM": [
+            25.2,
+            15.3,
+            11.4,
+            7.3
+          ],
+          "category": "roof",
+          "portals": [
+            {
+              "id": "observatory_lobby.gallery",
+              "centerM": [
+                25.2,
+                16.7
+              ],
+              "widthM": 1.4,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "skybridge",
+          "name": "Skybridge Lounge",
+          "rectM": [
+            11.8,
+            18.2,
+            10.7,
+            4.4
+          ],
+          "category": "social",
+          "portals": [
+            {
+              "id": "skybridge.gallery",
+              "centerM": [
+                17,
+                18.2
+              ],
+              "widthM": 1.8,
+              "connectsTo": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "lift_u",
+          "name": "Passenger Lift",
+          "rectM": [
+            22.5,
+            18.2,
+            2.7,
+            4.4
+          ],
+          "category": "service",
+          "portals": [
+            {
+              "id": "lift_u.gallery",
+              "centerM": [
+                23.85,
+                18.2
+              ],
+              "widthM": 1.1,
+              "connectsTo": "gallery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "elevationM": 6.6,
+      "name": "Roof / garden + observatory",
+      "rooms": [
+        {
+          "id": "terrace_w",
+          "name": "Garden Terrace",
+          "rectM": [
+            0.4,
+            0.4,
+            11.4,
+            22.2
+          ],
+          "category": "exterior",
+          "portals": [],
+          "openDeck": true
+        },
+        {
+          "id": "terrace_n",
+          "name": "Shade Pavilion",
+          "rectM": [
+            11.8,
+            0.4,
+            13.4,
+            4.4
+          ],
+          "category": "exterior",
+          "portals": [],
+          "openDeck": true
+        },
+        {
+          "id": "terrace_s",
+          "name": "Stargazing Deck",
+          "rectM": [
+            11.8,
+            18.2,
+            13.4,
+            4.4
+          ],
+          "category": "exterior",
+          "portals": [],
+          "openDeck": true
+        },
+        {
+          "id": "terrace_e",
+          "name": "Sky Terrace",
+          "rectM": [
+            25.2,
+            0.4,
+            11.4,
+            14.9
+          ],
+          "category": "exterior",
+          "portals": [],
+          "openDeck": true
+        },
+        {
+          "id": "observatory",
+          "name": "Rooftop Observatory",
+          "rectM": [
+            25.2,
+            15.3,
+            11.4,
+            7.3
+          ],
+          "category": "roof",
+          "portals": [
+            {
+              "id": "observatory.entry",
+              "centerM": [
+                30.9,
+                15.3
+              ],
+              "widthM": 1.4,
+              "connectsTo": "terrace_e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verticalConnections": [
+    {
+      "id": "helix",
+      "from": "lower",
+      "to": "ground"
+    },
+    {
+      "id": "helix",
+      "from": "ground",
+      "to": "upper"
+    },
+    {
+      "id": "passengerLift",
+      "from": "lower",
+      "to": "ground"
+    },
+    {
+      "id": "passengerLift",
+      "from": "ground",
+      "to": "upper"
+    },
+    {
+      "id": "hiddenStair",
+      "from": "ground:library",
+      "to": "lower:maker",
+      "requires": "bookshelf.unlock",
+      "note": "reserve same footprint in both rooms; maker landing has route to safe room via gallery"
+    },
+    {
+      "id": "roofStair",
+      "from": "upper:observatory_lobby",
+      "to": "roof:observatory",
+      "note": "enclosed stair/hatch; connect pavilion to terrace"
+    }
+  ]
+}
