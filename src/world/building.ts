@@ -233,17 +233,7 @@ function roof(b: Batch, f: Floor) {
   hole.absarc(x, -z, r, 0, tau, false);
   cap.holes.push(hole);
   b.add("stone", extrude(cap, H + 0.15, 0.18));
-  b.add(
-    "bronze",
-    new T.SphereGeometry(r, 48, 24, 0, tau, 0, Math.PI / 2).translate(x, H, z),
-  );
-  for (let i = 0; i < 12; i++)
-    b.add(
-      "trim",
-      new T.TorusGeometry(r + 0.01, 0.026, 6, 24, Math.PI / 2)
-        .rotateY((i * tau) / 12)
-        .translate(x, H, z),
-    );
+  // The sliding dome halves are mounted by the observatory controller.
 
   guard(b, [0.18, 0.18, W - 0.36, D - 0.36]);
   b.add(
@@ -353,7 +343,7 @@ export function build(f: Floor) {
       b.box("bronze", x - 0.5, -0.24, z + i * 1.4, 5, 0.21, 0.19);
   }
   if (f.l.id === "ground") {
-    b.pad("road", s.vehicleShaftRectM, 0.025, 0.03);
+
     const entry = plan.site.frontDoorM[0];
     outside.box("teak", entry, 2.94, D + 0.88, 6, 0.18, 2.5);
     outside.box("bronze", entry, 3.05, D + 0.88, 6.1, 0.08, 2.6);

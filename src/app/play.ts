@@ -1,3 +1,4 @@
+import {rooms} from '../world/rooms'
 import { Transit, names } from "../navigation/transit";
 import { Router } from "../navigation/route";
 import { level, datum } from "../navigation/links";
@@ -49,7 +50,9 @@ export function play(
     sync = transitModel(roots, transit),
     router = new Router(walker, transit);
   const avatar = follow(roots[1].parent as T.Group);
-  const sessions = new Sessions(art.actions, store, () => {
+  const house=rooms(roots,solids,store,draw,note,lights)
+ const sessions = new Sessions([...art.actions,...house.actions], store, (a) => {
+ house.commit(a)
     router.invalidate();
     save();
   });
@@ -76,7 +79,7 @@ export function play(
   hud.id = "hud";
   hud.hidden = true;
   hud.innerHTML = `<div class="walkHead"><div><small id="levelName"></small><strong id="place"></strong><div id="perspective"></div></div><div><span id="saveState">Local project</span> &nbsp; <kbd>Esc</kbd> Overview</div></div>
- <div id="dot"></div><div id="walkFoot"><div id="feedback"></div><div id="verb"></div>
+ <div id="sound"></div><div id="dot"></div><div id="walkFoot"><div id="feedback"></div><div id="verb"></div>
  <div class="tips"><span><kbd>WASD</kbd> Move</span><span id="look"></span><span><kbd>E</kbd> Use</span><span><kbd>N</kbd> Day / night</span><span><kbd>V</kbd> Camera</span><span><kbd>Tab</kbd> Map</span></div></div>`;
   document.body.append(hud);
   const start = document.createElement("button");
@@ -104,7 +107,7 @@ export function play(
     } else if (!third) lock();
   }
   function travel(goal: T.Vector3): string {
-    if (transit.busy || sessions.active || sessions.seated)
+    if (house.focused || transit.busy || sessions.active || sessions.seated)
       return "Finish your action or stand up first.";
     if (feet.y !== datum(level(feet.y)))
       return "Finish the stair flight first.";
@@ -189,7 +192,7 @@ export function play(
 
     if (!active) return;
     active = false;
-    cancelAnimationFrame(loopId);
+    house.stop();cancelAnimationFrame(loopId);
     held.clear();
     path = [];
     sessions.cancel();
@@ -202,7 +205,7 @@ export function play(
     leave();
   }
   start.onclick = () => {
-    enter();
+    house.sound.start();enter();
     third = false;
     until = 0;
     active = true;
@@ -220,6 +223,7 @@ export function play(
     tick(last);
   };
   function cancel() {
+    if(house.focused){house.release();return true}
     if (transit.cancel()) {
       sync();
       router.invalidate();
@@ -271,7 +275,14 @@ export function play(
     e.preventDefault();
     if (e.repeat) return;
 
-    if (e.code === "Tab" || (map.open && e.code === "Escape")) {
+    if(['KeyJ','BracketLeft','BracketRight'].includes(e.code)){
+ const sound=house.sound
+ if(e.code==='KeyJ')store.state.flags['audio.muted']=!sound.muted
+ else store.state.volume=Math.min(1,Math.max(0,sound.volume+(e.code==='BracketLeft'?-.1:.1)))
+ sound.adjust();save();return
+ }
+ if(house.focused){if(['Escape','KeyQ','KeyE'].includes(e.code))house.release();return}
+ if (e.code === "Tab" || (map.open && e.code === "Escape")) {
       if (!transit.busy && !sessions.active) showMap(!map.open);
       return;
     }
@@ -298,6 +309,7 @@ export function play(
 
     if (path.length || sessions.active || transit.busy) return;
     if (!sessions.seated) {
+      if(e.code==='KeyE'&&transit.vaultRange(feet)){if(!transit.latch(feet))note('Clear the threshold first');sync();router.invalidate();return}
       if (e.code === "KeyE" && transit.call(feet)) {
         if (!transit.request(feet, level(feet.y)))
           note("Lift ready · step inside");
@@ -325,21 +337,24 @@ export function play(
     if (e.code === "KeyP") {
       if (save()) note("Project saved");
     }
-    if (e.code === "KeyZ" || (e.code === "KeyM" && aim?.kind === "seat")) {
+    if (e.code === "KeyZ" || (e.code === "KeyM" && aim?.kind === "seat" && !house.verb(aim))) {
       if (store.material(e.code === "KeyZ")) {
         art.finish(store.state.finish);
         save();
         note("Upholstery · " + store.state.finish);
       } else note("No fabric changes to undo");
     }
-    if (e.code === "KeyT" && sessions.seated) {
+    if(e.code==='KeyT'&&house.verb(sessions.seated)==='sleep'){lights();note('Rested · time advanced by twelve hours');return}
+ if (e.code === "KeyT" && sessions.seated && (!house.verb(sessions.seated)||sessions.seated.id.startsWith('cinema.'))) {
+ if(house.verb(sessions.seated)){const film=house.actions.find(a=>house.verb(a)==='film')!;film.render(+!sessions.on(film));store.state.flags[film.id]=!sessions.on(film);house.commit(film);save();return}
       const tv = art.actions.find((a) => a.kind === "media")!;
       tv.render(+!sessions.on(tv));
       store.state.flags[tv.id] = !sessions.on(tv);
       save();
     }
     if (e.code === "KeyE" && aim) {
-      if (aim.kind === "seat" && !sessions.seated) {
+      const blocked=house.check(aim);if(blocked){note(blocked);return}
+ if (aim.kind === "seat" && !sessions.seated) {
         standYaw = yaw;
         standPitch = pitch;
       }
@@ -348,8 +363,8 @@ export function play(
   });
   const key = (id: string) => +held.has(id);
   function advance(dt: number) {
-    if (map.open) return;
-    if (transit.busy) {
+    if (map.open||house.focused) return;
+ if (transit.busy) {
       const rev = transit.revision;
       transit.tick(feet, dt);
       sync();
@@ -470,22 +485,26 @@ export function play(
       yaw,
       pitch,
       solids,
-      third && !seatBlend && !transit.inside(feet),
+      third && !seatBlend && !transit.inside(feet)&&!house.focused,house.outfit,
     );
-    map.update(yaw, path);
+    house.frame(camera,feet,room?.id??'gallery',now)
+ const sound=house.sound
+ $("sound").textContent='J  ·  '+(sound.muted?'Muted':sound.status==='off'?'Audio unavailable':'Audio '+Math.round(sound.volume*100)+'%')+'    [  /  ]'
+ canvas.dataset.sources=String(sound.count)
+ map.update(yaw, path);
     canvas.dataset.perspective = third ? "third" : "first";
     canvas.dataset.transit = transit.busy ? "moving" : String(transit.car);
     canvas.dataset.path = String(path.length);
     $("feedback").textContent = now < until ? message : "";
     $("verb").textContent =
-      path.length || sessions.active
-        ? "Q  ·  Cancel"
+      house.focused?'Q  ·  Return to walk':path.length || sessions.active
+ ? (sessions.active&&house.verb(sessions.active.a)==='print'?'Print '+Math.round(sessions.active.t*100)+'%    ':'')+"Q  ·  Cancel"
         : transit.prompt(feet) ||
           (aim
             ? "E  ·  " +
               aim.labels[+sessions.on(aim)] +
-              (aim.kind === "seat"
-                ? "     M  ·  Fabric / " +
+              (house.verb(aim)?(sessions.seated?(house.verb(aim)==='sleep'?'    T  ·  Sleep':aim.id.startsWith('cinema.')?'    T  ·  Film':''):''):aim.kind === "seat"
+ ? "     M  ·  Fabric / " +
                   store.state.finish +
                   (sessions.seated ? "     T  ·  Film" : "")
                 : "")

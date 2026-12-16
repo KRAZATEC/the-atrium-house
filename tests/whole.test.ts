@@ -1,3 +1,4 @@
+import {pieces} from '../src/world/catalogue'
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Vector3 as V, Group, MeshBasicMaterial } from "three";
@@ -21,6 +22,7 @@ function setup() {
     playing: false,
   });
   for (const action of actions) action.render(+(action.kind === "openClose"));
+  solids.push(...pieces.map(a=>a.solid))
   const state = new Transit(solids, new Store(), () => {});
   const router = new Router(w, state);
   function follow(path: V[] | null) {
@@ -137,3 +139,44 @@ test("lift call, cancel, collision interlocks and six directed rides", () => {
     go(liftCall(to));
   }
 });
+import {actionFor,permitted} from '../src/world/rooms'
+import {Sessions} from '../src/interactions/actions'
+test('usable focus and route for each content interaction with furnished blockers',()=>{
+ const {w,state,go,run,router}=setup()
+ go(links[0].points.at(-1)!);state.toggle(w.feet);run()
+ go(links[1].points[0]);state.toggle(w.feet);run()
+ const actions=pieces.filter(p=>p.verb).map(p=>actionFor(p,()=>{}))
+ const sessions=new Sessions(actions,new Store(),()=>{})
+ const failures:string[]=[]
+ for(const a of actions){
+ const p=pieces.find(p=>p.id===a.id)!
+ const base=hub.clone().setY(datum(p.floor))
+ if(w.feet.y!==base.y)go(base)
+ let found=false
+ search:for(const r of [1.55,1.2,1.96,.92,2.28])for(let j=0;j<16;j++){
+ const pos=new V(a.anchor.x+r*Math.sin(j*Math.PI/8),base.y,a.anchor.z+r*Math.cos(j*Math.PI/8))
+ if(!w.valid(pos)||state.call(pos)||state.near(pos)>=0)continue
+ const eye=pos.clone().add(new V(0,1.62,0))
+ if(sessions.nearest(eye,a.anchor.clone().sub(eye).normalize(),w.solids)!==a)continue
+ if(!router.route(pos))continue
+ go(pos)
+ assert.ok(sessions.start(a,pos),a.id)
+ sessions.tick(.1);sessions.cancel()
+ assert.equal(sessions.on(a),false)
+ assert.ok(sessions.start(a,pos))
+ sessions.tick(5)
+ assert.equal(sessions.on(a),true)
+ if(a.kind==='seat'){sessions.start(a,pos);sessions.tick(1)}
+ found=true;break search
+ }
+ if(!found)failures.push(a.id)
+ }
+ console.log('Content actions tested',actions.length,'in',new Set(pieces.map(p=>p.room)).size,'zones',failures)
+ assert.deepEqual(failures,[])
+})
+test('garage and dome safety rules',()=>{
+ assert.ok(permitted('vehicle',v=>v==='carDoor'))
+ assert.ok(permitted('carDoor',v=>v==='vehicle'))
+ assert.ok(permitted('zoom',()=>false))
+ assert.equal(permitted('zoom',v=>v==='dome'),'')
+})

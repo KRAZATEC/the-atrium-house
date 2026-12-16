@@ -138,3 +138,4 @@ kbd {
     transform: none;
   }
 }
+#sound{position:absolute;left:3%;top:118px;color:#fffbea;font-size:13px;white-space:pre;background:#102c27d9;padding:8px 13px;border-radius:8px}

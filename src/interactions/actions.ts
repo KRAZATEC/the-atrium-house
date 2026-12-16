@@ -6,6 +6,7 @@ export interface Action {
   kind: "openClose" | "seat" | "light" | "media" | "appliance";
   labels: [string, string];
   anchor: V;
+  duration?:number;
   range?: number;
   seat?: V;
   face?: number;
@@ -19,7 +20,7 @@ export class Sessions {
   constructor(
     public actions: Action[],
     public store: Store,
-    public changed: () => void,
+    public changed: (a:Action) => void,
   ) {
     for (const a of actions) a.render(+this.on(a));
   }
@@ -68,7 +69,7 @@ export class Sessions {
     if (!this.active) return;
     const job = this.active,
       { a, from } = job;
-    job.t = Math.min(1, job.t + dt / (a.kind === "seat" ? 0.52 : 0.38));
+    job.t = Math.min(1, job.t + dt / (a.duration??(a.kind === "seat" ? 0.52 : 0.38)));
     const blend = job.t ** 2 * (3 - 2 * job.t);
     a.render(from + (1 - 2 * from) * blend);
     if (job.t === 1) {
@@ -76,7 +77,7 @@ export class Sessions {
       if (a.kind === "seat") this.seated = from ? undefined : a;
       else {
         this.store.state.flags[a.id] = !from;
-        this.changed();
+        this.changed(a);
       }
     }
   }

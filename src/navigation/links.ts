@@ -44,7 +44,8 @@ export function cutouts(i: number) {
     .map((l) => l.rect);
   if (i === 1 || i === 2)
     holes.push([lift[0] + 0.08, lz + 0.08, lift[2] - 0.16, lift[3] - 0.16]);
-  return holes;
+  if(i===1){const [x,z,w,d]=s.vehicleShaftRectM;holes.push([x+.08,z+.08,w-.16,d-.16])}
+ return holes;
 }
 export function split(r: Rect, holes: Rect[]): Rect[] {
   if (!holes.length) return [r];

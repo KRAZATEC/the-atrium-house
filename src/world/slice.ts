@@ -188,10 +188,7 @@ export function furnish(root: T.Group, solids: T.Box3[], tv = screen()) {
   for (let i = -1; i <= 1; i++) {
     const x = ix + i * 1.19;
     hanging(x, 4.65, 2.1, 0.29);
-    b.pole("bronze", x, 5.95, 0, 0.19, 0.07);
-    b.pole("gold", x, 5.95, 0.07, 0.04, 0.64);
-    b.pole("teak", x, 5.95, 0.71, 0.31, 0.1);
-    block(x, 5.95, 0.61, 0.61, 0.81);
+
   }
   light(ix, 4.65, 34);
   for (let i = 0; i < 7; i++) {

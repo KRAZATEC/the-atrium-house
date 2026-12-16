@@ -27,7 +27,7 @@ export class Transit {
     private commit: () => void,
   ) {
     this.gates = links.map((l) => +!!store.state.flags[l.id + ".open"]);
-    this.access = +!!store.state.flags["safeRoom.unlock"];
+    this.access = +(!!store.state.flags['safeRoom.unlock']&&!store.state.flags['vault.locked']);
     solids.push(...this.doorsAt, ...this.barriers, this.vault);
     this.sync();
   }
@@ -63,7 +63,17 @@ export class Transit {
       );
     this.revision++;
   }
-  inside(p: V) {
+  vaultRange(p:V){
+ const d=Math.hypot(p.x-safe.centerM[0],p.z-safe.centerM[1])
+ return !this.busy&&p.y===-height&&d<1.8&&!!this.store.state.flags['safeRoom.unlock']
+ }
+ latch(p:V){
+ if(!this.vaultRange(p)||hits(p,box(safe.centerM[0],safe.centerM[1],safe.widthM,.16,2.6,-height)))return false
+ this.access=1-this.access
+ this.store.state.flags['vault.locked']=!this.access
+ this.sync();this.commit();return true
+ }
+ inside(p: V) {
     return (
       Math.abs(p.x - lx) < lift[2] / 2 &&
       p.z > lz + 0.41 &&
@@ -142,7 +152,7 @@ export class Transit {
         const flags = this.store.state.flags;
         flags[links[g.index].id + ".open"] = !!this.gates[g.index];
         if (g.index === 0) {
-          this.access = 1;
+          this.access = 1; flags['vault.locked']=false;
           flags["safeRoom.unlock"] = true;
         }
         this.gate = undefined;
@@ -200,9 +210,10 @@ export class Transit {
     if (
       p.y === -height &&
       Math.hypot(p.x - safe.centerM[0], p.z - safe.centerM[1]) < 1.8 &&
-      !this.access
+      !this.access && !this.vaultRange(p)
     )
       return "Safe room locked  ·  Search the library";
+    if(this.vaultRange(p))return this.access?'E  ·  Lock vault':'E  ·  Unlock vault'
     if (this.atHub(p))
       return p.y === 0
         ? "C  ·  Upper       B  ·  Lower"
