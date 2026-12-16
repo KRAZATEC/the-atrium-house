@@ -401,8 +401,10 @@ window.addEventListener("keydown", (e) => {
 let designRoom = "";
 function viewRoom(id = "") {
   designRoom = id;
- renderer.clippingPlanes=id?[new T.Plane(new T.Vector3(0,-1,0),zone(id).y+2.53)]:[]
- renderer.shadowMap.needsUpdate=true;
+  renderer.clippingPlanes = id
+    ? [new T.Plane(new T.Vector3(0, -1, 0), zone(id).y + 2.53)]
+    : [];
+  renderer.shadowMap.needsUpdate = true;
   orbit.enabled = !id;
   if (!id) {
     reset();

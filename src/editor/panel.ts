@@ -60,7 +60,12 @@ export function studioPanel(
   const label = (m: string) =>
     m === "tea" ? "Tea table" : m[0].toUpperCase() + m.slice(1);
   for (const r of zones)
-    select("room").add(new Option(["Lower","Ground","Upper","Roof"][r.floor] + " / " + r.name, r.id));
+    select("room").add(
+      new Option(
+        ["Lower", "Ground", "Upper", "Roof"][r.floor] + " / " + r.name,
+        r.id,
+      ),
+    );
   for (const m of models)
     for (const id of ["variant", "catalog"])
       select(id).add(new Option(label(m), m));
@@ -100,6 +105,8 @@ export function studioPanel(
       return;
     }
     select("variant").value = a.model;
+    if (draft && !original() && select("objects").selectedIndex >= 0)
+      select("objects").selectedOptions[0].text = "New · " + label(a.model);
     input("east").value = String(a.x);
     input("south").value = String(a.z);
     input("scale").value = String(a.scale);
@@ -108,7 +115,7 @@ export function studioPanel(
         a[id] === "original" ? (id === "body" ? "#c3a079" : "#64422c") : a[id];
     const err = draft ? status(a) : "";
     const p = asPiece(a);
-    link.preview(a, !!err,!!draft);
+    link.preview(a, !!err, !!draft);
     disable("commit", !draft || !!err);
     hint(
       err ||
@@ -207,7 +214,8 @@ export function studioPanel(
     }
     draft = a;
     selected = id;
-    select('objects').add(new Option('New · '+label(a.model),id));select("objects").value=id;
+    select("objects").add(new Option("New · " + label(a.model), id));
+    select("objects").value = id;
     show(a);
   }
   function close() {
@@ -336,7 +344,7 @@ export function studioPanel(
   canvas.addEventListener("pointerdown", (e) => {
     if (panel.hidden || e.button !== 0) return;
     const hit = point(e)
-      .intersectObjects(link.groups[zone(room).floor].children, false)
+      .intersectObjects(link.groups[zone(room).floor].children, true)
       .find((h) => h.object.userData.ids);
     const a = local().find(
       (t) => t.id === hit?.object.userData.ids[hit.instanceId!],

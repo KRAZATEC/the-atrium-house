@@ -13,7 +13,10 @@ export function layer(
   draw: () => void,
 ) {
   const studio = new Studio(
-    [...solids.map((b) => b.clone()),...sessions.actions.flatMap(a=>a.swept?[a.swept.clone()]:[])],
+    [
+      ...solids.map((b) => b.clone()),
+      ...sessions.actions.flatMap((a) => (a.swept ? [a.swept.clone()] : [])),
+    ],
     storage,
   );
   const groups = roots.map((root) => {
@@ -36,15 +39,30 @@ export function layer(
   ghost.renderOrder = 100;
   ghost.visible = false;
   roots[0].parent!.add(ghost);
-  const silhouette=new T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>(new T.BufferGeometry(),new T.MeshBasicMaterial({transparent:true,opacity:.76,depthTest:false}))
- silhouette.visible=false;silhouette.renderOrder=101;roots[0].parent!.add(silhouette)
- function preview(a?: Item, bad = false,draft=false) {
- silhouette.visible=false
- if(a&&loaded.has(a.model)){
- silhouette.visible=draft;silhouette.geometry=loaded.get(a.model)!;silhouette.position.set(a.x,asPiece(a).solid.min.y+.014,a.z);silhouette.scale.setScalar(Math.max(.01,a.scale));silhouette.rotation.y=a.turn*Math.PI/2
- silhouette.material.color.set(bad?'#dc3927':a.body==='original'?'#17785d':a.body)
- }
- ghost.material.opacity=draft?.27:.15
+  const silhouette = new T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>(
+    new T.BufferGeometry(),
+    new T.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0.76,
+      depthTest: false,
+    }),
+  );
+  silhouette.visible = false;
+  silhouette.renderOrder = 101;
+  roots[0].parent!.add(silhouette);
+  function preview(a?: Item, bad = false, draft = false) {
+    silhouette.visible = false;
+    if (a && loaded.has(a.model)) {
+      silhouette.visible = draft;
+      silhouette.geometry = loaded.get(a.model)!;
+      silhouette.position.set(a.x, asPiece(a).solid.min.y + 0.014, a.z);
+      silhouette.scale.setScalar(Math.max(0.01, a.scale));
+      silhouette.rotation.y = (a.turn * Math.PI) / 2;
+      silhouette.material.color.set(
+        bad ? "#dc3927" : a.body === "original" ? "#17785d" : a.body,
+      );
+    }
+    ghost.material.opacity = draft ? 0.27 : 0.15;
     ghost.visible = !!a;
     if (a) {
       const p = asPiece(a);
@@ -138,7 +156,27 @@ export function layer(
           ),
         );
         m.receiveShadow = m.castShadow = true;
-        g.add(m);
+        if (source) {
+          const center = new T.Vector3();
+          for (const t of list) center.add(new T.Vector3(t.x, 0, t.z));
+          center.divideScalar(list.length);
+          const distant = new T.InstancedMesh(
+            proxy(a.model),
+            new T.MeshStandardMaterial({
+              color: a.body === "original" ? 0x906648 : a.body,
+            }),
+            list.length,
+          );
+          distant.instanceMatrix = m.instanceMatrix;
+          distant.userData.ids = m.userData.ids;
+          const lod = new T.LOD();
+          lod.position.copy(center);
+          m.position.copy(center).negate();
+          distant.position.copy(m.position);
+          lod.addLevel(m, 0);
+          lod.addLevel(distant, 25, 0.1);
+          g.add(lod);
+        } else g.add(m);
       }
       shadows(
         g,

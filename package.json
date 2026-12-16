@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "portable": "node scripts/portable.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build --base=./",
     "test": "tsx --test tests/*.test.ts",
     "smoke": "node tests/browser.mjs",
     "slice": "node tests/slice.mjs",

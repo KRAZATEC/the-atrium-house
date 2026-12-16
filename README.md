@@ -1,6 +1,19 @@
-# The Atrium House • Phase 4
+# The Atrium House • Phase 5 web app
 
-Open **Atrium House.html** in a desktop WebGL 2 browser and choose **Walk inside**. The file works offline. Progress is stored by browser and origin, so keep the same file path or local server address.
+## Run and host
+
+The source package is a Vite, TypeScript and Three.js project. In its extracted root use Node 22.20 or a compatible runtime. Run `npm ci`, then `npm run dev` and open the URL Vite prints. For production use `npm run build`, then `npm run preview` for local review. Publish the **contents of dist** to a static host. The web release ZIP already contains that output. Extract it with index.html at the site root alongside assets/ and THIRD-PARTY.txt. Serve it over HTTP or HTTPS. Keep file names and folders intact and serve JavaScript modules with a JavaScript MIME type. Use a browser with WebGL 2. The web build uses relative asset paths for deployment in a subfolder with a trailing slash. The optional portable build is generated separately by `npm run portable`.
+
+## Design studio
+
+Open **Design studio** from the overview. Choose a room, then pick a piece in the 3D view or the room list. Drag to move it or enter east and south coordinates in metres from the northwest corner. Use **Add** for a catalogue piece or **Duplicate** for a copy. Rotate in quarter turns, switch the model in Variant and adjust the uniform scale from 0.8 to 1.2. Body and Frame recolor groups of vertex colors, so coverage varies by model.
+
+The selection shows its footprint. A red preview explains a rejected placement. Apply edit commits one change. Cancel or Escape discards the preview. Finish a preview before switching rooms or using other commands. The editor reserves the gallery, structural elements, portal clearances, lift and stair paths. New placements require 69 cm clearance from other objects. Original close arrangements are grandfathered until moved. Built-ins, special mechanisms, the cinema tiers and integrated Phase 2 furnishings remain fixed. The living room sofa retains its fabric control in walk mode.
+
+**Lighting & themes** adjusts house brightness and light color. A theme also changes the selected room's editable furniture. Undo and Redo retain 40 transactions per session. **Scenes & files** stores up to ten named snapshots. Restore or reset is undoable. Export JSON saves the current design and snapshots. Import checks the complete file before replacing the design. These files contain furnishing and lighting choices. Walk progress, appliance states, audio and viewer preferences stay in separate local browser saves. Export the design before changing browser, host or port. There is no account or cloud sync.
+
+Close the studio with Overview, then choose Walk inside to try seating and navigation. Controls and room interactions follow below.
+
 
 ## Phase 4 room guide
 
@@ -61,11 +74,12 @@ npm run smoke
 npm run slice
 npm run house
 npm run rooms
+npm run studio
 npm run audio
 npm run offline
 ```
 
-The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187, 4188 and 4190. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
+The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187, 4188 4190 and 4192. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
 
 ## Implementation
 
@@ -91,4 +105,5 @@ The route tests cover the 26 ordinary room and deck zones, the three passenger l
 | kitchen.fridge | src/world/slice.ts | 1.40 × 2.42 m cabinet face | Fixed cavity and hinged panel boxes, bronze and brass |
 
 All five assemblies use original project geometry, one instance each, one detail level and local procedural materials. They have no external model dependencies or required attribution. The offline test runs the standalone file with networking disabled and sends browser keyboard events against the entrance.
+
 
