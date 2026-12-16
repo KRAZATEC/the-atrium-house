@@ -1,0 +1,83 @@
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {datum,level,links,lift} from '../navigation/links'
+import {h,R,cx,cz} from '../world/plan'
+const V=T.Vector3
+// Retract the camera arm before a wall, a landing slab or a cabin ceiling.
+export function boom(origin:T.Vector3,back:T.Vector3,solids:T.Box3[],feet:T.Vector3){
+ const ray=new T.Ray(origin,back),expanded=new T.Box3(),hit=new V()
+ let len=3.15
+ for(const b of solids){
+ if(b.isEmpty())continue
+ expanded.copy(b).expandByScalar(.14)
+ if(expanded.containsPoint(origin))return 0
+ if(ray.intersectBox(expanded,hit))len=Math.min(len,origin.distanceTo(hit))
+ }
+ const floor=datum(level(feet.y)),onStair=Math.abs(floor-feet.y)>.005
+ const cabin=feet.x>lift[0]&&feet.x<lift[0]+lift[2]&&feet.z>lift[1]&&feet.z<lift[1]+lift[3]
+ for(let t=.08;t<len;t+=.08){
+ ray.at(t,hit)
+ if(hit.y<feet.y+.22||hit.y>feet.y+(cabin?2.65:2.89))return t-.08
+ if(Math.hypot(hit.x-h.centerM[0],hit.z-h.centerM[1])<h.innerRadiusM+.14)return t-.08
+ if(onStair&&(Math.hypot(hit.x-cx,hit.z-cz)>R-.2||links.some(l=>Math.abs(feet.x-l.mid)<l.w/2&&feet.z>=l.z&&feet.z<=l.z+l.d)))return t-.08
+ }
+ return len
+}
+export function follow(parent:T.Group){
+ const body=new T.Group();parent.add(body);body.visible=false;body.name='Visitor'
+ const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:.84})
+ const skin=material(0xad6846),hair=material(0x271c18),shirt=material(0x2e675e),pants=material(0xd4bc98),sole=material(0xf1e9d8),trim=material(0x153631)
+ function part(group:T.Group,m:T.Material,geo:T.BufferGeometry,x:number,y:number,z:number){
+ const obj=new T.Mesh(geo,m);obj.position.set(x,y,z);obj.receiveShadow=true;group.add(obj);return obj
+ }
+ const oval=(x:number,y:number,z:number)=>new T.SphereGeometry(1,20,14).scale(x,y,z)
+ const tube=(u:number,l:number,h:number)=>new T.CylinderGeometry(u,l,h,16)
+ const torso=new T.LatheGeometry([[.177,.84],[.19,.89],[.165,1.02],[.199,1.27],[.195,1.35],[.15,1.405],[.085,1.44]].map(([x,y])=>new T.Vector2(x,y)),24).scale(1.12,1,.7)
+ part(body,shirt,torso,0,0,0)
+ part(body,skin,tube(.067,.08,.17),0,1.46,0)
+ part(body,trim,tube(.09,.115,.045),0,1.43,0)
+ part(body,skin,oval(.108,.145,.121),0,1.605,0)
+ part(body,hair,oval(.119,.124,.128),0,1.66,.015)
+ part(body,hair,oval(.108,.108,.085),0,1.597,.067)
+ part(body,hair,oval(.075,.076,.067),0,1.66,.147)
+ part(body,pants,oval(.19,.135,.122),0,.88,0)
+ const limbs=[-1,1].map(sign=>{
+ const leg=new T.Group(),shin=new T.Group(),arm=new T.Group()
+ body.add(leg,arm);leg.add(shin)
+ leg.position.set(sign*.1,.89,0);shin.position.y=-.404;arm.position.set(sign*.213,1.33,0)
+ part(leg,pants,tube(.099,.078,.425),0,-.199,0)
+ part(shin,pants,tube(.079,.058,.39),0,-.185,0)
+ part(shin,pants,oval(.077,.08,.077),0,0,0)
+ part(shin,sole,new RoundedBoxGeometry(.14,.115,.247,3,.04),0,-.422,-.041)
+ part(shin,trim,new RoundedBoxGeometry(.145,.031,.251,2,.012),0,-.464,-.041)
+ part(arm,shirt,oval(.091,.085,.094),0,0,0)
+ part(arm,shirt,tube(.09,.078,.22),0,-.103,0)
+ part(arm,skin,tube(.061,.039,.351),0,-.385,0)
+ part(arm,skin,oval(.045,.083,.051),0,-.6,-.007)
+ arm.rotation.z=sign*.09
+ part(body,skin,oval(.023,.038,.022),sign*.108,1.59,-.005)
+ return {leg,shin,arm,sign}
+ })
+ let phase=0,weight=0
+ const old=new V()
+ return (camera:T.PerspectiveCamera,feet:T.Vector3,yaw:number,pitch:number,solids:T.Box3[],enabled:boolean)=>{
+ const distance=Math.min(.35,Math.hypot(feet.x-old.x,feet.z-old.z));old.copy(feet)
+ body.visible=false
+ if(!enabled)return
+ const pivot=feet.clone().add(new V(0,1.32,0)),back=new V(0,0,1).applyEuler(new T.Euler(Math.min(.17,pitch)-.21,yaw,0,'YXZ'))
+ const length=boom(pivot,back,solids,feet)
+ if(length<.76)return
+ camera.position.copy(pivot).addScaledVector(back,length)
+ camera.lookAt(pivot)
+ body.visible=true;body.rotation.y=yaw;body.position.copy(feet)
+ phase+=distance*4.65
+ weight+=(+(distance>.0001)-weight)*.34
+ body.position.y+=Math.abs(Math.sin(phase))*.031*weight
+ for(const {leg,shin,arm,sign} of limbs){
+ const swing=Math.sin(phase)*sign*weight
+ leg.rotation.x=swing*.44
+ shin.rotation.x=-Math.max(0,Math.cos(phase)*sign)*.62*weight
+ arm.rotation.x=-swing*.36+.1
+ }
+ }
+}

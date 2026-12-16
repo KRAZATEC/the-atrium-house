@@ -38,3 +38,6 @@ Started from b5f5ea0. Baseline 23 tests and build passed. Added aligned stair an
 
 ## Phase 3 • navigation and transport
 Verified 26 pedestrian zones plus the three lift stops. First ride test found the ground approach obstructed by an east planter. Moved planting away from the portal and shared its positions between rendering and collision. All 29 tests and the strict build passed. New tests include lift calls, cancellation, all six direct rides, locked and unlocked endpoints, and walking round trips.
+
+## Phase 3 • cameras and waypoint walking
+The first regression caught a helix pacing change. Restored 1.65 m/s for assisted stair use, separate from level routes. Fixed the browser harness to dispatch a complete click and advance a frame before reading its result. Production Edge passed world picking, map navigation, cancellation, bookshelf and safe access, lift and roof routes in third person, including a return to the foyer. The earlier vertical slice passed again. Five additional tests passed for structural headroom, camera retraction, invalid destinations and spawn positions.

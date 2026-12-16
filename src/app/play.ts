@@ -1,8 +1,14 @@
+import {Transit,names} from '../navigation/transit'
+import {Router} from '../navigation/route'
+import {level,datum} from '../navigation/links'
+import {transitModel} from '../world/transit'
+import {follow} from './follow'
+import {minimap} from './map'
 import * as T from "three";
-import { Walker, eye, stairs, spawn } from "../navigation/capsule";
+import { Walker, eye, spawn } from "../navigation/capsule";
 import { Sessions, type Action } from "../interactions/actions";
 import { Store } from "../state/project";
-import { floors, height } from "../world/structure";
+import { floors } from "../world/structure";
 import { D, cx, cz, R } from "../world/plan";
 import { furnish } from "../world/slice";
 import { $ } from "./ui";
@@ -11,7 +17,7 @@ const V = T.Vector3;
 export function play(
   camera: T.PerspectiveCamera,
   canvas: HTMLCanvasElement,
-  root: T.Group,
+  roots: T.Group[],
   solids: T.Box3[],
   enter: () => void,
   leave: () => void,
@@ -19,7 +25,7 @@ export function play(
   lights: () => void,
 ) {
   const walker = new Walker(solids),
-    art = furnish(root, solids);
+    art = furnish(roots[1], solids);
   let storage: Storage | undefined;
   try {
     storage = window.localStorage;
@@ -38,7 +44,13 @@ export function play(
     if (!ok) note("Save unavailable · previous data preserved");
     return ok;
   }
-  const sessions = new Sessions(art.actions, store, save);
+
+ const transit=new Transit(solids,store,save), sync=transitModel(roots,transit),router=new Router(walker,transit)
+ const avatar=follow(roots[1].parent as T.Group)
+ const sessions = new Sessions(art.actions, store, ()=>{router.invalidate(); save()});
+ sync()
+ let guided=false,third=false,mouseTravel=0
+
   let active = false,
     yaw = 0,
     pitch = 0,
@@ -56,9 +68,9 @@ export function play(
   const hud = document.createElement("div");
   hud.id = "hud";
   hud.hidden = true;
-  hud.innerHTML = `<div class="walkHead"><div><small id="levelName"></small><strong id="place"></strong></div><div><span id="saveState">Local project</span> &nbsp; <kbd>Esc</kbd> Overview</div></div>
+  hud.innerHTML = `<div class="walkHead"><div><small id="levelName"></small><strong id="place"></strong><div id="perspective"></div></div><div><span id="saveState">Local project</span> &nbsp; <kbd>Esc</kbd> Overview</div></div>
  <div id="dot"></div><div id="walkFoot"><div id="feedback"></div><div id="verb"></div>
- <div class="tips"><span><kbd>WASD</kbd> Move</span><span id="look"></span><span><kbd>E</kbd> Use</span><span><kbd>N</kbd> Day / night</span><span><kbd>P</kbd> Save</span><span><kbd>Z</kbd> Undo fabric</span></div></div>`;
+ <div class="tips"><span><kbd>WASD</kbd> Move</span><span id="look"></span><span><kbd>E</kbd> Use</span><span><kbd>N</kbd> Day / night</span><span><kbd>V</kbd> Camera</span><span><kbd>Tab</kbd> Map</span></div></div>`;
   document.body.append(hud);
   const start = document.createElement("button");
   start.id = "walk";
@@ -74,11 +86,45 @@ export function play(
       note("Drag to look");
     }
   };
-  const atStairs = () =>
-    Math.abs(feet.x - (cx + R + 0.63)) < 1.18 &&
-    Math.abs(feet.z - cz) < 0.88 &&
-    (feet.y === 0 || feet.y === height);
-  function stop() {
+
+ const map=minimap(hud,transit,feet,travel)
+ function showMap(open:boolean){
+ map.toggle(open);held.clear();drag=false
+ if(open){if(document.pointerLockElement===canvas)document.exitPointerLock()}
+ else if(!third)lock()
+ }
+ function travel(goal:T.Vector3):string{
+ if(transit.busy||sessions.active||sessions.seated)return 'Finish your action or stand up first.'
+ if(feet.y!==datum(level(feet.y)))return 'Finish the stair flight first.'
+ if(!walker.valid(goal))return 'Blocked by a wall, object or opening. Choose clear floor space.'
+ const result=router.route(goal)
+ if(!result){
+ if(level(goal.y)===3&&!transit.gates[1])return 'Open the roof hatch in the upper observatory lobby first.'
+ if(feet.z>D&&!store.state.flags['foyer.entry'])return 'Open the main entrance with E first.'
+ return 'No clear route. Check nearby doors, the lift or locked passages.'
+ }
+ guided=false;path=result;held.clear()
+ if(map.open)showMap(false)
+ return ''
+ }
+ canvas.addEventListener('click',e=>{
+ if(!active||map.open||mouseTravel>5&&document.pointerLockElement!==canvas||transit.busy||sessions.active)return
+ camera.updateMatrixWorld()
+ const r=new T.Raycaster()
+ const point=document.pointerLockElement===canvas?new T.Vector2():new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)
+ r.setFromCamera(point,camera)
+ const target=new V()
+ if(r.ray.direction.y>=-.005||!r.ray.intersectPlane(new T.Plane(new V(0,1,0),-datum(level(feet.y))),target)){note('Aim at the floor or press Tab for the map');return}
+ target.y=datum(level(feet.y))
+ const hit=new V()
+ if(solids.some(b=>!b.isEmpty()&&r.ray.intersectBox(b,hit)&&hit.distanceTo(r.ray.origin)<target.distanceTo(r.ray.origin)-.06)){note('View blocked · use Tab to route around');return}
+ const msg=travel(target);if(msg)note(msg)
+ })
+ function stop() {
+ if(transit.ride){note('Lift in transit');return}
+ transit.cancel();sync()
+ map.toggle(false);avatar(camera,feet,yaw,pitch,solids,false)
+ 
     if (!active) return;
     active = false;
     cancelAnimationFrame(loopId);
@@ -94,7 +140,7 @@ export function play(
     leave();
   }
   start.onclick = () => {
-    enter();
+    enter();third=false;until=0;
     active = true;
     hud.hidden = false;
     document.body.classList.add("walking");
@@ -110,6 +156,7 @@ export function play(
     tick(last);
   };
   function cancel() {
+    if(transit.cancel()){sync();router.invalidate();note("Cancelled");return true}
     if (path.length || sessions.active) {
       path = [];
       sessions.cancel();
@@ -119,24 +166,24 @@ export function play(
     return false;
   }
   document.addEventListener("pointerlockchange", () => {
-    if (active && !document.pointerLockElement) {
+    if (active && !third && !map.open && !document.pointerLockElement) {
       held.clear();
       if (!cancel()) stop();
     }
   });
   canvas.addEventListener("mousedown", (e) => {
-    if (active && e.button === 0) drag = true;
+    if (active && e.button === 0){drag=true;mouseTravel=0}
   });
   window.addEventListener("mouseup", () => (drag = false));
   document.addEventListener("mousemove", (e) => {
     if (
-      !active ||
+      !active ||map.open||
       path.length ||
       sessions.active ||
       (!drag && document.pointerLockElement !== canvas)
     )
       return;
-    yaw -= e.movementX * 0.0024;
+    mouseTravel+=Math.hypot(e.movementX,e.movementY);yaw -= e.movementX * 0.0024;
     pitch -= e.movementY * 0.0024;
   });
   window.addEventListener("blur", () => {
@@ -149,7 +196,18 @@ export function play(
     if (!active) return;
     e.preventDefault();
     if (e.repeat) return;
-    held.add(e.code);
+
+ if(e.code==='Tab'||map.open&&e.code==='Escape'){if(!transit.busy&&!sessions.active)showMap(!map.open);return}
+ if(map.open)return
+ if(e.code==='KeyV'){
+ third=!third;drag=false
+ if(third&&document.pointerLockElement===canvas)document.exitPointerLock()
+ else if(!third)lock()
+ return
+ }
+ held.add(e.code)
+ if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code))path=[]
+
     if (e.code === "Escape") {
       if (!cancel()) stop();
       return;
@@ -158,15 +216,29 @@ export function play(
       cancel();
       return;
     }
-    if (path.length || sessions.active) return;
+
+ if(path.length||sessions.active||transit.busy)return
+ if(!sessions.seated){
+ if(e.code==='KeyE'&&transit.call(feet)){
+ if(!transit.request(feet,level(feet.y)))note('Lift ready · step inside')
+ return
+ }
+ if(e.code==='KeyE'&&transit.near(feet)>=0){
+ if(!transit.toggle(feet))note('Stand clear of the passage or unlock it from the library')
+ return
+ }
+ if(/^Digit[123]$/.test(e.code)&&transit.inside(feet)){
+ if(!transit.request(feet,Number(e.code.at(-1))-1))note('Already on this floor')
+ return
+ }
+ if(e.code==='KeyC'||e.code==='KeyB'){
+ guided=true;path=transit.route(feet,e.code==='KeyB');pitch=-.1;return
+ }
+ }
+
     if (e.code === "KeyN") lights();
     if (e.code === "KeyP") {
       if (save()) note("Project saved");
-    }
-    if (e.code === "KeyC" && atStairs()) {
-      path = stairs(feet.y === 0);
-      pitch = -0.08;
-      return;
     }
     if (e.code === "KeyZ" || (e.code === "KeyM" && aim?.kind === "seat")) {
       if (store.material(e.code === "KeyZ")) {
@@ -191,8 +263,16 @@ export function play(
   });
   const key = (id: string) => +held.has(id);
   function advance(dt: number) {
+ if(map.open)return
+ if(transit.busy){
+ const rev=transit.revision
+ transit.tick(feet,dt);sync()
+ if(rev!==transit.revision){router.invalidate();if(transit.access&&transit.gates[0]&&transit.near(feet)===0)note('Passage revealed · safe room unlocked')}
+ return
+ }
+
     if (path.length) {
-      let remaining = dt * 1.65;
+      let remaining = dt * (guided?1.65:2.35);
       while (remaining > 1e-7 && path.length) {
         const target = path[0],
           dx = target.x - feet.x,
@@ -262,38 +342,24 @@ export function play(
     camera.rotation.set(pitch, yaw, 0, "YXZ");
     camera.getWorldDirection(dir);
     aim = sessions.nearest(camera.position, dir, solids);
-    const upper = feet.y === height,
-      flight = feet.y > 0 && !upper;
-    const room = floors[upper ? 2 : 1].rooms.find((a) => {
-      const [x, z, w, d] = a.rectM;
-      return feet.x >= x && feet.x < x + w && feet.z >= z && feet.z < z + d;
-    });
-    $("levelName").textContent = flight
-      ? "HELIX · " + feet.y.toFixed(2) + " M"
-      : upper
-        ? "UPPER · 03.30 M"
-        : feet.z > D
-          ? "SOUTH APPROACH"
-          : "GROUND · 00.00 M";
-    $("place").textContent = flight
-      ? "Spiral stair"
-      : feet.z > D
-        ? "Main entrance"
-        : (room?.name ??
-          (upper && Math.hypot(feet.x - cx, feet.z - cz) < R
-            ? "Glass bridge"
-            : "Atrium gallery"));
-    $("look").textContent =
-      document.pointerLockElement === canvas
-        ? "Mouse look"
-        : "Drag or arrows to look";
+
+ const i=level(feet.y),flight=Math.abs(feet.y-datum(i))>.0001
+ const room=floors[i].rooms.find(a=>{const [x,z,w,d]=a.rectM;return feet.x>=x&&feet.x<x+w&&feet.z>=z&&feet.z<z+d})
+ const exterior=feet.z>D
+ $('levelName').textContent=(flight?'IN TRANSIT':exterior?'SOUTH APPROACH':names[i].toUpperCase())+' · '+feet.y.toFixed(2)+' M'
+ $('place').textContent=transit.inside(feet)?'Passenger lift':flight?'Stairway':exterior?'Main entrance':room?.name??(i===2&&Math.hypot(feet.x-cx,feet.z-cz)<R?'Glass bridge':'Atrium gallery')
+ $('look').textContent=document.pointerLockElement===canvas?'Mouse look':'Drag to look'
+ $('perspective').textContent=(third?'Third person':'First person')+'   /   Click floor to walk'
+ avatar(camera,feet,yaw,pitch,solids,third&&!seatBlend&&!transit.inside(feet))
+ map.update(yaw,path)
+ canvas.dataset.perspective=third?'third':'first'
+ canvas.dataset.transit=transit.busy?'moving':String(transit.car)
+ canvas.dataset.path=String(path.length)
     $("feedback").textContent = now < until ? message : "";
     $("verb").textContent =
       path.length || sessions.active
         ? "Q  ·  Cancel"
-        : atStairs()
-          ? "C  ·  " + (upper ? "Descend to ground" : "Climb to upper gallery")
-          : aim
+        : transit.prompt(feet)|| (aim
             ? "E  ·  " +
               aim.labels[+sessions.on(aim)] +
               (aim.kind === "seat"
@@ -302,8 +368,8 @@ export function play(
                   (sessions.seated ? "     T  ·  Film" : "")
                 : "")
             : flight
-              ? "WASD  ·  Follow the curve"
-              : "";
+              ? "WASD  ·  Follow the stairs"
+              : "");
     canvas.dataset.feet = feet
       .toArray()
       .map((n) => n.toFixed(3))
