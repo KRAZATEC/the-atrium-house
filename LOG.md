@@ -3,3 +3,6 @@
 Empty workspace on Node 22.20. Layout v2 takes precedence over the render board. Room extents are zones. Treat facade reveals separately from room boundaries. Road lies outside the lot by design. No changes to the supplied files.
 ## Data checkpoint
 Offline clean install from npm cache passed. Nine tests and production build passed. The unlocked graph reaches 29 ordinary zones. Blender 5.3.1 exported an original palm with five material slots.
+
+## Generate and ray-test four structural levels
+Build and 13 tests passed. Mesh ray tests cover portal centres and lateral samples, glazed gaps, slab radii, glass bridge and tread tops. Ramps use untransformed level elevations. Reserves remain inactive.

@@ -1,9 +1,9 @@
 # Phase 1
 - [x] Inspect six sources, environment and empty workspace
 - [x] Validate schema, footprints, unique IDs, shared edges, reservations and unlocked graph
-- [ ] Derive wall spans, slab openings, window and door gaps, collision proxies
-- [ ] Check 38 risers, landings, guards, bridge, pond support and oculus
-- [ ] Model roof pavilion, dome and reserved access
+- [x] Derive wall spans, slab openings, window and door gaps, collision proxies
+- [x] Check 38 risers, landings, guards, bridge, pond support and oculus
+- [x] Model roof pavilion, dome and reserved access
 - [ ] Build site paths, drive, planted areas, Blender asset and fallback
 - [ ] Add PBR, shadow quality, daylight and night
 - [ ] Wire orbit, cutaway, isolation, explosion, roof, inspection and local settings
