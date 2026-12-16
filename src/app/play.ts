@@ -1,3 +1,4 @@
+import { layer } from "../editor/layer";
 import { rooms } from "../world/rooms";
 import { Transit, names } from "../navigation/transit";
 import { Router } from "../navigation/route";
@@ -59,6 +60,17 @@ export function play(
       router.invalidate();
       save();
     },
+  );
+  const design = layer(
+    roots,
+    solids,
+    sessions,
+    storage,
+    () => {
+      router.invalidate();
+      transit.revision++;
+    },
+    draw,
   );
   sync();
   let guided = false,
@@ -612,5 +624,6 @@ export function play(
       return active;
     },
     media: art.tv,
+    design,
   };
 }

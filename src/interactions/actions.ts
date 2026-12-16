@@ -2,6 +2,7 @@ import { Box3, Vector3 as V } from "three";
 import { hits } from "../navigation/capsule";
 import type { Store } from "../state/project";
 export interface Action {
+  designVerb?:'sit'|'sleep';
   id: string;
   kind: "openClose" | "seat" | "light" | "media" | "appliance";
   labels: [string, string];

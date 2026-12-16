@@ -1,4 +1,6 @@
 import "./style.css";
+import { studioPanel } from "../editor/panel";
+import { zone } from "../editor/design";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -122,6 +124,17 @@ function render() {
     player.media.frame(performance.now());
     draw();
   }
+  const look = player.design.studio.doc.current;
+  renderer.toneMappingExposure = (night ? 0.82 : 1) * look.light;
+  hemi.color.set(
+    look.warmth === "Amber"
+      ? 0xffbd83
+      : look.warmth === "Moonlight"
+        ? 0x90caff
+        : night
+          ? 0x9bbfff
+          : 0xfff9f0,
+  );
   renderer.render(scene, camera);
   $("compass").style.transform =
     "rotate(" + -orbit.getAzimuthalAngle() + "rad)";
@@ -379,15 +392,52 @@ const player = play(
   },
 );
 window.addEventListener("keydown", (e) => {
-  if (!player.active && e.key === "Escape") {
+  if (!editing() && !player.active && e.key === "Escape") {
     reset();
     apply();
     canvas.focus();
   }
 });
+let designRoom = "";
+function viewRoom(id = "") {
+  designRoom = id;
+ renderer.clippingPlanes=id?[new T.Plane(new T.Vector3(0,-1,0),zone(id).y+2.53)]:[]
+ renderer.shadowMap.needsUpdate=true;
+  orbit.enabled = !id;
+  if (!id) {
+    reset();
+    apply();
+    return;
+  }
+  const r = zone(id),
+    [x, z, w, d] = r.rectM;
+  mode = "doll";
+  level = models[r.floor].f.l.id;
+  inspect = false;
+  apply();
+  const side = innerWidth <= 880 ? 266 : 346;
+  const width = Math.max(120, innerWidth - side);
+  const distance =
+    Math.max((d + 1) * 1.2, ((w + 1) * innerHeight) / width) * 1.44;
+  camera.fov = 44;
+  camera.setViewOffset(
+    innerWidth,
+    innerHeight,
+    side / 2,
+    0,
+    innerWidth,
+    innerHeight,
+  );
+  camera.position.set(x + w / 2, r.y + distance, z + d / 2 + distance * 0.29);
+  camera.lookAt(x + w / 2, r.y, z + d / 2);
+  camera.updateProjectionMatrix();
+  draw();
+}
+const editing = studioPanel(player.design, canvas, camera, viewRoom);
 window.addEventListener("resize", () => {
   resize();
-  if (!player.active) frame(shot);
+  if (editing()) viewRoom(designRoom);
+  else if (!player.active) frame(shot);
 });
 resize();
 frame();

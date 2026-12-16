@@ -36,3 +36,10 @@
 - [x] C4-05 Spatial sound, volume, mute, deduplication
 - [x] Verify per-room approaches, retained workflows and package
 - [ ] Phase 4 approval
+
+## Phase 5
+- [ ] E5-01 Catalogue, ghost placement, transforms, variants and material slots
+- [ ] E5-02 Protect structures, entrances and access, rebuild collision and action anchors
+- [ ] E5-03 Typed history, lighting, themes, snapshots, migration and file round trips
+- [ ] Verify studio, retained routes, web build and archive
+- [ ] Phase 5 approval

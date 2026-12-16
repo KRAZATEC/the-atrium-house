@@ -1,0 +1,179 @@
+#design {
+  position: absolute;
+  pointer-events: auto;
+  left: calc(2.4% + 165px);
+  top: 100px;
+  border-radius: 24px;
+  background: #fffaf0;
+  color: #22473e;
+  min-height: 45px;
+  box-shadow: 0 5px 18px #0001;
+}
+.designing main {
+  visibility: hidden;
+}
+#studio {
+  --ink: #203e36;
+  --accent: #235044;
+  color: var(--ink);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+#studio .desk,
+#studio .tools,
+#studioHint {
+  position: absolute;
+  background: #fcfaf4f7;
+  border: 1px solid #fff9;
+  border-radius: 18px;
+  box-shadow: 0 8px 36px #13291c2b;
+  pointer-events: auto;
+}
+#studio .desk {
+  right: 16px;
+  top: 16px;
+  bottom: 16px;
+  overflow: auto;
+  width: 314px;
+  padding: 22px;
+}
+#studio .tools {
+  top: 18px;
+  left: 18px;
+  display: flex;
+  padding: 5px;
+}
+#studio small {
+  letter-spacing: 0.19em;
+  font-size: 10px;
+  font-weight: 700;
+  color: #65766f;
+}
+#studio h2 {
+  font: 31px Georgia;
+  margin: 5px 0 15px;
+  letter-spacing: -1px;
+}
+#studio select,
+#studio input,
+#studio button {
+  border: 1px solid #d7dbd2;
+  border-radius: 9px;
+  background: #fffefa;
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 9px;
+  min-height: 34px;
+  font: inherit;
+}
+#studio button {
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#studio button:hover {
+  background: #e6e9df;
+}
+#studio .tools button {
+  width: auto;
+  border: none;
+}
+#studio #commit,
+#studio #add {
+  background: #215143;
+  color: white;
+}
+#studio .pair,
+#studio label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0;
+}
+#studio .pair > * {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#studio label {
+  font-size: 12px;
+  color: #54675e;
+}
+#studio label > * {
+  flex: 1;
+}
+#studio .pair label {
+  flex-wrap: wrap;
+}
+#studio .pair label input {
+  flex-basis: 100%;
+}
+#studio fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+#studio hr,
+#studio details {
+  border: none;
+  border-top: 1px solid #dfe0d6;
+  margin: 14px 0;
+}
+#studio summary {
+  padding: 12px 0 5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#studio #objects {
+  margin-top: 6px;
+}
+#studio input {
+  accent-color: #205141;
+}
+#studioHint {
+  bottom: 18px;
+  left: calc((100% - 330px) / 2);
+  transform: translateX(-50%);
+  padding: 13px 18px;
+  font-weight: 600;
+  text-align: center;
+}
+#studioHint.bad {
+  background: #842f21;
+  color: white;
+}
+@media (max-width: 880px) {
+  #design {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 174px;
+    min-height: 34px;
+  }
+  #studio .desk {
+    width: 260px;
+    padding: 12px;
+    right: 4px;
+  }
+  #studio .tools {
+    left: 5px;
+    top: 5px;
+  }
+  #studioHint {
+    left: 8px;
+    transform: none;
+    max-width: calc(100% - 280px);
+  }
+}
+@media (max-height: 560px) {
+  #design {
+    left: 170px;
+    transform: none;
+    top: 73px;
+    min-height: 35px;
+  }
+}
+

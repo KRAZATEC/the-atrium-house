@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "rooms": "node tests/rooms.mjs",
     "audio": "node tests/audio.mjs",
-    "inventory": "tsx scripts/inventory.ts"
+    "inventory": "tsx scripts/inventory.ts",
+    "studio": "node tests/studio.mjs"
   },
   "dependencies": {
     "three": "0.180.0",

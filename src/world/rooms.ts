@@ -1,3 +1,4 @@
+import { movable } from "../editor/design";
 import { target } from "./optics";
 import * as T from "three";
 import { pieces, custom, verbs, type Piece, type Verb } from "./catalogue";
@@ -179,6 +180,7 @@ export function rooms(
     steam: (t) => (mist.visible = t > 0.1),
   };
   for (const p of pieces) {
+    if (movable(p)) continue;
     const update = fixture(p, bs[p.floor], roots[p.floor]);
     solids.push(p.solid);
     if (!p.verb) continue;
@@ -206,12 +208,12 @@ export function rooms(
   roots.forEach((root, i) => {
     shadows(
       root,
-      pieces.filter((p) => p.floor === i && p.y < 0.1),
+      pieces.filter((p) => !movable(p) && p.floor === i && p.y < 0.1),
     );
     root.add(bs[i].finish("Room finishes"));
     batch(
       root,
-      pieces.filter((p) => p.floor === i && !custom[p.model]),
+      pieces.filter((p) => !movable(p) && p.floor === i && !custom[p.model]),
       loaded,
       draw,
     );
@@ -372,7 +374,7 @@ export function rooms(
       return v ? permitted(v, on) : "";
     },
     verb(a?: Action) {
-      return a && byId.get(a.id)?.verb;
+      return a?.designVerb ?? (a && byId.get(a.id)?.verb);
     },
   };
 }

@@ -14,7 +14,7 @@ export interface Instance {
   y: number;
   angle: number;
 }
-function proxy(id: string) {
+export function proxy(id: string) {
   const [w, h, d] = record(id).boundsXYZm;
   const volumes: T.BufferGeometry[] = [];
   function box(
@@ -48,7 +48,7 @@ export async function assets() {
       "three/examples/jsm/loaders/GLTFLoader.js"
     );
     const file = await new GLTFLoader().loadAsync(
-      import.meta.env.VITE_ATELIER || "/assets/atelier.glb",
+      import.meta.env.VITE_ATELIER || import.meta.env.BASE_URL+"assets/atelier.glb",
     );
     const models = new Map<string, T.BufferGeometry>();
     file.scene.traverse((o) => {

@@ -6,3 +6,4 @@
 - After every major change run npm test and npm run build. Run npm run smoke against the preview for UI changes. Inspect evidence, document failures and remaining risks in LOG.md, update CHECKLIST.md and commit each verified milestone. Never claim traversal from graph tests alone.
 Phase 1 was approved. Phase 2 was approved. Stop at Phase 3 until explicitly approved.
 Phase 3 approved. Stop after Phase 4 content and verification for approval.
+Phase 4 approved. Stop after the Phase 5 design studio for approval.
