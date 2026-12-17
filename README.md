@@ -1,4 +1,6 @@
-# The Atrium House • Phase 7 web app
+# The Atrium House • Performance review build
+
+The [current benchmark and image comparison](PERFORMANCE.md) supersedes the timing and package measurements in the Phase 7 release notes. The 1080p Medium 60 FPS goal is still open. The original Phase 7 web build is unchanged and can be used for comparison.
 
 ## Run and host
 
@@ -109,9 +111,10 @@ npm run offline
 npm run mobile
 npm run licenses
 npm run profile
+npm run motion
 ```
 
-The browser suites use installed Edge by default. The smoke suite also accepts CHANNEL=chrome. Keep test ports 4185–4197 available. Run the profile on its own. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
+The browser suites use installed Edge by default. The smoke suite also accepts CHANNEL=chrome. Keep test ports 4185–4197 and 4206 available. Run the profile and motion tests separately. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
 
 ## Implementation
 

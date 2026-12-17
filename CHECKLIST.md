@@ -62,5 +62,5 @@
 - [x] Optimize scene submission, geometry, light evaluation, instance visibility and HUD
 - [x] Run moving and fixed-view profiles, record variability and frame costs
 - [ ] Sustain 60 FPS at 1080p Medium on the test system
-- [ ] Regression and static release checks
+- [x] Regression and static release checks
 - [ ] User approval

@@ -1,8 +1,20 @@
 # 1080p Medium performance review
 
-**60 FPS was not reached on the tested Intel UHD laptop.** The optimized web app renders at the same full resolution. The budget for 60 FPS is 16.67 ms per frame. The fastest moving view in the paired run averaged 36.39 ms. There is no dynamic downscaling, frame interpolation, forced Low setting or reduction in shadow map size, lighting range, model detail or texture quality.
+**60 FPS was not reached on the tested Intel UHD laptop.** The optimized web app renders at the same full resolution. The budget for 60 FPS is 16.67 ms per frame. The fastest moving view in either optimized run averaged 27.70 ms. There is no dynamic downscaling, frame interpolation, forced Low setting or reduction in shadow map size, lighting range, model detail or texture quality.
 
-## Moving camera
+## Paired results
+
+Two pairs used opposite run orders. Combined FPS divides 240 frames by the sum of the two measured durations per build and view. The optimized build was faster on mean time in both pairs for every view. Slow frames remain an issue. On the second run the atrium p95 increased from 57.2 to 67.9 ms.
+
+| View | Approved combined FPS | Optimized combined FPS | Gain |
+|---|---:|---:|---:|
+| Exterior | 23.8 | 31.2 | 31% |
+| Atrium | 16.0 | 22.4 | 40% |
+| Entrance walk | 20.5 | 26.8 | 31% |
+
+The reverse-order repeat ran [optimized](evidence/after-repeat.json) first, then [approved](evidence/before-repeat.json). Exterior, atrium and entrance measured 36.1, 27.8 and 30.4 FPS optimized versus 33.7, 21.1 and 22.8 approved. The fixed-view images below come from the first pair. The comparison is specific to these views, system and test sessions.
+
+## Moving camera • first pair
 
 Tested on Windows 10.0.26300, i5-1235U, 8 GiB RAM, Intel UHD Graphics via ANGLE D3D11, headless Edge 159.0.4402.55. The benchmark verifies Medium, MSAA and a 1920 × 1080 WebGL buffer. It waits for both models, uses a 24-frame warm-up per view and counts 120 rendered frame intervals. The exterior and atrium use repeated horizontal orbit steps. Walk rotates the first-person camera at the entrance with the same sequence of held arrow keys. Its angular travel is time based, so the images during movement can differ. This measures browser frame delivery, not isolated GPU execution time.
 
@@ -12,7 +24,7 @@ Tested on Windows 10.0.26300, i5-1235U, 8 GiB RAM, Intel UHD Graphics via ANGLE 
 | Atrium | 12.9 | 18.7 | 77.32 | 53.36 | 108.5 | 97.1 |
 | Walk | 18.6 | 23.9 | 53.70 | 41.75 | 89.1 | 65.4 |
 
-The paired runs used [approved script BAaOkKab](evidence/before-motion.json) followed by [optimized script C6ktYoDz](evidence/after-motion.json) with the same runner. Timing was variable. An earlier 120-frame baseline measured 30.9, 24.1 and 24.9 FPS. Those are faster than the final run, so the paired gain alone does not establish a repeatable speedup. No claim is made for other devices or sustained performance. Test Low separately if needed.
+The paired runs used [approved script BAaOkKab](evidence/before-motion.json) followed by [optimized script C6ktYoDz](evidence/after-motion.json) with the same runner. Timing was variable. An earlier 120-frame baseline measured 30.9, 24.1 and 24.9 FPS. Those values exceeded the first optimized run. Workload and device state affect absolute frame times. No claim is made for other devices or sustained performance. Test Low separately if needed.
 
 ## Rendering work and original benchmark
 

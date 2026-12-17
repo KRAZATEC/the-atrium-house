@@ -84,3 +84,6 @@ All 44 unit tests passed. Edge workflows passed for overview, vertical slice, ho
 
 ## Post-approval performance work
 Started from c78b7e2. Added an instrumented motion test and fixed-view image comparison. A separate depth pass slowed the first experiment, so it was removed. Fixed initial visibility of debug markers. Kept the full resolution, original LOD distances, MSAA, shadow resolution and PBR controls. Geometry submission dropped in the three fixed views. Build and 45 unit tests passed. Paired FPS improved but varied substantially, and the desktop 60 FPS goal remains unmet. See PERFORMANCE.md.
+
+## Performance review release
+Verified 45 tests and all Edge journeys for overview, touch, vertical slice, whole house, room interactions, studio, director, offline and audio. During concurrent testing the overview suite timed out at the malformed palm reload. The unchanged suite passed in isolation. License check passed. Profile and motion benchmarks completed. Production ZIP and local HTTP responses match all nine dist files. The main chunk exceeds Vite’s default size advisory. No deployment or quality downgrade. 60 FPS on the test laptop is still open. Approval pending.

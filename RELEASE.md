@@ -1,10 +1,12 @@
 # Phase 7 release report
 
+These measurements describe the approved baseline. See [the current performance report](PERFORMANCE.md) for the optimization build.
+
 ## What was measured
 
 Local Vite production preview in headless Edge 159.0.4402.55 on Windows 10.0.26300. Intel Core i5-1235U, 12 logical processors, 8 GiB RAM. WebGL reported Intel UHD Graphics through ANGLE Direct3D 11. The touch viewport used that same GPU. The launch flag allows SwiftShader fallback. The renderer actually reported Intel hardware.
 
-Run `npm run profile` after building, with no other browser suites active. Each view uses three warm-up frames and twelve samples. Exterior and Atrium use paired opposite zoom actions to redraw the same framing. Walk samples the camera at the entrance during live simulation. Measurements count browser time between rendered frames including input processing. The 95th percentile in a twelve-sample set is the slowest sample. This short test detects stalls but cannot establish sustained frame rate. The [raw report](evidence/profile.json) records individual samples, GLB request timing, render buffers and resource counts.
+Run `npm run profile` after building, with no other browser suites active. Each view uses three warm-up frames and twelve samples. Exterior and Atrium use paired opposite zoom actions to redraw the same framing. Walk samples the camera at the entrance during live simulation. Measurements count browser time between rendered frames including input processing. The 95th percentile in a twelve-sample set is the slowest sample. This short test detects stalls but cannot establish sustained frame rate. The [raw report](evidence/before-profile.json) records individual samples, GLB request timing, render buffers and resource counts.
 
 | View | Mean ms | p95 ms | Draw calls | Triangles | Geometries | Textures |
 |---|---:|---:|---:|---:|---:|---:|
