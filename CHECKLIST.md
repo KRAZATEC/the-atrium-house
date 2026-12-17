@@ -43,3 +43,10 @@
 - [x] E5-03 Typed history, lighting, themes, snapshots, migration and file round trips
 - [x] Verify studio, retained routes, web build and archive
 - [ ] Phase 5 approval
+
+## Phase 6
+- [ ] D6-01 Deterministic time, weather, lighting, audio and saved atmosphere presets
+- [ ] D6-02 Shared smart home registry, device snapshots and discovery
+- [ ] D6-03 Camera locations, lens, framing, shots, collision-safe timeline and PNG capture
+- [ ] Web hosting, state validation, regression and archive checks
+- [ ] Phase 6 approval
