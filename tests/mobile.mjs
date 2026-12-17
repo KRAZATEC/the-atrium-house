@@ -99,7 +99,35 @@ try {
   await tap("#levelsMenu button:last-child");
   await shot("mobile-map");
   await tap("#return7");
+  await tap("[data-key=Tab]");
+  await p.keyboard.press("ArrowLeft");
+  await p.waitForSelector(
+    '#levelsMenu button:first-child[aria-pressed="true"]',
+  );
+  await p.keyboard.press("ArrowRight");
+  const target = await p.locator("#planMap").evaluate((svg) => {
+    const pt = new DOMPoint(10 + 17 * 20, 9 + 19.8 * 20).matrixTransform(
+      svg.getScreenCTM(),
+    );
+    return [pt.x, pt.y];
+  });
+  await p.touchscreen.tap(...target);
+  await p.waitForSelector("#locator:not(.expanded)", { state: "attached" });
+  await p.waitForSelector("#stick");
+  await p.waitForFunction(
+    () =>
+      Math.abs(
+        +document.querySelector("canvas").dataset.feet.split(",")[2] - 19.8,
+      ) < 0.16,
+  );
+  await p.waitForSelector('canvas[data-path="0"]');
+  await send("touchStart", [x, y - 28]);
   await p.setViewportSize({ width: 844, height: 390 });
+  await p.waitForTimeout(400);
+  const rotated = await feet();
+  await p.waitForTimeout(350);
+  assert.equal(await feet(), rotated);
+  await send("touchEnd");
   await shot("mobile-landscape");
   await tap("#more7");
   await tap("[data-key=KeyK]");
@@ -108,6 +136,14 @@ try {
   );
   await tap("[data-key=Escape]");
   await p.waitForSelector("#walk");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "walk");
+  await p.locator("canvas").focus();
+  const before = await p.locator("canvas").getAttribute("data-camera");
+  await p.keyboard.press("ArrowRight");
+  await p.waitForFunction(
+    (v) => document.querySelector("canvas").dataset.camera !== v,
+    before,
+  );
   assert.deepEqual(errors, []);
   console.log("Touch passed");
 } finally {

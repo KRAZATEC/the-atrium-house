@@ -29,12 +29,12 @@ for (const id of Object.keys(prefs) as (keyof typeof prefs)[]) {
     if (saved !== null) prefs[id] = saved === "true";
   } catch {}
   input.checked = prefs[id];
-  if (id === "touch7" && coarse) {
-    input.checked = true;
-    input.disabled = true;
-  }
+
   const update = () =>
-    document.body.classList.toggle(id.slice(0, -1), input.checked);
+    document.body.classList.toggle(
+      id === "touch7" ? "touch7" : id === "motion7" ? "motion" : "contrast",
+      input.checked,
+    );
   update();
   input.onchange = () => {
     update();
@@ -50,7 +50,7 @@ const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(36, 1, 0.035, 450);
 const renderer = new T.WebGLRenderer({
   alpha: true,
-  antialias: true,
+  antialias: !coarse,
   powerPreference: "high-performance",
 });
 const canvas = renderer.domElement;
@@ -298,6 +298,15 @@ function apply() {
   scene.environmentIntensity = night ? 0.14 : 0.46;
   renderer.toneMappingExposure = night ? 0.82 : 1;
   renderer.shadowMap.enabled = tier !== "low";
+  for (const layer of [mat.glass, mat.deck, mat.water])
+    layer.forceSinglePass = tier !== "high";
+  const size = tier === "high" ? 2048 : 1024;
+  if (sun.shadow.mapSize.x !== size) {
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+    sun.shadow.mapSize.set(size, size);
+    renderer.shadowMap.needsUpdate = true;
+  }
   const stamp = [mode, level, roof, tier].join("/");
   if (canvas.dataset.shadow !== stamp) {
     renderer.shadowMap.needsUpdate = true;
@@ -368,10 +377,13 @@ for (const id of quality)
   on(id, () => {
     tier = id;
     resize();
+    $("settings").focus();
     $("quality").hidden = true;
   });
 on("settings", () => {
   $("quality").hidden = !$("quality").hidden;
+  if (!$("quality").hidden) $(tier).focus();
+  else $("settings").focus();
 });
 on("day", () => {
   night = false;

@@ -1,8 +1,24 @@
-# The Atrium House • Phase 6 web app
+# The Atrium House • Phase 7 web app
 
 ## Run and host
 
 The source package is a Vite, TypeScript and Three.js project. In its extracted root use Node 22.20 or a compatible runtime. Run `npm ci`, then `npm run dev` and open the URL Vite prints. For production use `npm run build`, then `npm run preview` for local review. Publish the **contents of dist** to a static host. The web release ZIP already contains that output. Extract it with index.html at the site root alongside assets/ and THIRD-PARTY.txt. Serve it over HTTP or HTTPS. Keep file names and folders intact and serve JavaScript modules with a JavaScript MIME type. Use a browser with WebGL 2. The web build uses relative asset paths for deployment in a subfolder with a trailing slash. The optional portable build is generated separately by `npm run portable`.
+
+## Mobile Explore and Dollhouse
+
+Open the web app in a WebGL 2 browser. Touch devices start on Low unless you saved another quality setting. In overview, drag to orbit, pinch to zoom, and move two fingers together to pan. Tap Dollhouse and select a level. Fit model restores framing. The slider icon beside Night opens render quality and accessibility preferences.
+
+Tap **Walk inside**. Drag the lower-left joystick to move and drag the scene with your other thumb to look. Tap a visible floor or open **Map**, choose a level and tap a clear destination. Walls, furniture, shafts and closed doors can block a path. Aim at the entrance and use **Slide entrance open**. Actions appear at bottom right. Step into the passenger lift to choose another floor. At a spiral landing choose a destination. Back cancels the current action or returns to overview. Camera switches perspectives. More contains audio, lighting, save, bookmark and fabric undo. Use Return to walk to dismiss the map. A committed lift ride must finish before exiting.
+
+### Accessibility
+
+Use Tab to reach overview controls. Focus the model and press arrow keys to orbit. During a walk, Tab opens or closes the map, left and right select levels, and Escape cancels or exits. Use WASD for direct movement. High contrast changes panel colors, outlines and walk shading. Reduce motion changes tour glides and fades to cuts. These defaults follow system preferences until overridden. On-screen controls can also be enabled with a mouse. Keep them enabled for touch-only use. These preferences persist locally. Location and status feedback use live regions. The 3D view and map still rely on vision. Full assistive technology and physical phone testing are outstanding.
+
+### Hosting checklist
+
+Use the Web ZIP for static hosting. Extract it to the public directory, preserve the assets folder and use a trailing slash on subfolder URLs. Serve index.html with revalidation and use long immutable caching only for hashed JS and CSS. Revalidate models, manifests and notices on updates. Enable gzip or Brotli where supported. Check that the HTML, modules and both GLBs return HTTP 200 and that a reload keeps preferences. Host changes create a separate local storage origin. Back up editor and director JSON before moving. No server database, account or cloud sync is required.
+
+See [measured performance and audit](RELEASE.md) for budget results, hardware, deployment limits and extension points.
 
 ## Atmosphere & director
 
@@ -76,7 +92,7 @@ The GLB is shared across floors. Groups of identical pieces switch to simple geo
 
 ## Build and tests
 
-Use Node 22.20 or a compatible Vite 7 runtime. Run `npm ci`, then `npm run dev`. Use the standalone HTML directly or serve the production dist folder with `npm run preview`. The complete verification sequence is below.
+Use Node 22.20 or a compatible Vite 7 runtime. Run `npm ci`, then `npm run dev`. Serve the production dist folder with `npm run preview`. The complete verification sequence is below.
 
 ```sh
 npm test
@@ -90,9 +106,12 @@ npm run studio
 npm run director
 npm run audio
 npm run offline
+npm run mobile
+npm run licenses
+npm run profile
 ```
 
-The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome. The production preview ports are 4185, 4187, 4188 4190 and 4192. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
+The browser suites use installed Edge by default. The smoke suite also accepts CHANNEL=chrome. Keep test ports 4185–4197 available. Run the profile on its own. Audio uses 4191. Offline uses the local file with networking disabled. Browser journeys apply fixed animation deltas to production callbacks and coalesce intermediate paints. They drive controls, read coordinates and capture WebGL checkpoints. The short live timing sample precedes the fixed steps. See [evidence](evidence/), [checklist](CHECKLIST.md) and [log](LOG.md).
 
 ## Implementation
 
@@ -104,7 +123,7 @@ The browser suites use installed Edge by default. CHANNEL=chrome selects Chrome.
 
 ## Scope
 
-The route tests cover the 26 ordinary room and deck zones, the three passenger lift stops, bridge, landings and stairs. The separate vehicle shaft remains non-walkable. Verification uses representative points and sampled clearances, not every possible click or camera angle. Map routes require reachable, supported floor space. Clicks directly on furniture or into a void can be rejected. The follow camera may retract to first person in confined spaces, while seated or aboard the lift. The visitor and furnishings are stylized. Seats and beds use eye-height transitions. Appearance is a choice of two shirt colors. Sleep switches between the two lighting presets. Painting reveals a fixed composition. The dome has an illustrative sky and a fixed zoom. The garage is a stationary-car lift demonstration. Displays, machine cycles, steam and soundscapes are synthetic. Lighting prioritizes the closest enabled fixture. Artwork and scenery are not photorealistic. Free driving, growth, robot following, unrestricted exterior roaming, touch controls and the Phase 5 editor are outside this build.
+The route tests cover the 26 ordinary room and deck zones, the three passenger lift stops, bridge, landings and stairs. The separate vehicle shaft remains non-walkable. Verification uses representative points and sampled clearances, not every possible click or camera angle. Map routes require reachable, supported floor space. Clicks directly on furniture or into a void can be rejected. The follow camera may retract to first person in confined spaces, while seated or aboard the lift. The visitor and furnishings are stylized. Seats and beds use eye-height transitions. Appearance is a choice of two shirt colors. Sleep switches between the two lighting presets. Painting reveals a fixed composition. The dome has an illustrative sky and a fixed zoom. The garage is a stationary-car lift demonstration. Displays, machine cycles, steam and soundscapes are synthetic. Lighting prioritizes the closest enabled fixture. Artwork and scenery are not photorealistic. Free driving, growth, robot following, unrestricted exterior roaming, a full mobile editor and AI features are outside this build.
 
 
 ### Original Phase 2 assets

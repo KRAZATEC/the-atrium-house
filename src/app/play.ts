@@ -1,4 +1,4 @@
-import { touchControls, coarse } from "./touch";
+import { touchControls } from "./touch";
 import { layer } from "../editor/layer";
 import { rooms } from "../world/rooms";
 import { Transit, names } from "../navigation/transit";
@@ -139,11 +139,13 @@ export function play(
     }
   };
 
-
   function showMap(open: boolean) {
     touch.reset();
     map.toggle(open);
-    if (open) $("levelsMenu").querySelector("button")?.focus();
+    if (open)
+      $("levelsMenu")
+        .querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+        ?.focus();
     else canvas.focus();
     held.clear();
     drag = false;
@@ -253,10 +255,6 @@ export function play(
     start.focus();
   }
   start.onclick = () => {
-    document.body.classList.toggle(
-      "touch7",
-      coarse || ($("touch7") as HTMLInputElement).checked,
-    );
     $("extras7").hidden = true;
     $("more7").setAttribute("aria-expanded", "false");
     house.sound.start();
@@ -598,7 +596,7 @@ export function play(
       " · " +
       feet.y.toFixed(2) +
       " M";
-    $("place").textContent = transit.inside(feet)
+    const place = transit.inside(feet)
       ? "Passenger lift"
       : flight
         ? "Stairway"
@@ -608,6 +606,7 @@ export function play(
             (i === 2 && Math.hypot(feet.x - cx, feet.z - cz) < R
               ? "Glass bridge"
               : "Atrium gallery"));
+    if ($("place").textContent !== place) $("place").textContent = place;
     $("look").textContent =
       document.pointerLockElement === canvas ? "Mouse look" : "Drag to look";
     $("perspective").textContent =
@@ -637,7 +636,7 @@ export function play(
     canvas.dataset.perspective = third ? "third" : "first";
     canvas.dataset.transit = transit.busy ? "moving" : String(transit.car);
     canvas.dataset.path = String(path.length);
-    $("feedback").textContent = now < until ? message : "";
+    let feedback = now < until ? message : "";
     $("verb").textContent = house.focused
       ? "Q  ·  Return to walk"
       : path.length || sessions.active
@@ -706,10 +705,11 @@ export function play(
         )
           a.push(["KeyT", v === "sleep" ? "Sleep" : "Film"]);
       }
-      if (!a.length && prompt && now >= until)
-        $("feedback").textContent = prompt;
+      if (!a.length && prompt && now >= until) feedback = prompt;
       touch.update(a, sound.muted);
     }
+    if ($("feedback").textContent !== feedback)
+      $("feedback").textContent = feedback;
     canvas.dataset.feet = feet
       .toArray()
       .map((n) => n.toFixed(3))

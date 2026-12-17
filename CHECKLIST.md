@@ -53,6 +53,6 @@
 
 ## Phase 7
 - [x] R7-01 Touch input, Dollhouse, joystick, resizing, quality and accessible controls
-- [ ] R7-02 Profile, budget checks, licenses and regression
-- [ ] R7-03 Clean build, hosting checks, documentation and release
+- [x] R7-02 Profile, budget checks, licenses and regression
+- [x] R7-03 Clean build, hosting checks, documentation and release
 - [ ] Phase 7 approval

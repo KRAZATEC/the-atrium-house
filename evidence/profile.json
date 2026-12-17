@@ -1,0 +1,209 @@
+{
+  "edge": "159.0.4402.55",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "logical": 12,
+  "ramGiB": 8,
+  "os": "win32 10.0.26300",
+  "bytes": 3714914,
+  "gzipBytes": 638835,
+  "profiles": [
+    {
+      "touch": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004628) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "tier": "medium",
+      "buffer": [
+        1920,
+        1080
+      ],
+      "readyMs": 13428,
+      "assets": [
+        [
+          "areca.glb",
+          11528,
+          11567,
+          231788
+        ],
+        [
+          "atelier.glb",
+          11531,
+          11616,
+          2491284
+        ]
+      ],
+      "results": [
+        {
+          "id": "exterior",
+          "calls": 345,
+          "triangles": 338950,
+          "geometries": 335,
+          "textures": 20,
+          "ms": [
+            9,
+            26,
+            60,
+            56,
+            68,
+            56,
+            59,
+            63,
+            58,
+            58,
+            57,
+            60
+          ],
+          "meanMs": 52,
+          "p95Ms": 68
+        },
+        {
+          "id": "atrium",
+          "calls": 236,
+          "triangles": 447540,
+          "geometries": 353,
+          "textures": 20,
+          "ms": [
+            111,
+            28,
+            34,
+            67,
+            72,
+            78,
+            90,
+            58,
+            95,
+            60,
+            76,
+            77
+          ],
+          "meanMs": 71,
+          "p95Ms": 111
+        },
+        {
+          "id": "walk",
+          "calls": 324,
+          "triangles": 455622,
+          "geometries": 353,
+          "textures": 20,
+          "ms": [
+            436,
+            26,
+            68,
+            81,
+            35,
+            89,
+            74,
+            74,
+            68,
+            66,
+            73,
+            77
+          ],
+          "meanMs": 97,
+          "p95Ms": 436
+        }
+      ]
+    },
+    {
+      "touch": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004628) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "tier": "low",
+      "buffer": [
+        312,
+        675
+      ],
+      "readyMs": 10715,
+      "assets": [
+        [
+          "atelier.glb",
+          10022,
+          10058,
+          2491284
+        ],
+        [
+          "areca.glb",
+          10023,
+          10035,
+          231788
+        ]
+      ],
+      "results": [
+        {
+          "id": "exterior",
+          "calls": 345,
+          "triangles": 338950,
+          "geometries": 335,
+          "textures": 19,
+          "ms": [
+            10,
+            11,
+            12,
+            10,
+            13,
+            10,
+            10,
+            12,
+            11,
+            11,
+            11,
+            11
+          ],
+          "meanMs": 11,
+          "p95Ms": 13
+        },
+        {
+          "id": "atrium",
+          "calls": 177,
+          "triangles": 349720,
+          "geometries": 347,
+          "textures": 19,
+          "ms": [
+            72,
+            10,
+            11,
+            8,
+            10,
+            12,
+            10,
+            9,
+            13,
+            11,
+            9,
+            10
+          ],
+          "meanMs": 15,
+          "p95Ms": 72
+        },
+        {
+          "id": "walk",
+          "calls": 234,
+          "triangles": 365478,
+          "geometries": 347,
+          "textures": 19,
+          "ms": [
+            24,
+            16,
+            15,
+            14,
+            14,
+            11,
+            11,
+            12,
+            13,
+            12,
+            10,
+            12
+          ],
+          "meanMs": 14,
+          "p95Ms": 24
+        }
+      ]
+    }
+  ]
+}
