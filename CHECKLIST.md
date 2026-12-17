@@ -55,4 +55,12 @@
 - [x] R7-01 Touch input, Dollhouse, joystick, resizing, quality and accessible controls
 - [x] R7-02 Profile, budget checks, licenses and regression
 - [x] R7-03 Clean build, hosting checks, documentation and release
-- [ ] Phase 7 approval
+- [x] Phase 7 approval
+
+## 1080p Medium optimization
+- [x] Matched resolution, antialiasing and reference images
+- [x] Optimize scene submission, geometry, light evaluation, instance visibility and HUD
+- [x] Run moving and fixed-view profiles, record variability and frame costs
+- [ ] Sustain 60 FPS at 1080p Medium on the test system
+- [ ] Regression and static release checks
+- [ ] User approval

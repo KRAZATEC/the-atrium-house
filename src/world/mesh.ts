@@ -1,11 +1,45 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { mat, type Finish } from "../assets/materials";
+// Closed batches can reject rear faces during a normal exterior pass.
+const closedMaterials = new Map<T.Material, T.Material>();
+export function updateClosedMaterials(cutaway: boolean) {
+  for (const [source, m] of closedMaterials) {
+    if (
+      !(source instanceof T.MeshStandardMaterial) ||
+      !(m instanceof T.MeshStandardMaterial)
+    )
+      continue;
+    const side = cutaway ? T.DoubleSide : T.FrontSide;
+    if (m.side !== side) {
+      m.side = side;
+      m.needsUpdate = true;
+    }
+    m.emissiveIntensity = source.emissiveIntensity;
+  }
+}
+function closed(source: T.Material) {
+  let m = closedMaterials.get(source);
+  if (!m) {
+    m = source.clone();
+    m.side = T.FrontSide;
+    m.shadowSide = T.DoubleSide;
+    m.onBeforeCompile = (...args) => source.onBeforeCompile(...args);
+    closedMaterials.set(source, m);
+  }
+  return m;
+}
 import { mid, type Rect } from "./plan";
 export class Batch {
   parts = new Map<Finish, T.BufferGeometry[]>();
   add(k: Finish, geo: T.BufferGeometry) {
-    const g = geo.index ? geo.toNonIndexed() : geo;
+    // Preserve shared vertices and original triangle order. Three's merge
+    // requires uniform indexing, including for extruded non-indexed shapes.
+    const g = geo;
+    if (!g.index)
+      g.setIndex(
+        Array.from({ length: g.attributes.position.count }, (_, i) => i),
+      );
     const { position: p, normal: n, uv } = g.attributes;
     for (let i = 0; i < p.count; i++) {
       const horizontal = Math.abs(n.getY(i)) > 0.7;
@@ -57,7 +91,20 @@ export class Batch {
     const group = new T.Group();
     group.name = name;
     for (const [k, geos] of this.parts) {
-      const mesh = new T.Mesh(mergeGeometries(geos), mat[k]);
+      const single =
+        !mat[k].transparent &&
+        [
+          "Structure",
+          "Facade",
+          "Partitions",
+          "Site",
+          "Garden",
+          "Interior",
+        ].includes(name);
+      const mesh = new T.Mesh(
+        mergeGeometries(geos),
+        single ? closed(mat[k]) : mat[k],
+      );
       mesh.name = k;
       mesh.receiveShadow = true;
       mesh.castShadow = !mat[k].transparent && k !== "glow";

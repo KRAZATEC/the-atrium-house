@@ -4,8 +4,8 @@
   "logical": 12,
   "ramGiB": 8,
   "os": "win32 10.0.26300",
-  "bytes": 3714914,
-  "gzipBytes": 638835,
+  "bytes": 3717759,
+  "gzipBytes": 640233,
   "profiles": [
     {
       "touch": false,
@@ -19,90 +19,90 @@
         1920,
         1080
       ],
-      "readyMs": 13428,
+      "readyMs": 21560,
       "assets": [
         [
           "areca.glb",
-          11528,
-          11567,
+          20936,
+          20954,
           231788
         ],
         [
           "atelier.glb",
-          11531,
-          11616,
+          20938,
+          21042,
           2491284
         ]
       ],
       "results": [
         {
           "id": "exterior",
-          "calls": 345,
+          "calls": 313,
           "triangles": 338950,
-          "geometries": 335,
+          "geometries": 303,
           "textures": 20,
           "ms": [
-            9,
-            26,
-            60,
+            11,
+            61,
             56,
-            68,
-            56,
-            59,
-            63,
-            58,
-            58,
-            57,
-            60
+            32,
+            29,
+            30,
+            39,
+            40,
+            30,
+            30,
+            33,
+            30
           ],
-          "meanMs": 52,
-          "p95Ms": 68
+          "meanMs": 35,
+          "p95Ms": 61
         },
         {
           "id": "atrium",
-          "calls": 236,
-          "triangles": 447540,
-          "geometries": 353,
+          "calls": 228,
+          "triangles": 386788,
+          "geometries": 321,
           "textures": 20,
           "ms": [
-            111,
-            28,
-            34,
-            67,
-            72,
-            78,
-            90,
-            58,
-            95,
-            60,
-            76,
-            77
+            209,
+            32,
+            52,
+            83,
+            85,
+            80,
+            69,
+            69,
+            38,
+            52,
+            48,
+            52
           ],
-          "meanMs": 71,
-          "p95Ms": 111
+          "meanMs": 72,
+          "p95Ms": 209
         },
         {
           "id": "walk",
-          "calls": 324,
-          "triangles": 455622,
-          "geometries": 353,
+          "calls": 292,
+          "triangles": 417754,
+          "geometries": 321,
           "textures": 20,
           "ms": [
-            436,
-            26,
-            68,
-            81,
-            35,
-            89,
-            74,
-            74,
-            68,
-            66,
-            73,
-            77
+            297,
+            115,
+            13,
+            42,
+            33,
+            36,
+            42,
+            37,
+            34,
+            47,
+            48,
+            32
           ],
-          "meanMs": 97,
-          "p95Ms": 436
+          "meanMs": 65,
+          "p95Ms": 297
         }
       ]
     },
@@ -118,90 +118,90 @@
         312,
         675
       ],
-      "readyMs": 10715,
+      "readyMs": 18294,
       "assets": [
         [
-          "atelier.glb",
-          10022,
-          10058,
-          2491284
+          "areca.glb",
+          17152,
+          17165,
+          231788
         ],
         [
-          "areca.glb",
-          10023,
-          10035,
-          231788
+          "atelier.glb",
+          17153,
+          17198,
+          2491284
         ]
       ],
       "results": [
         {
           "id": "exterior",
-          "calls": 345,
+          "calls": 313,
           "triangles": 338950,
-          "geometries": 335,
+          "geometries": 303,
           "textures": 19,
           "ms": [
-            10,
-            11,
             12,
-            10,
+            14,
+            19,
+            11,
+            18,
+            16,
+            18,
+            21,
+            12,
             13,
             10,
-            10,
-            12,
-            11,
-            11,
-            11,
-            11
+            12
           ],
-          "meanMs": 11,
-          "p95Ms": 13
+          "meanMs": 15,
+          "p95Ms": 21
         },
         {
           "id": "atrium",
           "calls": 177,
           "triangles": 349720,
-          "geometries": 347,
+          "geometries": 315,
           "textures": 19,
           "ms": [
-            72,
-            10,
+            56,
             11,
-            8,
-            10,
             12,
-            10,
             9,
-            13,
+            15,
+            8,
             11,
             9,
-            10
+            8,
+            7,
+            5,
+            7
           ],
-          "meanMs": 15,
-          "p95Ms": 72
+          "meanMs": 13,
+          "p95Ms": 56
         },
         {
           "id": "walk",
-          "calls": 234,
+          "calls": 202,
           "triangles": 365478,
-          "geometries": 347,
+          "geometries": 315,
           "textures": 19,
           "ms": [
-            24,
             16,
-            15,
-            14,
-            14,
-            11,
-            11,
+            9,
             12,
-            13,
-            12,
-            10,
+            8,
+            9,
+            9,
+            11,
+            8,
+            8,
+            11,
+            9,
             12
           ],
-          "meanMs": 14,
-          "p95Ms": 24
+          "meanMs": 10,
+          "p95Ms": 16
         }
       ]
     }

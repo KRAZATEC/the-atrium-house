@@ -1,4 +1,5 @@
 import { Box3, Group, Mesh, BoxGeometry, Vector3 as V } from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { mat } from "../assets/materials";
 import { floors } from "../world/structure";
 import { box } from "../navigation/capsule";
@@ -34,6 +35,7 @@ export function doors(root: Group, solids: Box3[]) {
           const m = new Mesh(new BoxGeometry(w, h, d), mat[key]);
           m.position.set(u, y, side);
           m.castShadow = key !== "glass";
+          if (slide) m.renderOrder = -20000;
           pivot.add(m);
         };
         const dir = slide ? sign : -sign;
@@ -62,6 +64,31 @@ export function doors(root: Group, solids: Box3[]) {
             0.05,
             k * 0.075,
           );
+        // Keep every part's original UVs, normals and pivot space.
+        const groups = new Map<keyof typeof mat, Mesh[]>();
+        for (const child of pivot.children) {
+          const mesh = child as Mesh;
+          const k = (Object.keys(mat) as (keyof typeof mat)[]).find(
+            (n) => mat[n] === mesh.material,
+          )!;
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k)!.push(mesh);
+        }
+        for (const group of groups.values()) {
+          if (group.length < 2) continue;
+          const merged = new Mesh(
+            mergeGeometries(
+              group.map((m) =>
+                m.geometry.translate(m.position.x, m.position.y, m.position.z),
+              ),
+            ),
+            group[0].material,
+          );
+          merged.castShadow = group[0].castShadow;
+          merged.renderOrder = -20000;
+          pivot.remove(...group);
+          pivot.add(merged);
+        }
         return { pivot, block, sign };
       });
       actions.push({

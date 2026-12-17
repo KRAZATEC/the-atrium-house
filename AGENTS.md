@@ -9,3 +9,4 @@ Phase 3 approved. Stop after Phase 4 content and verification for approval.
 Phase 4 approved. Stop after the Phase 5 design studio for approval.
 Phase 5 approved. Stop at Phase 6 pending approval.
 Phase 6 approved. Stop at Phase 7 pending approval.
+Phase 7 approved. Scope is 1080p Medium optimization with visual fidelity preserved. Stop for approval.

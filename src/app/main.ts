@@ -1,4 +1,7 @@
 import "./style.css";
+import { updateClosedMaterials } from "../world/mesh";
+import { gardenVisibility } from "./instances";
+import { prepareRender } from "./render";
 import { director } from "../camera/director";
 import { climate } from "../environment/climate";
 import { studioPanel } from "../editor/panel";
@@ -143,7 +146,8 @@ try {
 } catch {
   /* Storage can be unavailable in private browsing. */
 }
-let pending = false;
+let pending = false,
+  wasInspecting = false;
 function draw() {
   if (!pending) {
     pending = true;
@@ -171,23 +175,47 @@ function render() {
   );
   climateFrame(directing.settings, camera, yard.group.visible, now);
   if (directing.settings.rain && yard.group.visible && !player.active) draw();
+  // Draw the storeys nearest the camera first. Opaque slabs then shield
+  // the contents of other floors without changing transparent sort order.
+  for (const m of models) {
+    const proximity = Math.abs(camera.position.y - m.root.position.y - 1.6);
+    const order = Math.round(proximity * 10);
+    for (const mesh of m.base.children)
+      if (mesh instanceof T.Mesh && !mesh.material.transparent)
+        mesh.renderOrder = order - 10000;
+    for (const group of [m.shell, m.rooms])
+      for (const mesh of group.children)
+        if (mesh instanceof T.Mesh && !mesh.material.transparent)
+          mesh.renderOrder = order - 10001;
+  }
+  updateClosedMaterials(mode !== "exterior" || editing());
+  filterGardens(
+    camera,
+    renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate,
+  );
   renderer.render(scene, camera);
   directing.after();
-  $("compass").style.transform =
-    "rotate(" + -orbit.getAzimuthalAngle() + "rad)";
-  for (const m of models)
-    for (const { point, el } of m.debug.labels) {
-      el.hidden = !inspect || !m.root.visible;
-      if (el.hidden) continue;
-      const p = point.clone().applyMatrix4(m.root.matrixWorld).project(camera);
-      el.hidden = p.z > 1 || p.z < -1;
-      el.style.transform =
-        "translate(" +
-        ((p.x + 1) * innerWidth) / 2 +
-        "px," +
-        ((1 - p.y) * innerHeight) / 2 +
-        "px) translate(-50%,-50%)";
-    }
+  if (!player.active)
+    $("compass").style.transform =
+      "rotate(" + -orbit.getAzimuthalAngle() + "rad)";
+  if (inspect || wasInspecting)
+    for (const m of models)
+      for (const { point, el } of m.debug.labels) {
+        el.hidden = !inspect || !m.root.visible;
+        if (el.hidden) continue;
+        const p = point
+          .clone()
+          .applyMatrix4(m.root.matrixWorld)
+          .project(camera);
+        el.hidden = p.z > 1 || p.z < -1;
+        el.style.transform =
+          "translate(" +
+          ((p.x + 1) * innerWidth) / 2 +
+          "px," +
+          ((1 - p.y) * innerHeight) / 2 +
+          "px) translate(-50%,-50%)";
+      }
+  wasInspecting = inspect;
   const info = renderer.info.render;
   $("stats").textContent =
     info.calls +
@@ -455,6 +483,12 @@ const player = play(
     apply();
   },
 );
+const filterGardens = gardenVisibility([
+  yard.group,
+  island.group,
+  roofGarden.group,
+]);
+prepareRender();
 const climateFrame = climate(
   scene,
   sun,
@@ -566,5 +600,6 @@ window.addEventListener("pagehide", (e) => {
   });
   env.dispose();
   sun.shadow.dispose();
+
   renderer.dispose();
 });

@@ -20,6 +20,7 @@
     "director": "node tests/director.mjs",
     "mobile": "node tests/mobile.mjs",
     "profile": "node tests/profile.mjs",
+    "motion": "node tests/motion.mjs",
     "licenses": "node tests/licenses.mjs"
   },
   "dependencies": {

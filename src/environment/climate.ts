@@ -29,15 +29,16 @@ export function climate(
  vec3 d=normalize(v);float h=smoothstep(-.08,.66,d.y);
  float dist=max(0.,dot(d,solar));vec3 c=mix(horizon,zenith,h);
  c+=vec3(1.,.68,.32)*radiance*(pow(dist,28.)*.45+pow(dist,320.)+smoothstep(.9996,.9998,dist)*4.);
- vec3 q=floor(d*380.);
- c+=stars*h*step(.998,fract(sin(dot(q,vec3(31.,17.,83.)))*5793.))*vec3(.8,.85,1.);
+ if(stars>0.){vec3 q=floor(d*380.);
+ c+=stars*h*step(.998,fract(sin(dot(q,vec3(31.,17.,83.)))*5793.))*vec3(.8,.85,1.);}
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,
     }),
   );
-  sky.renderOrder = -100;
+  // Shade the sky only where opaque geometry left the depth buffer clear.
+  sky.renderOrder = 1000;
   scene.add(sky);
   const pts = [];
   for (let i = 0; i < 5800; i++) {

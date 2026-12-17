@@ -6,6 +6,7 @@ export function diagnostics(f: Floor, ramp: T.BufferGeometry) {
     labels: { point: T.Vector3; el: HTMLElement }[] = [];
   function label(text: string, [x, z]: Point) {
     const el = document.createElement("span");
+    el.hidden = true;
     el.textContent = text;
     document.querySelector("#markers")!.append(el);
     labels.push({ point: new T.Vector3(x, 0.6, z), el });

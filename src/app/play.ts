@@ -17,6 +17,10 @@ import { furnish } from "../world/slice";
 import { $ } from "./ui";
 import "./play.css";
 const V = T.Vector3;
+function label(id: string, value: string) {
+  const target = $(id);
+  if (target.textContent !== value) target.textContent = value;
+}
 export function play(
   camera: T.PerspectiveCamera,
   canvas: HTMLCanvasElement,
@@ -587,15 +591,17 @@ export function play(
     });
     if (!flight && room && !room.nonWalkable) events.visit(room.id);
     const exterior = feet.z > D;
-    $("levelName").textContent =
+    label(
+      "levelName",
       (flight
         ? "IN TRANSIT"
         : exterior
           ? "SOUTH APPROACH"
           : names[i].toUpperCase()) +
-      " · " +
-      feet.y.toFixed(2) +
-      " M";
+        " · " +
+        feet.y.toFixed(2) +
+        " M",
+    );
     const place = transit.inside(feet)
       ? "Passenger lift"
       : flight
@@ -607,10 +613,14 @@ export function play(
               ? "Glass bridge"
               : "Atrium gallery"));
     if ($("place").textContent !== place) $("place").textContent = place;
-    $("look").textContent =
-      document.pointerLockElement === canvas ? "Mouse look" : "Drag to look";
-    $("perspective").textContent =
-      (third ? "Third person" : "First person") + "   /   Click floor to walk";
+    label(
+      "look",
+      document.pointerLockElement === canvas ? "Mouse look" : "Drag to look",
+    );
+    label(
+      "perspective",
+      (third ? "Third person" : "First person") + "   /   Click floor to walk",
+    );
     $("dot").hidden = third;
     avatar(
       camera,
@@ -623,50 +633,55 @@ export function play(
     );
     house.frame(camera, feet, room?.id ?? "gallery", now);
     const sound = house.sound;
-    $("sound").textContent =
+    label(
+      "sound",
       "J  ·  " +
-      (sound.muted
-        ? "Muted"
-        : sound.status === "off"
-          ? "Audio unavailable"
-          : "Audio " + Math.round(sound.volume * 100) + "%") +
-      "    [  /  ]";
+        (sound.muted
+          ? "Muted"
+          : sound.status === "off"
+            ? "Audio unavailable"
+            : "Audio " + Math.round(sound.volume * 100) + "%") +
+        "    [  /  ]",
+    );
     canvas.dataset.sources = String(sound.count);
     map.update(yaw, path);
     canvas.dataset.perspective = third ? "third" : "first";
     canvas.dataset.transit = transit.busy ? "moving" : String(transit.car);
     canvas.dataset.path = String(path.length);
     let feedback = now < until ? message : "";
-    $("verb").textContent = house.focused
-      ? "Q  ·  Return to walk"
-      : path.length || sessions.active
-        ? (sessions.active && house.verb(sessions.active.a) === "print"
-            ? "Print " + Math.round(sessions.active.t * 100) + "%    "
-            : "") + "Q  ·  Cancel"
-        : transit.prompt(feet) ||
-          (aim
-            ? "E  ·  " +
-              aim.labels[+sessions.on(aim)] +
-              (house.verb(aim) === "style"
-                ? "   /   1 Lagoon    2 Terracotta"
-                : house.verb(aim) === "music"
-                  ? "   /   1 Tide    2 Indigo"
-                  : house.verb(aim)
-                    ? sessions.seated
-                      ? house.verb(aim) === "sleep"
-                        ? "    T  ·  Sleep"
-                        : aim.id.startsWith("cinema.")
-                          ? "    T  ·  Film"
-                          : ""
-                      : ""
-                    : aim.kind === "seat"
-                      ? "     M  ·  Fabric / " +
-                        store.state.finish +
-                        (sessions.seated ? "     T  ·  Film" : "")
-                      : "")
-            : flight
-              ? "WASD  ·  Follow the stairs"
-              : "");
+    label(
+      "verb",
+      house.focused
+        ? "Q  ·  Return to walk"
+        : path.length || sessions.active
+          ? (sessions.active && house.verb(sessions.active.a) === "print"
+              ? "Print " + Math.round(sessions.active.t * 100) + "%    "
+              : "") + "Q  ·  Cancel"
+          : transit.prompt(feet) ||
+            (aim
+              ? "E  ·  " +
+                aim.labels[+sessions.on(aim)] +
+                (house.verb(aim) === "style"
+                  ? "   /   1 Lagoon    2 Terracotta"
+                  : house.verb(aim) === "music"
+                    ? "   /   1 Tide    2 Indigo"
+                    : house.verb(aim)
+                      ? sessions.seated
+                        ? house.verb(aim) === "sleep"
+                          ? "    T  ·  Sleep"
+                          : aim.id.startsWith("cinema.")
+                            ? "    T  ·  Film"
+                            : ""
+                        : ""
+                      : aim.kind === "seat"
+                        ? "     M  ·  Fabric / " +
+                          store.state.finish +
+                          (sessions.seated ? "     T  ·  Film" : "")
+                        : "")
+              : flight
+                ? "WASD  ·  Follow the stairs"
+                : ""),
+    );
     if (mobile()) {
       const a: [string, string][] = [];
       const prompt = transit.prompt(feet);
