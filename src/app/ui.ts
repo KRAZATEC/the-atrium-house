@@ -57,7 +57,7 @@ export function mount() {
    )
    .join("")}
  <hr>${button("showRoof", "roof", "Roof")}<div id="toggle"></div></aside>
- <section id="quality" class="panel" hidden><small>RENDER QUALITY</small><div><button id="low">Low</button><button id="medium">Medium</button><button id="high">High</button></div></section>
+ <section id="quality" class="panel" hidden><small>RENDER QUALITY</small><div><button id="low">Low</button><button id="medium">Medium</button><button id="high">High</button></div><label><input type="checkbox" id="touch7">On-screen controls</label><label><input type="checkbox" id="contrast7">High contrast</label><label><input type="checkbox" id="motion7">Reduce motion</label></section>
  <div id="compass"><strong>N</strong><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 3 26 26 20 22 14 26Z"/><path opacity=".35" fill="currentColor" d="M20 37 14 26 20 22 26 26Z"/></svg></div>
  <div id="audit" class="panel" hidden><small>GEOMETRY & ROUTES</small><p id="counts"></p><p><em></em> Intended routes & stair ramps<br><em></em> Portal centres<br><em></em> Voids, basins & reserves</p>Planned adjacency. Walk mode uses live doors, stairs and lift access.<details><summary>Portals & vertical links</summary><div id="links"></div></details><p id="stats"></p></div>
  <footer class="panel">${button("minus", "minus", "Zoom out", false)}${button("plus", "plus", "Zoom in", false)}${button("fit", "fit", "Fit model", false)}<i></i>${button("top", "top", "Plan")}${button("atrium", "eye", "Atrium")}<i></i>${button("debug", "debug", "Inspect")}${button("reset", "reset", "Reset view", false)}</footer>

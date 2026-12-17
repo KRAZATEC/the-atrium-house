@@ -17,7 +17,10 @@
     "audio": "node tests/audio.mjs",
     "inventory": "tsx scripts/inventory.ts",
     "studio": "node tests/studio.mjs",
-    "director": "node tests/director.mjs"
+    "director": "node tests/director.mjs",
+    "mobile": "node tests/mobile.mjs",
+    "profile": "node tests/profile.mjs",
+    "licenses": "node tests/licenses.mjs"
   },
   "dependencies": {
     "three": "0.180.0",

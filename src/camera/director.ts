@@ -434,7 +434,7 @@ export function director(
       $("fade").style.opacity = "0";
       return;
     }
-    if (!b) return;
+    if (!b || document.body.classList.contains("motion")) return;
     const t = Math.max(0, (elapsed / a.seconds - 0.48) / 0.52);
     if (b.transition === "Glide" && tour.canGlide[tour.index + 1])
       pose = between(a, b, t);

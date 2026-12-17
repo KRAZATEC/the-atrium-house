@@ -15,7 +15,37 @@ import { diagnostics } from "../diagnostics/overlay";
 import { mount, $ } from "./ui";
 import { play } from "./play";
 import { walls } from "../navigation/capsule";
+import { coarse } from "./touch";
 mount();
+const prefs = {
+  touch7: coarse,
+  contrast7: matchMedia("(prefers-contrast: more)").matches,
+  motion7: matchMedia("(prefers-reduced-motion: reduce)").matches,
+};
+for (const id of Object.keys(prefs) as (keyof typeof prefs)[]) {
+  const input = $(id) as HTMLInputElement;
+  try {
+    const saved = localStorage.getItem("atrium." + id);
+    if (saved !== null) prefs[id] = saved === "true";
+  } catch {}
+  input.checked = prefs[id];
+  if (id === "touch7" && coarse) {
+    input.checked = true;
+    input.disabled = true;
+  }
+  const update = () =>
+    document.body.classList.toggle(id.slice(0, -1), input.checked);
+  update();
+  input.onchange = () => {
+    update();
+    try {
+      localStorage.setItem("atrium." + id, String(input.checked));
+    } catch {}
+  };
+}
+$("settings").setAttribute("aria-controls", "quality");
+$("settings").setAttribute("aria-label", "Render quality and accessibility");
+
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(36, 1, 0.035, 450);
 const renderer = new T.WebGLRenderer({
@@ -103,7 +133,7 @@ let mode = "exterior",
   level = "all",
   roof = true,
   night = false,
-  tier = "medium",
+  tier = coarse ? "low" : "medium",
   inspect = false,
   shot = "orbit";
 try {
@@ -171,6 +201,13 @@ function render() {
   canvas.dataset.offsets = models.map((m) => m.root.position.y).join(",");
   canvas.dataset.camera = camera.position.toArray().join(",");
   canvas.dataset.frame = String(info.frame);
+  canvas.dataset.cost = [
+    info.calls,
+    info.triangles,
+    renderer.info.memory.geometries,
+    renderer.info.memory.textures,
+  ].join(",");
+  canvas.dataset.tier = tier;
 }
 orbit.addEventListener("change", draw);
 function resize() {
@@ -268,6 +305,7 @@ function apply() {
   }
   for (const id of [...modes, ...levels, ...quality])
     pressed(id, [mode, level, tier].includes(id));
+  $("settings").setAttribute("aria-expanded", String(!$("quality").hidden));
   pressed("showRoof", roof);
   pressed("night", night);
   pressed("day", !night);
@@ -430,6 +468,24 @@ const directing = director(
 );
 night = directing.settings.hour < 6 || directing.settings.hour >= 18.5;
 window.addEventListener("keydown", (e) => {
+  if (
+    !editing() &&
+    !player.active &&
+    !directing.open &&
+    e.target === canvas &&
+    e.key.startsWith("Arrow")
+  ) {
+    e.preventDefault();
+    const s = new T.Spherical().setFromVector3(
+      camera.position.clone().sub(orbit.target),
+    );
+    s.theta +=
+      (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0) * 0.1;
+    s.phi += (e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0) * 0.1;
+    camera.position.setFromSpherical(s.makeSafe()).add(orbit.target);
+    orbit.update();
+    draw();
+  }
   if (!editing() && !player.active && e.key === "Escape") {
     reset();
     apply();

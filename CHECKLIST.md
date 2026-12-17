@@ -49,4 +49,10 @@
 - [x] D6-02 Shared smart home registry, device snapshots and discovery
 - [x] D6-03 Camera locations, lens, framing, shots, collision-safe timeline and PNG capture
 - [x] Web hosting, state validation, regression and archive checks
-- [ ] Phase 6 approval
+- [x] Phase 6 approval
+
+## Phase 7
+- [x] R7-01 Touch input, Dollhouse, joystick, resizing, quality and accessible controls
+- [ ] R7-02 Profile, budget checks, licenses and regression
+- [ ] R7-03 Clean build, hosting checks, documentation and release
+- [ ] Phase 7 approval

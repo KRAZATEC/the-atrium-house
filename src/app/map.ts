@@ -161,8 +161,9 @@ export function minimap(
     return b;
   });
   function help() {
-    $("mapText").textContent =
-      "Click clear floor space. Rust marks closed doors. Use E at doors, the lift or the hatch.";
+    $("mapText").textContent = document.body.classList.contains("touch7")
+      ? "Tap clear floor to walk. Rust marks closed doors."
+      : "Click clear floor space. Rust marks closed doors. Use E at doors, the lift or the hatch. Arrow keys switch floors.";
   }
   function paint() {
     const next = [

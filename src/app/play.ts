@@ -1,3 +1,4 @@
+import { touchControls, coarse } from "./touch";
 import { layer } from "../editor/layer";
 import { rooms } from "../world/rooms";
 import { Transit, names } from "../navigation/transit";
@@ -107,7 +108,28 @@ export function play(
   start.innerHTML =
     '<svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4h12v17M7 4l8 3v14m-3-8h.3"/></svg> Walk inside';
   document.querySelector("main")!.append(start);
+  const map = minimap(hud, transit, feet, travel, solids, store.state.flags);
+  const touch = touchControls(
+    canvas,
+    () => active && !map.open && !house.focused,
+    (code) => {
+      command({ code });
+      held.delete(code);
+    },
+    (x, y) => {
+      if (path.length || sessions.active) return;
+      yaw -= x * 0.005;
+      pitch -= y * 0.005;
+    },
+    () => {
+      path = [];
+    },
+  );
+  const mobile = () => document.body.classList.contains("touch7");
+  $("feedback").setAttribute("role", "status");
+  $("place").setAttribute("aria-live", "polite");
   const lock = () => {
+    if (mobile()) return;
     try {
       canvas
         .requestPointerLock()
@@ -117,9 +139,12 @@ export function play(
     }
   };
 
-  const map = minimap(hud, transit, feet, travel, solids, store.state.flags);
+
   function showMap(open: boolean) {
+    touch.reset();
     map.toggle(open);
+    if (open) $("levelsMenu").querySelector("button")?.focus();
+    else canvas.focus();
     held.clear();
     drag = false;
     if (open) {
@@ -211,6 +236,7 @@ export function play(
     avatar(camera, feet, yaw, pitch, solids, false);
 
     if (!active) return;
+    touch.reset();
     active = false;
     house.stop();
     cancelAnimationFrame(loopId);
@@ -224,8 +250,15 @@ export function play(
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     camera.rotation.order = "XYZ";
     leave();
+    start.focus();
   }
   start.onclick = () => {
+    document.body.classList.toggle(
+      "touch7",
+      coarse || ($("touch7") as HTMLInputElement).checked,
+    );
+    $("extras7").hidden = true;
+    $("more7").setAttribute("aria-expanded", "false");
     house.sound.start();
     enter();
     third = false;
@@ -297,9 +330,26 @@ export function play(
   window.addEventListener("keyup", (e) => held.delete(e.code));
   window.addEventListener("keydown", (e) => {
     if (!active) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (
+      e.target instanceof HTMLButtonElement &&
+      ["Enter", "Space"].includes(e.code)
+    )
+      return;
+    if (map.open && ["ArrowRight", "ArrowLeft"].includes(e.code)) {
+      const b = [...$("levelsMenu").querySelectorAll("button")],
+        i = b.findIndex((x) => x.getAttribute("aria-pressed") === "true");
+      const next =
+        b[(i + (e.code === "ArrowRight" ? 1 : -1) + b.length) % b.length];
+      next.click();
+      next.focus();
+      return;
+    }
     e.preventDefault();
     if (e.repeat) return;
-
+    command(e);
+  });
+  function command(e: Pick<KeyboardEvent, "code">) {
     if (["KeyJ", "BracketLeft", "BracketRight"].includes(e.code)) {
       const sound = house.sound;
       if (e.code === "KeyJ") store.state.flags["audio.muted"] = !sound.muted;
@@ -443,7 +493,7 @@ export function play(
       }
       if (!sessions.start(aim, feet)) note("Step back to clear the door");
     }
-  });
+  }
   const key = (id: string) => +held.has(id);
   function advance(dt: number) {
     if (map.open || house.focused) return;
@@ -506,8 +556,8 @@ export function play(
     yaw += dt * 1.85 * (key("ArrowLeft") - key("ArrowRight"));
     pitch += dt * 1.2 * (key("ArrowUp") - key("ArrowDown"));
     if (sessions.seated) return;
-    const f = key("KeyW") - key("KeyS"),
-      r = key("KeyD") - key("KeyA"),
+    const f = key("KeyW") - key("KeyS") + touch.axis.y,
+      r = key("KeyD") - key("KeyA") + touch.axis.x,
       dist =
         (dt * (held.has("ShiftLeft") ? 4.1 : 2.65)) /
         Math.max(1, Math.hypot(f, r));
@@ -618,6 +668,48 @@ export function play(
             : flight
               ? "WASD  ·  Follow the stairs"
               : "");
+    if (mobile()) {
+      const a: [string, string][] = [];
+      const prompt = transit.prompt(feet);
+      if (house.focused || path.length || sessions.active || transit.busy) {
+        if (!transit.ride || transit.ride.time < 0.52)
+          a.push(["KeyQ", house.focused ? "Return" : "Cancel"]);
+      } else if (transit.inside(feet)) {
+        names.slice(0, 3).forEach((name, j) => {
+          if (j !== i) a.push(["Digit" + (j + 1), name]);
+        });
+      } else if (prompt) {
+        if (prompt.includes("E  ·"))
+          a.push(["KeyE", prompt.split("E  ·  ").at(-1)!]);
+        if (prompt.includes("C  ·"))
+          a.push([
+            "KeyC",
+            transit.atHub(feet)
+              ? i === 1
+                ? "Upper"
+                : "Ground"
+              : "Take stairs",
+          ]);
+        if (transit.atHub(feet) && i === 1) a.push(["KeyB", "Lower"]);
+      } else if (aim) {
+        a.push(["KeyE", aim.labels[+sessions.on(aim)]]);
+        const v = house.verb(aim);
+        if (v === "style" || v === "music")
+          a.push(
+            ["Digit1", v === "style" ? "Lagoon" : "Tide"],
+            ["Digit2", v === "style" ? "Terracotta" : "Indigo"],
+          );
+        if (aim.kind === "seat" && !v) a.push(["KeyM", "Fabric"]);
+        if (
+          sessions.seated &&
+          (!v || v === "sleep" || aim.id.startsWith("cinema."))
+        )
+          a.push(["KeyT", v === "sleep" ? "Sleep" : "Film"]);
+      }
+      if (!a.length && prompt && now >= until)
+        $("feedback").textContent = prompt;
+      touch.update(a, sound.muted);
+    }
     canvas.dataset.feet = feet
       .toArray()
       .map((n) => n.toFixed(3))
