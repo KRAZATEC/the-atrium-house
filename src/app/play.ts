@@ -26,6 +26,10 @@ export function play(
   draw: () => void,
   lights: () => void,
 ) {
+  const events = {
+    visit: (_id: string) => {},
+    mark: (_feet: T.Vector3, _yaw: number, _pitch: number) => "",
+  };
   const walker = new Walker(solids),
     art = furnish(roots[1], solids);
   let storage: Storage | undefined;
@@ -386,6 +390,10 @@ export function play(
         return;
       }
     }
+    if (e.code === "KeyK" && !sessions.seated) {
+      note(events.mark(feet, yaw, pitch));
+      return;
+    }
     if (e.code === "KeyN") lights();
     if (e.code === "KeyP") {
       if (save()) note("Project saved");
@@ -529,6 +537,7 @@ export function play(
       const [x, z, w, d] = a.rectM;
       return feet.x >= x && feet.x < x + w && feet.z >= z && feet.z < z + d;
     });
+    if (!flight && room && !room.nonWalkable) events.visit(room.id);
     const exterior = feet.z > D;
     $("levelName").textContent =
       (flight
@@ -623,6 +632,10 @@ export function play(
     get active() {
       return active;
     },
+    events,
+    walker,
+    sessions,
+    house,
     media: art.tv,
     design,
   };

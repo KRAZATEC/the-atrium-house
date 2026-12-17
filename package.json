@@ -16,7 +16,8 @@
     "rooms": "node tests/rooms.mjs",
     "audio": "node tests/audio.mjs",
     "inventory": "tsx scripts/inventory.ts",
-    "studio": "node tests/studio.mjs"
+    "studio": "node tests/studio.mjs",
+    "director": "node tests/director.mjs"
   },
   "dependencies": {
     "three": "0.180.0",

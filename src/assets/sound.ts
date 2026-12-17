@@ -9,6 +9,17 @@ export class Soundscape {
     string,
     { node: OscillatorNode; pan: PannerNode; gain: GainNode }
   >();
+  private wind?: GainNode;
+  private ambience = 0.32;
+  weather(amount: number, rain: number) {
+    this.ambience = amount;
+    if (this.ctx && this.wind)
+      this.wind.gain.setTargetAtTime(
+        amount * rain * 0.34,
+        this.ctx.currentTime,
+        0.13,
+      );
+  }
   private nextBeat = 0;
   constructor(private store: Store) {}
   get volume() {
@@ -35,6 +46,21 @@ export class Soundscape {
       this.tone.type = "sine";
       this.tone.connect(this.bed);
       this.tone.start();
+      const noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+      const samples = noise.getChannelData(0);
+      let seed = 317;
+      for (let i = 0; i < samples.length; i++)
+        samples[i] = (seed = (seed * 16807) % 2147483647) / 1073741824 - 1;
+      const source = ctx.createBufferSource(),
+        filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 2850;
+      this.wind = ctx.createGain();
+      this.wind.gain.value = 0;
+      source.buffer = noise;
+      source.loop = true;
+      source.connect(filter).connect(this.wind).connect(this.master);
+      source.start();
     }
     if (this.ctx) {
       void this.ctx.resume();
@@ -67,7 +93,7 @@ export class Soundscape {
       0.5,
     );
     this.bed!.gain.setTargetAtTime(
-      0.022 + 0.007 * Math.sin(c.currentTime * 0.61),
+      this.ambience * (0.065 + 0.021 * Math.sin(c.currentTime * 0.61)),
       c.currentTime,
       0.16,
     );

@@ -1,8 +1,20 @@
-# The Atrium House • Phase 5 web app
+# The Atrium House • Phase 6 web app
 
 ## Run and host
 
 The source package is a Vite, TypeScript and Three.js project. In its extracted root use Node 22.20 or a compatible runtime. Run `npm ci`, then `npm run dev` and open the URL Vite prints. For production use `npm run build`, then `npm run preview` for local review. Publish the **contents of dist** to a static host. The web release ZIP already contains that output. Extract it with index.html at the site root alongside assets/ and THIRD-PARTY.txt. Serve it over HTTP or HTTPS. Keep file names and folders intact and serve JavaScript modules with a JavaScript MIME type. Use a browser with WebGL 2. The web build uses relative asset paths for deployment in a subfolder with a trailing slash. The optional portable build is generated separately by `npm run portable`.
+
+## Atmosphere & director
+
+From the overview open **Atmosphere & director**. Choose Daylight, Golden Hour, Rainy Midnight, Cinema or Stargazing. Adjust the clock, rainfall, interior light and ambience. Smart home uses the same devices as walk mode. Save up to 16 atmospheres with their device settings. Discovery lists rooms you have entered on foot.
+
+In Walk press **K** while standing on clear floor to bookmark your view. Escape returns to overview. Open **Director**, select a built-in view or bookmark, drag to aim, and adjust pitch and vertical field of view. Download photo saves a PNG without the controls.
+
+Add at least two shots to play a tour. Each stores the current view and atmosphere. Set a duration of 1–20 seconds per shot and choose how to arrive at the next view on that destination shot. Reorder with the timeline controls. A glide across floors or through an obstacle becomes a fade. Clear a blocked viewpoint before playback. Escape interrupts playback and restores the prior view and scene.
+
+Director JSON stores current settings, saved atmospheres, discovery, up to 32 bookmarks and 32 shots. Export before changing browser or site address. Import replaces the collection after validation against the current house. Design and gameplay saves are separate. Data stays in this browser unless exported.
+
+The clock is manually set. Rain and water are visual effects. Tours play in the browser and export still photographs only. Desktop keyboard and mouse are recommended.
 
 ## Design studio
 
@@ -75,6 +87,7 @@ npm run slice
 npm run house
 npm run rooms
 npm run studio
+npm run director
 npm run audio
 npm run offline
 ```

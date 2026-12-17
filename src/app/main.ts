@@ -1,4 +1,6 @@
 import "./style.css";
+import { director } from "../camera/director";
+import { climate } from "../environment/climate";
 import { studioPanel } from "../editor/panel";
 import { zone } from "../editor/design";
 import * as T from "three";
@@ -124,6 +126,8 @@ function render() {
     player.media.frame(performance.now());
     draw();
   }
+  const now = performance.now();
+  directing.before(now);
   const look = player.design.studio.doc.current;
   renderer.toneMappingExposure = (night ? 0.82 : 1) * look.light;
   hemi.color.set(
@@ -135,7 +139,10 @@ function render() {
           ? 0x9bbfff
           : 0xfff9f0,
   );
+  climateFrame(directing.settings, camera, yard.group.visible, now);
+  if (directing.settings.rain && yard.group.visible && !player.active) draw();
   renderer.render(scene, camera);
+  directing.after();
   $("compass").style.transform =
     "rotate(" + -orbit.getAzimuthalAngle() + "rad)";
   for (const m of models)
@@ -328,8 +335,14 @@ for (const id of quality)
 on("settings", () => {
   $("quality").hidden = !$("quality").hidden;
 });
-on("day", () => (night = false));
-on("night", () => (night = true));
+on("day", () => {
+  night = false;
+  directing.manual(false);
+});
+on("night", () => {
+  night = true;
+  directing.manual(true);
+});
 on("showRoof", () => {
   if (level !== "all") {
     level = "all";
@@ -388,9 +401,34 @@ const player = play(
   draw,
   () => {
     night = !night;
+    directing.manual(night);
     apply();
   },
 );
+const climateFrame = climate(
+  scene,
+  sun,
+  hemi,
+  models.map((m) => m.lamp),
+  renderer,
+);
+const directing = director(
+  player,
+  camera,
+  canvas,
+  night,
+  (n) => {
+    night = n;
+    apply();
+  },
+  (active) => {
+    orbit.enabled = !active;
+    reset();
+    apply();
+  },
+  draw,
+);
+night = directing.settings.hour < 6 || directing.settings.hour >= 18.5;
 window.addEventListener("keydown", (e) => {
   if (!editing() && !player.active && e.key === "Escape") {
     reset();
@@ -439,7 +477,7 @@ const editing = studioPanel(player.design, canvas, camera, viewRoom);
 window.addEventListener("resize", () => {
   resize();
   if (editing()) viewRoom(designRoom);
-  else if (!player.active) frame(shot);
+  else if (!player.active && !directing.open) frame(shot);
 });
 resize();
 frame();
